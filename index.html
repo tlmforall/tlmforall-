@@ -1405,60 +1405,6 @@ body::before,body::after{display:none!important}
 .modal{padding-top:calc(var(--tlmbar,0px) + 14px)!important}
 #pdfv{top:var(--tlmbar,0px)}
 </style>
-<style>.dashboard .card.doing{background:linear-gradient(160deg,#00a86b,#006d4a)}.dashboard .card.earth{background:linear-gradient(160deg,#1a73e8,#0b3d91)}</style>
-<style>
-.panel:has(.zv){background:radial-gradient(circle at 50% 0%,#17407a 0%,#0a1f44 55%,#06122b 100%);color:#fff;position:relative;overflow:hidden}
-.panel:has(.zv)::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff9,transparent),radial-gradient(1.5px 1.5px at 90px 80px,#fff8,transparent),radial-gradient(2px 2px at 150px 20px,#ffe9a899,transparent),radial-gradient(1px 1px at 60px 120px,#fff7,transparent);background-size:180px 150px;opacity:.7}
-.panel:has(.zv) .back{background:#ffffff22;border:1px solid #ffffff55;position:relative;z-index:2}
-.panel:has(.zv) h2,.panel:has(.zv) p{position:relative;z-index:2;color:#fff}
-.panel:has(.zv) .close{position:relative;z-index:3}
-.zv{position:relative;z-index:2}
-.ztitle{text-align:center;margin:4px 0 14px;font-size:clamp(20px,4vw,30px);text-shadow:0 0 14px #5ec8ff}
-.zgrid{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto auto;grid-template-areas:". c8 ." "c7 ct c9" "c6 ct c10";gap:clamp(8px,2.5vw,26px);max-width:900px;margin:0 auto;align-items:start}
-.z6{grid-area:c6}.z7{grid-area:c7}.z8{grid-area:c8}.z9{grid-area:c9}.z10{grid-area:c10}.zcenter{grid-area:ct}
-.zcls{display:flex;flex-direction:column;align-items:center;gap:7px}
-.z7,.z6{align-items:flex-start}.z9,.z10{align-items:flex-end}.z8{align-items:center}
-.zrow{display:flex;align-items:center;gap:0;cursor:pointer}
-.z9 .zrow,.z10 .zrow{flex-direction:row-reverse}
-.zbadge{width:clamp(38px,9vw,64px);height:clamp(38px,9vw,64px);border-radius:50%;border:3px solid #ffd84a;background:radial-gradient(circle,#1b4d9a,#0a2a5e);color:#ffd84a;font-weight:900;font-size:clamp(20px,5vw,34px);display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px #ffd84a88,inset 0 0 12px #000a;transition:.25s;animation:zpulse 3s ease-in-out infinite}
-.zbar{background:linear-gradient(90deg,#ffffff10,#ffffff33);border-top:1px solid #8fd3ff;border-bottom:1px solid #8fd3ff;padding:5px clamp(8px,2vw,22px);font-weight:700;font-size:clamp(11px,2.6vw,17px);margin-right:-10px;white-space:nowrap}
-.z9 .zbar,.z10 .zbar{margin-right:0;margin-left:-10px}
-.zsub{background:linear-gradient(135deg,#ff8a00,#e30072);border-radius:14px;padding:8px clamp(8px,2vw,18px);font-weight:700;font-size:clamp(11px,2.6vw,16px);cursor:pointer;box-shadow:0 6px 16px #0006;transition:.25s;text-align:center;border:1px solid #ffffff55}
-.zsub small{display:block;font-weight:400;font-size:.8em;opacity:.9}
-.zsub:hover,.zrow:hover .zbadge{transform:translateY(-3px) scale(1.06)}
-.zcenter{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:6px}
-.ztree{font-size:clamp(60px,16vw,130px);filter:drop-shadow(0 0 18px #6dff9a88);animation:zfloat 4s ease-in-out infinite}
-.zplaque{background:#1a2c52;border:2px solid #8fd3ff;border-radius:8px;padding:4px 12px;font-weight:900;color:#5ec8ff;font-size:clamp(10px,2.4vw,16px);letter-spacing:1px}
-.zplaque small{display:block;color:#ffd84a;font-size:.7em}
-.zbrand{margin-top:8px;font-weight:900;font-size:clamp(14px,3.6vw,24px);letter-spacing:2px;color:#fff;text-shadow:0 0 10px #5ec8ff}
-.rgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,3vw,30px);max-width:860px;margin:10px auto}
-.rt{width:clamp(130px,28vw,200px);display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;text-align:center;transition:.25s}
-.rt:hover{transform:translateY(-5px) scale(1.04)}
-.rbadge{width:clamp(64px,16vw,92px);height:clamp(64px,16vw,92px);border-radius:50%;border:3px solid #ffd84a;background:radial-gradient(circle,#1b4d9a,#0a2a5e);font-size:clamp(30px,8vw,44px);display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px #ffd84a88,inset 0 0 12px #000a;animation:zpulse 3s ease-in-out infinite}
-.rbar{width:100%;background:linear-gradient(90deg,#ffffff10,#ffffff33,#ffffff10);border-top:1px solid #8fd3ff;border-bottom:1px solid #8fd3ff;padding:6px 6px;font-weight:700;font-size:clamp(12px,3vw,16px)}
-.rt small{color:#cfe6ff;font-size:12px;line-height:1.3}
-@keyframes zpulse{0%,100%{box-shadow:0 0 14px #ffd84a66,inset 0 0 12px #000a}50%{box-shadow:0 0 26px #ffd84acc,inset 0 0 12px #000a}}
-@keyframes zfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-#clickSnd{position:fixed;right:12px;bottom:12px;z-index:50;width:40px;height:40px;border-radius:50%;border:0;background:#132a8ccc;color:#fff;font-size:18px;box-shadow:0 4px 12px #0005}
-</style>
-<style>
-.ztree{width:clamp(110px,30vw,230px);height:auto;font-size:0}
-.ztree svg{width:100%;height:auto;display:block}
-.ztree .canopy{transform-origin:100px 150px;animation:zsway 6s ease-in-out infinite}
-.ztree .tw{animation:ztw 2.2s ease-in-out infinite}
-@keyframes zsway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
-@keyframes ztw{0%,100%{opacity:1}50%{opacity:.25}}
-.zbrand{background:linear-gradient(90deg,#ffd84a,#ff7ab8,#5ec8ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;font-size:clamp(16px,4.2vw,28px);letter-spacing:3px;margin-top:2px}
-.z6{--ac:#4ade80}.z7{--ac:#38bdf8}.z8{--ac:#fbbf24}.z9{--ac:#f472b6}.z10{--ac:#a78bfa}
-.zbadge{border-color:var(--ac);color:#fff;background:radial-gradient(circle at 30% 25%,#fff6,transparent 45%),linear-gradient(145deg,var(--ac),#0a2a5e 85%);box-shadow:0 0 18px var(--ac),inset 0 -4px 8px #0006,inset 0 3px 6px #fff5;text-shadow:0 2px 4px #0008;animation:none}
-.zbar{border-color:var(--ac);background:linear-gradient(90deg,#ffffff08,color-mix(in srgb,var(--ac) 35%,transparent),#ffffff08);backdrop-filter:blur(3px);border-radius:4px}
-.zsub{background:linear-gradient(135deg,#ffffff30,#ffffff10);border:1.5px solid var(--ac);backdrop-filter:blur(6px);box-shadow:0 0 14px color-mix(in srgb,var(--ac) 55%,transparent),inset 0 1px 0 #fff6;border-radius:30px;padding:8px clamp(10px,2.4vw,20px)}
-.zsub:hover{background:linear-gradient(135deg,var(--ac),#0b3a8f);color:#fff}
-.zrow:hover .zbadge{transform:scale(1.1) rotate(-4deg)}
-.rt:nth-child(1){--ac:#ff6b6b}.rt:nth-child(2){--ac:#ffb347}.rt:nth-child(3){--ac:#4ade80}.rt:nth-child(4){--ac:#38bdf8}.rt:nth-child(5){--ac:#c084fc}
-.rbadge{border-color:var(--ac);background:radial-gradient(circle at 30% 25%,#fff6,transparent 45%),linear-gradient(145deg,var(--ac),#0a2a5e 90%);box-shadow:0 0 20px var(--ac),inset 0 -5px 9px #0006;animation:none}
-.rbar{border-color:var(--ac);background:linear-gradient(90deg,#ffffff08,color-mix(in srgb,var(--ac) 35%,transparent),#ffffff08)}
-</style>
 </head>
 <body>
 <canvas id="spaceBg"></canvas>
@@ -1495,8 +1441,6 @@ body::before,body::after{display:none!important}
 <div class="card classes zc" onclick="classes()"><img data-zone="classes" alt="classes"><div class="zfb"><div class="pic">🌍📚</div><h2>CLASSES<br><span>ZONE</span></h2><p>State → Class → Subject → Chapters → PPTs &amp; more</p></div></div>
 <div class="card teacher zc" onclick="zone('Teacher Zone',['Lesson Planner','Teaching Notes','TLM Materials','Worksheets','Assessment','Question Papers'])"><img data-zone="teacher" alt="teacher"><div class="zfb"><div class="pic">👩‍🏫</div><h2>TEACHER<br><span>ZONE</span></h2><p>Lesson Plans, TLM, Worksheets and resources</p></div></div>
 <div class="card student zc" onclick="zone('Student Zone',['Student Notes','Practice','Worksheets','Projects','Quiz','Homework'])"><img data-zone="student" alt="student"><div class="zfb"><div class="pic">🎒</div><h2>STUDENT<br><span>ZONE</span></h2><p>Notes, Practice, Projects and activities</p></div></div>
-<div class="card doing" onclick="doingSubjects()"><div class="pic">🧪🎮</div><h2>LEARNING<br><span>WITH DOING</span></h2><p>చేస్తూ నేర్చుకో • Games, Quizzes &amp; Activities</p></div>
-<div class="card earth" onclick="openEarth()"><div class="pic">🛰️🌍</div><h2>TLM<br><span>EARTH</span></h2><p>Google Earth • Explore the world</p></div>
 <div class="card today" onclick="todayClass()"><div class="pic">💡📖</div><h2>TODAY'S<br><span>CLASS</span></h2><p id="todayHint">Class → Subject → Chapters. Opens your last class.</p></div>
 </div></main><footer class="footer"><span>🚀 NEP 2020 Aligned</span><span>🛡️ CCE Based Learning</span><span>👨‍👩‍👧‍👦 For Teachers & Students</span><b>❤️ Think • Learn • Create • Share</b><span>© 2026 TLM FOR ALL</span></footer>
 <div id="pdfv"><div class="pv-bar"><b id="pvT">Document</b><span id="pvP"></span><button id="pvO" title="Zoom out">−</button><button id="pvI" title="Zoom in">+</button><button class="x" id="pvX" title="Close">✕</button></div><div class="pv-body" id="pvB"></div></div>
@@ -2762,40 +2706,9 @@ setInterval(clock,1000);
 
 clock();
    function openM(x){document.getElementById('content').innerHTML=x;document.getElementById('modal').classList.add('show')}function closeM(){document.getElementById('modal').classList.remove('show')}
-function classes(){classList2()}
-function tlmTreeSVG(){
-  var seed=7;function r(){seed=(seed*16807)%2147483647;return seed/2147483647}
-  var pal=['#ffd84a','#ff9f1c','#ff4d6d','#4cc9f0','#4ade80','#2dd4bf','#a78bfa','#f472b6','#ffffff','#fb7185','#60a5fa','#facc15'];
-  var sq='';
-  for(var y=22;y<150;y+=9){for(var x=18;x<182;x+=9){
-    var dx=(x-100)/80,dy=(y-84)/64,d=dx*dx+dy*dy;
-    if(d>1)continue; if(d>0.62&&r()<(d-0.45))continue;
-    var sz=6+r()*6,px=x+(r()-.5)*5,py=y+(r()-.5)*5,c=pal[Math.floor(r()*pal.length)],rot=Math.round((r()-.5)*40);
-    sq+='<rect x="'+px.toFixed(1)+'" y="'+py.toFixed(1)+'" width="'+sz.toFixed(1)+'" height="'+sz.toFixed(1)+'" rx="1.5" fill="'+c+'" transform="rotate('+rot+' '+px.toFixed(1)+' '+py.toFixed(1)+')"'+(r()<.12?' class="tw"':'')+'/>';
-  }}
-  return '<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg" aria-label="tree"><defs>'+
-  '<linearGradient id="tk" x1="0" x2="1"><stop offset="0" stop-color="#4a2a12"/><stop offset=".45" stop-color="#b8743a"/><stop offset="1" stop-color="#5a3216"/></linearGradient>'+
-  '<radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7fe8ff" stop-opacity=".55"/><stop offset="1" stop-color="#7fe8ff" stop-opacity="0"/></radialGradient>'+
-  '<radialGradient id="gd" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>'+
-  '<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="#000" flood-opacity=".5"/></filter></defs>'+
-  '<ellipse cx="100" cy="82" rx="98" ry="82" fill="url(#gl)"/>'+
-  '<ellipse cx="100" cy="228" rx="62" ry="12" fill="url(#gd)"/>'+
-  '<g filter="url(#sh)"><path d="M88 235 C92 205 94 180 92 150 L108 150 C106 180 108 205 114 235 C104 230 96 230 88 235Z" fill="url(#tk)"/>'+
-  '<path d="M100 170 C86 150 70 138 56 122 M100 168 C114 148 130 138 146 120 M100 160 C100 140 98 120 100 100" stroke="url(#tk)" stroke-width="6" stroke-linecap="round" fill="none"/>'+
-  '<path d="M90 232 C78 236 68 238 58 244 M112 232 C124 236 134 238 144 244" stroke="#5a3216" stroke-width="5" stroke-linecap="round" fill="none"/></g>'+
-  '<g class="canopy" filter="url(#sh)">'+sq+'</g></svg>';
-}
-function classList2(){
-  var N={6:'ఆరో తరగతి',7:'ఏడో తరగతి',8:'ఎనిమిదవ తరగతి',9:'తొమ్మిదవ తరగతి',10:'పదవ తరగతి'},h='';
-  [6,7,8,9,10].forEach(function(c){
-    h+='<div class="zcls z'+c+'"><div class="zrow"><div class="zbar" onclick="classOpen('+c+')">'+N[c]+'</div><div class="zbadge" onclick="classOpen('+c+')">'+c+'</div></div>'+
-       '<div class="zsub" onclick="classOpen('+c+')">📘 సాంఘిక శాస్త్రం<small>Social Studies</small></div></div>';
-  });
-  h+='<div class="zcenter"><div class="ztree">'+tlmTreeSVG()+'</div><div class="zbrand">TLM FOR ALL</div></div>';
-  openM('<div class="zv"><h2 class="ztitle">📚 Classes Zone</h2><div class="zgrid">'+h+'</div></div>');
-}
-function classOpen(c){try{localStorage.setItem('tlm-last-class',String(c))}catch(e){}chapters(c,'Social Studies')}
-function subjects(c){try{localStorage.setItem('tlm-last-class',String(c))}catch(e){}let a=['Social Studies'].map(s=>`<div class="step" onclick="chapters(${c},'${s}')"><b>${s}</b><small>Open →</small></div>`).join('');openM(`<button class="back" onclick="classList2()">← Classes</button><h2>Class ${c}</h2><p>Select Subject</p><div class="steps">${a}</div>`)}
+function classes(){openM('<h2>📚 Classes Zone</h2><p>Select State first.</p><div class="steps"><div class="step" onclick="classList2()"><b>🇮🇳 Telangana SCERT</b><small>Open State →</small></div></div>')}
+function classList2(){let a='';for(let i=1;i<=10;i++)a+=`<div class="step" onclick="subjects(${i})"><b>Class ${i}</b><small>Open →</small></div>`;openM('<button class="back" onclick="classes()">← State</button><h2>Telangana SCERT</h2><p>Select Class</p><div class="steps">'+a+'</div>')}
+function subjects(c){try{localStorage.setItem('tlm-last-class',String(c))}catch(e){}let a=['Telugu','Hindi','English','Mathematics','Science','Social Studies'].map(s=>`<div class="step" onclick="chapters(${c},'${s}')"><b>${s}</b><small>Open →</small></div>`).join('');openM(`<button class="back" onclick="classList2()">← Classes</button><h2>Class ${c}</h2><p>Select Subject</p><div class="steps">${a}</div>`)}
 
       /* =========================================================
    TLM FOR ALL — CLASSES ZONE
@@ -3099,8 +3012,8 @@ function chapters(c,s){
 
     openM(`
       <button class="back"
-              onclick="classList2()">
-        ← Classes
+              onclick="subjects(${c})">
+        ← Subjects
       </button>
 
       <h2>Class 6 • Social Studies</h2>
@@ -3143,8 +3056,8 @@ function chapters(c,s){
 
   openM(`
     <button class="back"
-            onclick="classList2()">
-      ← Classes
+            onclick="subjects(${c})">
+      ← Subjects
     </button>
 
     <h2>Class ${c} • ${s}</h2>
@@ -3164,19 +3077,6 @@ function chapters(c,s){
    OPEN CHAPTER
    ========================= */
 
-function tlmResourceView(items){
-  var d=document.createElement('div');d.innerHTML=items;
-  var order=[['PDF','Chapter PDF'],['Complete Chapter PPT','Complete Chapter PPT'],['Period','Period-wise PPT'],['Doing','Learning with Doing'],['Video','Videos']],h='';
-  var steps=[].slice.call(d.querySelectorAll('.step'));
-  order.forEach(function(o){
-    var st=steps.filter(function(x){var b=x.querySelector('b');return b&&(o[0]==='PDF'?/Chapter PDF/.test(b.textContent):b.textContent.indexOf(o[0])>-1)})[0];
-    if(!st)return;
-    var b=st.querySelector('b').textContent.trim(),ic=b.split(' ')[0],sm=st.querySelector('small'),sub=sm?sm.textContent.replace(/\s+/g,' ').trim():'';
-    var oc=st.getAttribute('onclick')||'';
-    h+='<div class="rt"'+(oc?' onclick="'+oc.replace(/"/g,'&quot;')+'"':'')+'><div class="rbadge">'+ic+'</div><div class="rbar">'+o[1]+'</div><small>'+sub.replace(/Open →/,'').trim()+'</small></div>';
-  });
-  return '<div class="zv rv"><div class="rgrid">'+h+'</div></div>';
-}
 async function chapter(c,s,n){
 
   /* CLASS 6 SOCIAL SPECIAL */
@@ -3327,17 +3227,8 @@ if (Number(n) === 10) {
 }
 
 
- /* LEARNING WITH DOING (Chapter 1) */
-const DOING = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21]; /* ready pages: class6-social-chN.html */
-const DOING_SOON = [];             /* add numbers here until their page is uploaded */
-if (DOING_SOON.includes(Number(n))) {
-  items += `
-    <div class="step">
-      <b>🧪 Learning with Doing</b>
-      <small>చేస్తూ నేర్చుకో • త్వరలో | Coming soon</small>
-    </div>
-  `;
-} else if (DOING.includes(Number(n))) {
+ /* LEARNING WITH DOING (all chapters 1-21: built ones open, the rest show "coming soon") */
+if (DOING_CH.includes(Number(n))) {
   items += `
     <div class="step"
          onclick="tlmView('class6-social-ch${Number(n)}.html','🧪 Learning with Doing')"
@@ -3347,7 +3238,19 @@ if (DOING_SOON.includes(Number(n))) {
       <small>చేస్తూ నేర్చుకో • Games &amp; Activities<br>Open →</small>
     </div>
   `;
+} else {
+  items += `
+    <div class="step"
+         style="opacity:.65"
+         onclick="this.querySelector('small').innerHTML='⏳ త్వరలో వస్తుంది • Coming soon'"
+         role="button"
+         tabindex="0">
+      <b>🧪 Learning with Doing</b>
+      <small>చేస్తూ నేర్చుకో • Coming soon ⏳</small>
+    </div>
+  `;
 }
+
 
 /* OTHER RESOURCE SECTIONS */
 
@@ -3360,8 +3263,86 @@ items += `
   </div>
 
   <div class="step"
+       onclick="window.location.href='pages/teacher-plan.html'">
+    <b>👨‍🏫 Teaching Notes</b>
+    <small>Open →</small>
+  </div>
+
+  <div class="step"
+       onclick="window.location.href='pages/student-notes.html'">
+    <b>📘 Student Notes</b>
+    <small>Open →</small>
+  </div>
+
+  <div class="step"
        onclick="window.location.href='pages/chapter1-resources.html'">
     <b>🎥 Videos</b>
+    <small>Open →</small>
+  </div>
+
+  <div class="step"
+       onclick="window.location.href='pages/chapter1-resources.html'">
+    <b>🧩 Activities</b>
+    <small>Open →</small>
+  </div>
+
+  <div class="step"
+       onclick="window.location.href='pages/chapter1-resources.html'">
+    <b>🛠️ TLM Materials</b>
+    <small>Open →</small>
+  </div>
+
+  <div class="step"
+       onclick="window.location.href='pages/chapter1-resources.html'">
+    <b>📝 Worksheets</b>
+    <small>Open →</small>
+  </div>
+
+  <div class="step"
+       onclick="window.location.href='pages/chapter1-resources.html'">
+    <b>❓ Practice Questions</b>
+    <small>Open →</small>
+  </div>
+
+  <div class="step"
+       onclick="window.location.href='pages/assessment.html'">
+    <b>📋 FA / SA</b>
+    <small>Open →</small>
+  </div>
+
+  <div class="step"
+       onclick="window.location.href='pages/cce-rubric.html'">
+    <b>📊 CCE Rubric</b>
+    <small>Open →</small>
+  </div>
+
+  <div class="step"
+       onclick="window.location.href='pages/cce-project.html'">
+    <b>🏆 Project Work</b>
+    <small>Open →</small>
+  </div>
+
+  <div class="step"
+       onclick="window.location.href='pages/chapter1-resources.html'">
+    <b>🏠 Homework</b>
+    <small>Open →</small>
+  </div>
+
+  <div class="step"
+       onclick="window.location.href='pages/chapter1-resources.html'">
+    <b>🧠 Mind Map</b>
+    <small>Open →</small>
+  </div>
+
+  <div class="step"
+       onclick="window.location.href='pages/chapter1-resources.html'">
+    <b>🃏 Flash Cards</b>
+    <small>Open →</small>
+  </div>
+
+  <div class="step"
+       onclick="window.location.href='pages/question-bank.html'">
+    <b>🎯 Quiz</b>
     <small>Open →</small>
   </div>
 
@@ -3390,7 +3371,9 @@ items += `
         </p>
 
 
-        ${tlmResourceView(items)}
+        <div class="steps">
+          ${items}
+        </div>
 
       `);
 
@@ -4429,6 +4412,8 @@ var TLM_FILE_MAP={};
 <script src="tlm-bar.js"></script>
 <script>
 /* ===== v11: Today's Class - Class -> Subject, remembers the last class on this device ===== */
+/* chapters that have a Learning-with-Doing page (class6-social-ch{N}.html). Add a number here for each new chapter. */
+const DOING_CH=[1,2,10,11,12,19,20,21];
 function todayLast(){var c=0;try{c=parseInt(localStorage.getItem('tlm-last-class'),10)||0}catch(e){}return(c>=1&&c<=10)?c:0}
 function todayClasses(){var a='';for(var i=1;i<=10;i++)a+='<div class="step" onclick="todaySubjects('+i+')"><b>Class '+i+'</b><small>Open →</small></div>';
   openM('<h2>💡 Today’s Class</h2><p>Select Class</p><div class="steps">'+a+'</div>')}
@@ -4438,187 +4423,5 @@ function todaySubjects(c){try{localStorage.setItem('tlm-last-class',String(c))}c
 function todayClass(){var c=todayLast();if(c)todaySubjects(c);else todayClasses()}
 function todayHintUpdate(){var p=document.getElementById('todayHint'),c=todayLast();if(p)p.textContent=c?('Continue with Class '+c+' • tap to open subjects'):'Class → Subject → Chapters. Opens your last class.'}
 todayHintUpdate();
-</script>
-<script>
-/* ===== Learning with Doing (subject-wise) + TLM Earth ===== */
-var DOING_SUBJECTS=[['Telugu','తెలుగు'],['Hindi','हिन्दी'],['English','English'],['Mathematics','గణితం'],['Science','సైన్స్'],['Social Studies','సాంఘిక శాస్త్రం'],['EVS','పరిసరాల విజ్ఞానం']];
-var DOING_ITEMS={'Social Studies':[['🌍','భూగోళం (Globe)','doing/globe.html'],['🛰️','Google Earth','https://earth.google.com/web/']]};
-function doingSubjects(){var a=DOING_SUBJECTS.map(function(s){return'<div class="step" onclick="doingSub(\''+s[0]+'\')"><b>'+s[0]+'</b><small>'+s[1]+' • Open →</small></div>'}).join('');
-  openM('<h2>🧪 Learning with Doing</h2><p>చేస్తూ నేర్చుకో • Select Subject</p><div class="steps">'+a+'</div>')}
-function doingSub(n){var it=DOING_ITEMS[n]||[],a=it.length?it.map(function(x){return'<div class="step" onclick="doingOpen(\''+x[2]+'\')"><b>'+x[0]+' '+x[1]+'</b><small>Open →</small></div>'}).join(''):'<div class="step"><b>🚧 త్వరలో</b><small>Coming soon</small></div>';
-  openM('<button class="back" onclick="doingSubjects()">← Subjects</button><h2>🧪 '+n+'</h2><div class="steps">'+a+'</div>')}
-function doingOpen(u){window.open(u,'_blank')}
-function openEarth(){window.open('https://earth.google.com/web/','_blank')}
-</script>
-<button id="clickSnd" title="Click sound">🔔</button>
-<script>
-(function(){
-  var ctx=null,on=true;
-  try{on=localStorage.getItem('tlm-click-snd')!=='off'}catch(e){}
-  var btn=document.getElementById('clickSnd');btn.textContent=on?'🔔':'🔕';
-  function ac(){if(!ctx){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C()}if(ctx.state==='suspended')ctx.resume();return ctx}
-  function chime(){if(!on)return;var c=ac();if(!c)return;var t=c.currentTime;
-    var base=[520,560,620,680][Math.floor(Math.random()*4)];
-    var o=c.createOscillator(),g=c.createGain();
-    o.type='sine';o.frequency.setValueAtTime(base,t);o.frequency.exponentialRampToValueAtTime(base*2.2,t+0.07);
-    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.28,t+0.008);g.gain.exponentialRampToValueAtTime(0.0001,t+0.16);
-    o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+0.2);
-    var o2=c.createOscillator(),g2=c.createGain();
-    o2.type='triangle';o2.frequency.setValueAtTime(2400,t);o2.frequency.exponentialRampToValueAtTime(1500,t+0.03);
-    g2.gain.setValueAtTime(0.0001,t);g2.gain.exponentialRampToValueAtTime(0.06,t+0.003);g2.gain.exponentialRampToValueAtTime(0.0001,t+0.05);
-    o2.connect(g2);g2.connect(c.destination);o2.start(t);o2.stop(t+0.06)}
-  document.addEventListener('click',function(e){
-    var b=e.target.closest&&e.target.closest('#modal .back');
-    if(b&&depth>1){e.preventDefault();e.stopImmediatePropagation();history.back();return}
-    if(e.target.closest&&e.target.closest('#modal'))navTok=Date.now();
-  },true);
-  addEventListener('keydown',function(e){
-    if(e.key==='Escape'&&shown()&&depth>0){history.back()}
-    if(viewerOpen&&(e.ctrlKey||e.metaKey)&&/^[spu]$/i.test(e.key)){e.preventDefault()}
-  });
-
-  /* ---- colourful cards: every class and subject gets its own colour ---- */
-  var PAL=[['#ff6b6b','#ee0979'],['#ff9a3c','#ff5e00'],['#f7b733','#f4511e'],['#38ef7d','#11998e'],['#00c6ff','#0072ff'],
-           ['#7f5cff','#4a2bd9'],['#f857a6','#c2185b'],['#00d2a0','#0a8f6a'],['#4facfe','#2a5298'],['#c471ed','#6a1b9a']];
-  var SUB={telugu:['#ff9a3c','#e65100'],hindi:['#f857a6','#c2185b'],english:['#00c6ff','#0072ff'],math:['#7f5cff','#4a2bd9'],science:['#38ef7d','#0e8f6a'],social:['#f7b733','#c0580a']};
-  function paint(){
-    var steps=content.querySelectorAll('.step:not(.tc)');
-    steps.forEach(function(el,i){
-      var t=((el.querySelector('b')||el).textContent||'').trim(),m=t.match(/class\s*(\d+)/i),c;
-      if(m)c=PAL[(parseInt(m[1],10)-1)%10];
-      else{var l=t.toLowerCase();for(var k in SUB)if(l.indexOf(k)>-1){c=SUB[k];break}}
-      if(!c)c=PAL[(i+3)%10];
-      el.classList.add('tc');el.style.background='linear-gradient(135deg,'+c[0]+','+c[1]+')';
-    });
-  }
-  new MutationObserver(paint).observe(content,{childList:true,subtree:true});
-
-  /* ---- document viewer (PDF.js for repo PDFs, safe embeds for Drive / Slides / PPT) ---- */
-  var libP=null,token=0,zoom=1,curDoc=null,pages=[],io=null,curUrl='';
-  function loadLib(){
-    if(window.pdfjsLib)return Promise.resolve();
-    if(libP)return libP;
-    libP=new Promise(function(res,rej){var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
-      sc.onload=function(){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';res()};sc.onerror=function(){libP=null;rej()};document.head.appendChild(sc)});
-    return libP;
-  }
-  function kind(u){
-    var m;
-    if((m=u.match(/docs\.google\.com\/presentation\/d\/([\w-]+)/)))return {t:'frame',u:'https://docs.google.com/presentation/d/'+m[1]+'/embed?start=false&loop=false&rm=minimal',block:false};
-    if((m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/))){
-      if(TLM_FILE_MAP[m[1]])return {t:'pdf',u:tlmSiteUrl(TLM_FILE_MAP[m[1]])};
-      return {t:'frame',u:'https://drive.google.com/file/d/'+m[1]+'/preview',block:true};
-    }
-    if(/(^|\/)class\d+-[a-z]+-ch\d+\.html(\?|#|$)/i.test(u))return {t:'frame',u:u,block:false};
-    if(/\.pdf(\?|#|$)/i.test(u))return {t:'pdf',u:u};
-    if(/\.(pptx?|docx?)(\?|#|$)/i.test(u))return {t:'frame',u:'https://view.officeapps.live.com/op/embed.aspx?src='+encodeURIComponent(u),block:true};
-    return null;
-  }
-  window.tlmView=function(u,title){
-    var k=kind(String(u));if(!k){window.open(u,'_blank');return}
-    var name=title||decodeURIComponent((String(u).split('/').pop()||'Document').split('?')[0]).replace(/\.(pdf|pptx?|docx?)$/i,'')||'Document';
-    var en={view:{k:k,title:name}};
-    if(!shown()||!stack.length){stack=[en];depth=1;history.pushState({tlm:1},'')}
-    else{var top=stack[stack.length-1];if(top.view){stack[stack.length-1]=en}else{top.html=content.innerHTML;stack.push(en);depth++;history.pushState({tlm:depth},'')}}
-    render(en);
-  };
-  var _wo=window.open;
-  window.open=function(u){
-    try{if(u&&kind(String(u))){window.tlmView(String(u));return null}}catch(e){}
-    return _wo.apply(window,arguments);
-  };
-  function hideView(){
-    if(!pv.classList.contains('show'))return;
-    pv.classList.remove('show');viewerOpen=false;token++;pvB.innerHTML='';pvP.textContent='';
-    if(io){io.disconnect();io=null}if(curDoc){try{curDoc.destroy()}catch(e){}curDoc=null}pages=[];
-  }
-  function showView(v){
-    token++;var my=token;pvT.textContent=v.title;pvP.textContent='';pvB.innerHTML='';zoom=1;
-    pv.classList.add('show');viewerOpen=true;pv.oncontextmenu=function(e){e.preventDefault()};
-    document.getElementById('pvO').style.display=document.getElementById('pvI').style.display=v.k.t==='pdf'?'':'none';
-    if(v.k.t==='frame'){
-      var f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');f.setAttribute('allow','fullscreen');f.src=v.k.u;pvB.appendChild(f);
-      if(v.k.block){var b=document.createElement('div');b.className='pv-block';pvB.appendChild(b)}
-      return;
-    }
-    pvB.innerHTML='<div class="pv-msg">Loading…</div>';curUrl=v.k.u;
-    loadLib().then(function(){return pdfjsLib.getDocument({url:v.k.u,rangeChunkSize:131072}).promise}).then(function(doc){
-      if(my!==token){try{doc.destroy()}catch(e){}return}
-      curDoc=doc;return doc.getPage(1).then(function(p1){if(my!==token)return;build(doc,p1,my)});
-    }).catch(function(){if(my===token)pvB.innerHTML='<div class="pv-msg">⚠️ This file could not be opened.<br>Please check your internet and try again.</div>'});
-  }
-  function fitW(){return Math.max(240,pvB.clientWidth-20)*zoom}
-  function build(doc,p1,my){
-    var vp1=p1.getViewport({scale:1}),ratio=vp1.height/vp1.width;
-    pvB.innerHTML='<div class="pv-pages" id="pvPg"></div>';var host=document.getElementById('pvPg');pages=[];
-    for(var i=1;i<=doc.numPages;i++){var c=document.createElement('canvas');c.dataset.n=i;host.appendChild(c);pages.push({c:c,done:false,ratio:ratio,task:null})}
-    size();
-    if(io)io.disconnect();
-    io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)draw(doc,+e.target.dataset.n,my)})},{root:pvB,rootMargin:'600px 0px'});
-    pages.forEach(function(p){io.observe(p.c)});
-    pvP.textContent='1 / '+doc.numPages;
-    pvB.onscroll=function(){var y=pvB.scrollTop+pvB.clientHeight/3,n=1;for(var i=0;i<pages.length;i++){if(pages[i].c.offsetTop<=y)n=i+1;else break}pvP.textContent=n+' / '+pages.length};
-  }
-  function size(){var w=fitW();pages.forEach(function(p){p.c.style.width=w+'px';p.c.style.height=(w*p.ratio)+'px';p.done=false;if(p.task){try{p.task.cancel()}catch(e){}p.task=null}})}
-  function draw(doc,n,my){
-    var p=pages[n-1];if(!p||p.done||p.task||my!==token)return;
-    doc.getPage(n).then(function(pg){
-      if(my!==token)return;var w=fitW(),dpr=Math.min(window.devicePixelRatio||1,2),vp0=pg.getViewport({scale:1}),sc=w/vp0.width*dpr,vp=pg.getViewport({scale:sc});
-      p.ratio=vp0.height/vp0.width;p.c.width=Math.floor(vp.width);p.c.height=Math.floor(vp.height);p.c.style.width=w+'px';p.c.style.height=(w*p.ratio)+'px';
-      p.task=pg.render({canvasContext:p.c.getContext('2d'),viewport:vp});
-      p.task.promise.then(function(){p.done=true;p.task=null}).catch(function(){p.task=null});
-    });
-  }
-  function rezoom(f){zoom=Math.min(3,Math.max(.6,zoom*f));if(!pages.length)return;var r=pvB.scrollTop/(pvB.scrollHeight||1);size();pvB.scrollTop=r*pvB.scrollHeight;
-    pages.forEach(function(p){if(io){io.unobserve(p.c);io.observe(p.c)}})}
-  document.getElementById('pvI').onclick=function(){rezoom(1.25)};
-  document.getElementById('pvO').onclick=function(){rezoom(.8)};
-  document.getElementById('pvX').onclick=function(){if(depth>0)history.back();else hideView()};
-})();
-</script>
-<script src="tlm-bar.js"></script>
-<script>
-/* ===== v11: Today's Class - Class -> Subject, remembers the last class on this device ===== */
-function todayLast(){var c=0;try{c=parseInt(localStorage.getItem('tlm-last-class'),10)||0}catch(e){}return(c>=1&&c<=10)?c:0}
-function todayClasses(){var a='';for(var i=1;i<=10;i++)a+='<div class="step" onclick="todaySubjects('+i+')"><b>Class '+i+'</b><small>Open →</small></div>';
-  openM('<h2>💡 Today’s Class</h2><p>Select Class</p><div class="steps">'+a+'</div>')}
-function todaySubjects(c){try{localStorage.setItem('tlm-last-class',String(c))}catch(e){}
-  var a=['Telugu','Hindi','English','Mathematics','Science','Social Studies'].map(function(s){return'<div class="step" onclick="chapters('+c+',\''+s+'\')"><b>'+s+'</b><small>Open →</small></div>'}).join('');
-  openM('<button class="back" onclick="todayClasses()">← Change Class</button><h2>💡 Today’s Class • Class '+c+'</h2><p>Select Subject</p><div class="steps">'+a+'</div>');todayHintUpdate()}
-function todayClass(){var c=todayLast();if(c)todaySubjects(c);else todayClasses()}
-function todayHintUpdate(){var p=document.getElementById('todayHint'),c=todayLast();if(p)p.textContent=c?('Continue with Class '+c+' • tap to open subjects'):'Class → Subject → Chapters. Opens your last class.'}
-todayHintUpdate();
-</script>
-<script>
-/* ===== Learning with Doing (subject-wise) + TLM Earth ===== */
-var DOING_SUBJECTS=[['Telugu','తెలుగు'],['Hindi','हिन्दी'],['English','English'],['Mathematics','గణితం'],['Science','సైన్స్'],['Social Studies','సాంఘిక శాస్త్రం'],['EVS','పరిసరాల విజ్ఞానం']];
-var DOING_ITEMS={'Social Studies':[['🌍','భూగోళం (Globe)','doing/globe.html'],['🛰️','Google Earth','https://earth.google.com/web/']]};
-function doingSubjects(){var a=DOING_SUBJECTS.map(function(s){return'<div class="step" onclick="doingSub(\''+s[0]+'\')"><b>'+s[0]+'</b><small>'+s[1]+' • Open →</small></div>'}).join('');
-  openM('<h2>🧪 Learning with Doing</h2><p>చేస్తూ నేర్చుకో • Select Subject</p><div class="steps">'+a+'</div>')}
-function doingSub(n){var it=DOING_ITEMS[n]||[],a=it.length?it.map(function(x){return'<div class="step" onclick="doingOpen(\''+x[2]+'\')"><b>'+x[0]+' '+x[1]+'</b><small>Open →</small></div>'}).join(''):'<div class="step"><b>🚧 త్వరలో</b><small>Coming soon</small></div>';
-  openM('<button class="back" onclick="doingSubjects()">← Subjects</button><h2>🧪 '+n+'</h2><div class="steps">'+a+'</div>')}
-function doingOpen(u){window.open(u,'_blank')}
-function openEarth(){window.open('https://earth.google.com/web/','_blank')}
-</script>
-<button id="clickSnd" title="Click sound">🔔</button>
-<script>
-(function(){
-  var ctx=null,on=true;
-  try{on=localStorage.getItem('tlm-click-snd')!=='off'}catch(e){}
-  var btn=document.getElementById('clickSnd');btn.textContent=on?'🔔':'🔕';
-  function ac(){if(!ctx){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C()}if(ctx.state==='suspended')ctx.resume();return ctx}
-  function tone(f,t,v,d){var o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),lp=ctx.createBiquadFilter();
-    o.type='sine';o.frequency.value=f;o2.type='triangle';o2.frequency.value=f*2.005;
-    lp.type='lowpass';lp.frequency.value=3200;
-    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
-    var g2=ctx.createGain();g2.gain.value=0.18;
-    o.connect(g);o2.connect(g2);g2.connect(g);g.connect(lp);lp.connect(ctx.destination);
-    o.start(t);o2.start(t);o.stop(t+d+0.05);o2.stop(t+d+0.05)}
-  function chime(){if(!on)return;var c=ac();if(!c)return;var i;do{i=Math.floor(Math.random()*notes.length)}while(i===last);last=i;
-    var t=c.currentTime,f=notes[i];tone(f,t,0.13,0.7);tone(f*1.5,t+0.07,0.07,0.6)}
-  document.addEventListener('click',function(e){var x=e.target;if(x.closest&&x.closest('#clickSnd'))return;
-    if(x.closest&&x.closest('.card,.step,.rt,.zsub,.zbar,.zbadge,.back,.close,button,a,.daily article,[onclick]'))chime()},true);
-  btn.onclick=function(){on=!on;try{localStorage.setItem('tlm-click-snd',on?'on':'off')}catch(e){}btn.textContent=on?'🔔':'🔕';if(on){ac();chime()}};
-})();
 </script>
 </body></html>
