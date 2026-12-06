@@ -3219,8 +3219,8 @@ async function chapter(c,s,n){
 
     try{
 
-      const files =
-        await getTlmGithubFiles(folder);
+      let files = [];
+      try{ files = await getTlmGithubFiles(folder); }catch(err){ files = []; }
 
 
       /* Find chapter PDF */
@@ -3273,12 +3273,13 @@ async function chapter(c,s,n){
       }else{
 
         items += `
-          <div class="step">
+          <div class="step"
+               onclick="openTlmPdf('${folder}')">
 
             <b>📕 Complete Chapter PDF</b>
 
             <small>
-              PDF not found
+              Open PDF →
             </small>
 
           </div>
@@ -4453,157 +4454,7 @@ function openEarth(){window.open('https://earth.google.com/web/','_blank')}
 <button id="clickSnd" title="Click sound">🔔</button>
 <script>
 (function(){
-  var ctx=null,on=true;
-  try{on=localStorage.getItem('tlm-click-snd')!=='off'}catch(e){}
-  var btn=document.getElementById('clickSnd');btn.textContent=on?'🔔':'🔕';
-  function ac(){if(!ctx){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C()}if(ctx.state==='suspended')ctx.resume();return ctx}
-  function chime(){if(!on)return;var c=ac();if(!c)return;var t=c.currentTime;
-    var base=[520,560,620,680][Math.floor(Math.random()*4)];
-    var o=c.createOscillator(),g=c.createGain();
-    o.type='sine';o.frequency.setValueAtTime(base,t);o.frequency.exponentialRampToValueAtTime(base*2.2,t+0.07);
-    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.28,t+0.008);g.gain.exponentialRampToValueAtTime(0.0001,t+0.16);
-    o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+0.2);
-    var o2=c.createOscillator(),g2=c.createGain();
-    o2.type='triangle';o2.frequency.setValueAtTime(2400,t);o2.frequency.exponentialRampToValueAtTime(1500,t+0.03);
-    g2.gain.setValueAtTime(0.0001,t);g2.gain.exponentialRampToValueAtTime(0.06,t+0.003);g2.gain.exponentialRampToValueAtTime(0.0001,t+0.05);
-    o2.connect(g2);g2.connect(c.destination);o2.start(t);o2.stop(t+0.06)}
-  document.addEventListener('click',function(e){
-    var b=e.target.closest&&e.target.closest('#modal .back');
-    if(b&&depth>1){e.preventDefault();e.stopImmediatePropagation();history.back();return}
-    if(e.target.closest&&e.target.closest('#modal'))navTok=Date.now();
-  },true);
-  addEventListener('keydown',function(e){
-    if(e.key==='Escape'&&shown()&&depth>0){history.back()}
-    if(viewerOpen&&(e.ctrlKey||e.metaKey)&&/^[spu]$/i.test(e.key)){e.preventDefault()}
-  });
-
-  /* ---- colourful cards: every class and subject gets its own colour ---- */
-  var PAL=[['#ff6b6b','#ee0979'],['#ff9a3c','#ff5e00'],['#f7b733','#f4511e'],['#38ef7d','#11998e'],['#00c6ff','#0072ff'],
-           ['#7f5cff','#4a2bd9'],['#f857a6','#c2185b'],['#00d2a0','#0a8f6a'],['#4facfe','#2a5298'],['#c471ed','#6a1b9a']];
-  var SUB={telugu:['#ff9a3c','#e65100'],hindi:['#f857a6','#c2185b'],english:['#00c6ff','#0072ff'],math:['#7f5cff','#4a2bd9'],science:['#38ef7d','#0e8f6a'],social:['#f7b733','#c0580a']};
-  function paint(){
-    var steps=content.querySelectorAll('.step:not(.tc)');
-    steps.forEach(function(el,i){
-      var t=((el.querySelector('b')||el).textContent||'').trim(),m=t.match(/class\s*(\d+)/i),c;
-      if(m)c=PAL[(parseInt(m[1],10)-1)%10];
-      else{var l=t.toLowerCase();for(var k in SUB)if(l.indexOf(k)>-1){c=SUB[k];break}}
-      if(!c)c=PAL[(i+3)%10];
-      el.classList.add('tc');el.style.background='linear-gradient(135deg,'+c[0]+','+c[1]+')';
-    });
-  }
-  new MutationObserver(paint).observe(content,{childList:true,subtree:true});
-
-  /* ---- document viewer (PDF.js for repo PDFs, safe embeds for Drive / Slides / PPT) ---- */
-  var libP=null,token=0,zoom=1,curDoc=null,pages=[],io=null,curUrl='';
-  function loadLib(){
-    if(window.pdfjsLib)return Promise.resolve();
-    if(libP)return libP;
-    libP=new Promise(function(res,rej){var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
-      sc.onload=function(){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';res()};sc.onerror=function(){libP=null;rej()};document.head.appendChild(sc)});
-    return libP;
-  }
-  function kind(u){
-    var m;
-    if((m=u.match(/docs\.google\.com\/presentation\/d\/([\w-]+)/)))return {t:'frame',u:'https://docs.google.com/presentation/d/'+m[1]+'/embed?start=false&loop=false&rm=minimal',block:false};
-    if((m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/))){
-      if(TLM_FILE_MAP[m[1]])return {t:'pdf',u:tlmSiteUrl(TLM_FILE_MAP[m[1]])};
-      return {t:'frame',u:'https://drive.google.com/file/d/'+m[1]+'/preview',block:true};
-    }
-    if(/(^|\/)class\d+-[a-z]+-ch\d+\.html(\?|#|$)/i.test(u))return {t:'frame',u:u,block:false};
-    if(/\.pdf(\?|#|$)/i.test(u))return {t:'pdf',u:u};
-    if(/\.(pptx?|docx?)(\?|#|$)/i.test(u))return {t:'frame',u:'https://view.officeapps.live.com/op/embed.aspx?src='+encodeURIComponent(u),block:true};
-    return null;
-  }
-  window.tlmView=function(u,title){
-    var k=kind(String(u));if(!k){window.open(u,'_blank');return}
-    var name=title||decodeURIComponent((String(u).split('/').pop()||'Document').split('?')[0]).replace(/\.(pdf|pptx?|docx?)$/i,'')||'Document';
-    var en={view:{k:k,title:name}};
-    if(!shown()||!stack.length){stack=[en];depth=1;history.pushState({tlm:1},'')}
-    else{var top=stack[stack.length-1];if(top.view){stack[stack.length-1]=en}else{top.html=content.innerHTML;stack.push(en);depth++;history.pushState({tlm:depth},'')}}
-    render(en);
-  };
-  var _wo=window.open;
-  window.open=function(u){
-    try{if(u&&kind(String(u))){window.tlmView(String(u));return null}}catch(e){}
-    return _wo.apply(window,arguments);
-  };
-  function hideView(){
-    if(!pv.classList.contains('show'))return;
-    pv.classList.remove('show');viewerOpen=false;token++;pvB.innerHTML='';pvP.textContent='';
-    if(io){io.disconnect();io=null}if(curDoc){try{curDoc.destroy()}catch(e){}curDoc=null}pages=[];
-  }
-  function showView(v){
-    token++;var my=token;pvT.textContent=v.title;pvP.textContent='';pvB.innerHTML='';zoom=1;
-    pv.classList.add('show');viewerOpen=true;pv.oncontextmenu=function(e){e.preventDefault()};
-    document.getElementById('pvO').style.display=document.getElementById('pvI').style.display=v.k.t==='pdf'?'':'none';
-    if(v.k.t==='frame'){
-      var f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');f.setAttribute('allow','fullscreen');f.src=v.k.u;pvB.appendChild(f);
-      if(v.k.block){var b=document.createElement('div');b.className='pv-block';pvB.appendChild(b)}
-      return;
-    }
-    pvB.innerHTML='<div class="pv-msg">Loading…</div>';curUrl=v.k.u;
-    loadLib().then(function(){return pdfjsLib.getDocument({url:v.k.u,rangeChunkSize:131072}).promise}).then(function(doc){
-      if(my!==token){try{doc.destroy()}catch(e){}return}
-      curDoc=doc;return doc.getPage(1).then(function(p1){if(my!==token)return;build(doc,p1,my)});
-    }).catch(function(){if(my===token)pvB.innerHTML='<div class="pv-msg">⚠️ This file could not be opened.<br>Please check your internet and try again.</div>'});
-  }
-  function fitW(){return Math.max(240,pvB.clientWidth-20)*zoom}
-  function build(doc,p1,my){
-    var vp1=p1.getViewport({scale:1}),ratio=vp1.height/vp1.width;
-    pvB.innerHTML='<div class="pv-pages" id="pvPg"></div>';var host=document.getElementById('pvPg');pages=[];
-    for(var i=1;i<=doc.numPages;i++){var c=document.createElement('canvas');c.dataset.n=i;host.appendChild(c);pages.push({c:c,done:false,ratio:ratio,task:null})}
-    size();
-    if(io)io.disconnect();
-    io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)draw(doc,+e.target.dataset.n,my)})},{root:pvB,rootMargin:'600px 0px'});
-    pages.forEach(function(p){io.observe(p.c)});
-    pvP.textContent='1 / '+doc.numPages;
-    pvB.onscroll=function(){var y=pvB.scrollTop+pvB.clientHeight/3,n=1;for(var i=0;i<pages.length;i++){if(pages[i].c.offsetTop<=y)n=i+1;else break}pvP.textContent=n+' / '+pages.length};
-  }
-  function size(){var w=fitW();pages.forEach(function(p){p.c.style.width=w+'px';p.c.style.height=(w*p.ratio)+'px';p.done=false;if(p.task){try{p.task.cancel()}catch(e){}p.task=null}})}
-  function draw(doc,n,my){
-    var p=pages[n-1];if(!p||p.done||p.task||my!==token)return;
-    doc.getPage(n).then(function(pg){
-      if(my!==token)return;var w=fitW(),dpr=Math.min(window.devicePixelRatio||1,2),vp0=pg.getViewport({scale:1}),sc=w/vp0.width*dpr,vp=pg.getViewport({scale:sc});
-      p.ratio=vp0.height/vp0.width;p.c.width=Math.floor(vp.width);p.c.height=Math.floor(vp.height);p.c.style.width=w+'px';p.c.style.height=(w*p.ratio)+'px';
-      p.task=pg.render({canvasContext:p.c.getContext('2d'),viewport:vp});
-      p.task.promise.then(function(){p.done=true;p.task=null}).catch(function(){p.task=null});
-    });
-  }
-  function rezoom(f){zoom=Math.min(3,Math.max(.6,zoom*f));if(!pages.length)return;var r=pvB.scrollTop/(pvB.scrollHeight||1);size();pvB.scrollTop=r*pvB.scrollHeight;
-    pages.forEach(function(p){if(io){io.unobserve(p.c);io.observe(p.c)}})}
-  document.getElementById('pvI').onclick=function(){rezoom(1.25)};
-  document.getElementById('pvO').onclick=function(){rezoom(.8)};
-  document.getElementById('pvX').onclick=function(){if(depth>0)history.back();else hideView()};
-})();
-</script>
-<script src="tlm-bar.js"></script>
-<script>
-/* ===== v11: Today's Class - Class -> Subject, remembers the last class on this device ===== */
-function todayLast(){var c=0;try{c=parseInt(localStorage.getItem('tlm-last-class'),10)||0}catch(e){}return(c>=1&&c<=10)?c:0}
-function todayClasses(){var a='';for(var i=1;i<=10;i++)a+='<div class="step" onclick="todaySubjects('+i+')"><b>Class '+i+'</b><small>Open →</small></div>';
-  openM('<h2>💡 Today’s Class</h2><p>Select Class</p><div class="steps">'+a+'</div>')}
-function todaySubjects(c){try{localStorage.setItem('tlm-last-class',String(c))}catch(e){}
-  var a=['Telugu','Hindi','English','Mathematics','Science','Social Studies'].map(function(s){return'<div class="step" onclick="chapters('+c+',\''+s+'\')"><b>'+s+'</b><small>Open →</small></div>'}).join('');
-  openM('<button class="back" onclick="todayClasses()">← Change Class</button><h2>💡 Today’s Class • Class '+c+'</h2><p>Select Subject</p><div class="steps">'+a+'</div>');todayHintUpdate()}
-function todayClass(){var c=todayLast();if(c)todaySubjects(c);else todayClasses()}
-function todayHintUpdate(){var p=document.getElementById('todayHint'),c=todayLast();if(p)p.textContent=c?('Continue with Class '+c+' • tap to open subjects'):'Class → Subject → Chapters. Opens your last class.'}
-todayHintUpdate();
-</script>
-<script>
-/* ===== Learning with Doing (subject-wise) + TLM Earth ===== */
-var DOING_SUBJECTS=[['Telugu','తెలుగు'],['Hindi','हिन्दी'],['English','English'],['Mathematics','గణితం'],['Science','సైన్స్'],['Social Studies','సాంఘిక శాస్త్రం'],['EVS','పరిసరాల విజ్ఞానం']];
-var DOING_ITEMS={'Social Studies':[['🌍','భూగోళం (Globe)','doing/globe.html'],['🛰️','Google Earth','https://earth.google.com/web/']]};
-function doingSubjects(){var a=DOING_SUBJECTS.map(function(s){return'<div class="step" onclick="doingSub(\''+s[0]+'\')"><b>'+s[0]+'</b><small>'+s[1]+' • Open →</small></div>'}).join('');
-  openM('<h2>🧪 Learning with Doing</h2><p>చేస్తూ నేర్చుకో • Select Subject</p><div class="steps">'+a+'</div>')}
-function doingSub(n){var it=DOING_ITEMS[n]||[],a=it.length?it.map(function(x){return'<div class="step" onclick="doingOpen(\''+x[2]+'\')"><b>'+x[0]+' '+x[1]+'</b><small>Open →</small></div>'}).join(''):'<div class="step"><b>🚧 త్వరలో</b><small>Coming soon</small></div>';
-  openM('<button class="back" onclick="doingSubjects()">← Subjects</button><h2>🧪 '+n+'</h2><div class="steps">'+a+'</div>')}
-function doingOpen(u){window.open(u,'_blank')}
-function openEarth(){window.open('https://earth.google.com/web/','_blank')}
-</script>
-<button id="clickSnd" title="Click sound">🔔</button>
-<script>
-(function(){
-  var ctx=null,on=true;
+  var ctx=null,on=true,last=-1,notes=[523.25,587.33,659.25,783.99,880,1046.5];
   try{on=localStorage.getItem('tlm-click-snd')!=='off'}catch(e){}
   var btn=document.getElementById('clickSnd');btn.textContent=on?'🔔':'🔕';
   function ac(){if(!ctx){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C()}if(ctx.state==='suspended')ctx.resume();return ctx}
