@@ -2848,6 +2848,12 @@ async function openTlmPdf(folder){
 
   }
 }
+/* ===== CLOUDFLARE R2 SETTINGS =====
+   TLM_R2_PERIODS : చాప్టర్ నంబర్ : ఆ చాప్టర్‌లో పీరియడ్ల సంఖ్య
+   కొత్త చాప్టర్ చేర్చాలంటే  13: 4  అని జోడించండి (కామాతో) */
+var TLM_R2_BASE = 'https://pub-a110bb32a5214cba9111c528370ef07f.r2.dev';
+var TLM_R2_PERIODS = { 10: 3, 11: 3, 12: 3 };
+
 async function openTlmPeriodPpts(chapterNumber) {
 
   const chapterNo = Number(chapterNumber);
@@ -2860,8 +2866,44 @@ async function openTlmPeriodPpts(chapterNumber) {
   const chapterFolder =
     `resources/class-6/social/chapter-${String(chapterNo).padStart(2, '0')}`;
 
-  const drivePptUrl =
-  'https://docs.google.com/presentation/d/1WA4RSzsW-5atkKg01r6iYNSyRBTOxtYK/present';
+  /* ===== R2 PDFs (Cloudflare) — period list is built from TLM_R2_PERIODS ===== */
+  if (TLM_R2_PERIODS[chapterNo]) {
+
+    let r2Items = '';
+
+    for (let p = 1; p <= TLM_R2_PERIODS[chapterNo]; p++) {
+
+      const pp = String(p).padStart(2, '0');
+      const r2Url =
+        `${TLM_R2_BASE}/class6/chapter${chapterNo}/Class6_Social_Ch${chapterNo}_Period${pp}.pdf`;
+
+      r2Items += `
+        <div class="step"
+             onclick="window.open('${r2Url}', '_blank', 'noopener')"
+             role="button"
+             tabindex="0">
+          <b>📊 PERIOD ${p}</b>
+          <small>Chapter ${chapterNo} Presentation<br>Open PPT →</small>
+        </div>
+      `;
+    }
+
+    openM(`
+      <button class="back"
+        onclick="chapter(6,'Social Studies',${chapterNo})">
+        ← Back to Chapter
+      </button>
+
+      <h2>Class 6 Social Studies</h2>
+      <h3>Chapter ${chapterNo} — Period-wise PPTs</h3>
+
+      <div class="steps">
+        ${r2Items}
+      </div>
+    `);
+
+    return;
+  }
 
   openM(`
     <h2>Class 6 Social Studies</h2>
@@ -2902,52 +2944,6 @@ async function openTlmPeriodPpts(chapterNumber) {
         period.name.match(/\d+/)[0]
       );
 
-      // Chapter 10, Period 1: open Google Drive presentation.
-      if (chapterNo === 10 && periodNumber === 1) {
-
-        items += `
-          <div class="step"
-               onclick="window.open('${drivePptUrl}', '_blank', 'noopener')"
-               role="button"
-               tabindex="0">
-            <b>📊 PERIOD 1</b>
-            <small>Chapter 10 Presentation<br>Open Google Drive PPT →</small>
-          </div>
-        `;
-
-        continue;
-      }
-      // Chapter 10, Period 2: open Google Drive presentation.
-      if (chapterNo === 10 && periodNumber === 2) {
-
-        items += `
-          <div class="step"
-               onclick="window.open('https://docs.google.com/presentation/d/1M6QYFMxgNcY8u5YBLaqu83DXvQMEXILR/present', '_blank', 'noopener')"
-               role="button"
-               tabindex="0">
-            <b>📊 PERIOD 2</b>
-            <small>Chapter 10 Presentation<br>Open Google Drive PPT →</small>
-          </div>
-        `;
-
-        continue;
-      }
-      // Chapter 10, Period 3: open Google Slides presentation.
-      if (chapterNo === 10 && periodNumber === 3) {
-
-        items += `
-          <div class="step"
-               onclick="window.open('https://docs.google.com/presentation/d/1WRhn1tLYqukD5u-Z9QV3XfrbKy4RPUa9/present', '_blank', 'noopener')"
-               role="button"
-               tabindex="0">
-            <b>📊 PERIOD 3</b>
-            <small>Chapter 10 Presentation<br>Open Google Slides PPT →</small>
-          </div>
-        `;
-
-        continue;
-      }
-      
       // For other periods, find a PPT file if available.
       let ppts = [];
 
@@ -3291,21 +3287,8 @@ async function chapter(c,s,n){
 
 /* COMPLETE CHAPTER PPT */
 
-// Chapter 10: Open the separately prepared AI-generated PDF from Google Drive.
-if (Number(n) === 10) {
-  items += `
-    <div class="step"
-         onclick="window.open('https://drive.google.com/file/d/1hFlWcHB3WMjMweecceJybutPm3AGm81g/preview', '_blank')"
-         role="button"
-         tabindex="0"
-         style="cursor:pointer;">
-      <b>📊 Complete Chapter PPT</b>
-      <small>
-        AI Generated PDF – All 3 Periods<br>
-        Open Complete Chapter PPT →
-      </small>
-    </div>
-  `;
+if (false) {
+  /* Google Drive link removed */
 } else if (ppt) {
   const pptUrl = tlmSiteUrl(ppt.path);
   items += `
