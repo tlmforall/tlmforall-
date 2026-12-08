@@ -80,6 +80,55 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .field [data-z="n"].has-wall{border-top:10px solid #6d4c41}.field [data-z="s"].has-wall{border-bottom:10px solid #6d4c41}.field [data-z="e"].has-wall{border-right:10px solid #6d4c41}.field [data-z="w"].has-wall{border-left:10px solid #6d4c41}
 #tm .blink{animation:blink .5s 4;stroke:#ff7a00;stroke-width:22}#tm .shown{stroke:#ff9800;stroke-width:12}
 @keyframes blink{50%{opacity:.2}}
+
+.compass{display:block;margin:6px auto;width:min(260px,70vw);filter:drop-shadow(0 6px 8px rgba(0,0,0,.2))}
+.needle{transform-origin:110px 110px;transition:transform 1.8s cubic-bezier(.15,.85,.2,1)}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:560px;margin:10px auto}
+.mc{min-height:84px;border:0;border-radius:14px;background:var(--sky);color:#fff;font:inherit;font-weight:800;font-size:1.5rem;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;transition:transform .2s}
+.mc.up{background:var(--card);color:var(--ink);border:3px solid var(--sun);font-size:1.9rem;transform:scale(1.04)}
+.mc.up.nm{font-size:1rem}.mc.hit{background:var(--leaf);color:#fff;border:3px solid var(--leaf)}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.bd{border:3px solid var(--line);border-radius:18px;padding:12px;text-align:center;background:var(--paper);opacity:.5;filter:grayscale(1)}
+.bd.on{opacity:1;filter:none;border-color:var(--sun);background:linear-gradient(160deg,#fff6cf,#ffe28a);color:#1f2a5a;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.bd .em{font-size:2.6rem;line-height:1.2}.bd b{display:block}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stat div{background:var(--ink);color:var(--paper);border-radius:16px;padding:10px 4px;font-weight:800}.stat span{display:block;font-size:1.7rem}
+
+.qa{border:2px solid var(--line);border-radius:16px;margin:8px 0;background:var(--paper);overflow:hidden}
+.qa summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:800;display:flex;gap:10px;align-items:center;min-height:52px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .n{flex:none;background:var(--coral);color:#fff;border-radius:999px;min-width:2rem;height:2rem;display:grid;place-items:center;font-size:.95rem}
+.qa summary::after{content:"▼";margin-left:auto;font-size:.8rem;color:var(--muted);transition:transform .2s}
+.qa[open] summary::after{transform:rotate(180deg)}
+.qa[open]{border-color:var(--leaf)}
+.qa .ans{padding:2px 14px 14px;border-top:2px dashed var(--line)}
+.qa .ans p{margin:8px 0}.qa .tag{display:inline-block;background:var(--sun);color:#1f2a5a;border-radius:999px;padding:1px 10px;font-size:.8rem;font-weight:800}
+.qa .ans ul{margin:6px 0;padding-left:20px}
+.kwg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kwg .qa{margin:0}.kwg .qa[open]{grid-column:1/-1}
+
+.an{display:block;width:100%;max-width:620px;margin:8px auto;border-radius:18px;border:4px solid var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.an .gr{fill:#8fcf7a;transition:fill 1s}.an[data-s="1"] .gr,.an[data-s="2"] .gr{fill:#fbf3dc}
+.an .real,.an .mp,.an .ex{transition:opacity 1s}.an .mp,.an .ex{opacity:0}
+.an[data-s="1"] .real,.an[data-s="2"] .real{opacity:0}.an[data-s="1"] .mp,.an[data-s="2"] .mp{opacity:1}.an[data-s="2"] .ex{opacity:1}
+.anc{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:8px 0}
+.anc button{border:0;border-radius:14px;padding:12px 18px;font:inherit;font-weight:800;font-size:1rem;background:var(--sky);color:#fff;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.2);min-height:48px}
+.anc button:disabled{opacity:.4}.dots i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--line);margin:0 4px}.dots i.on{background:var(--coral)}
+.lg{display:none;gap:10px 18px;flex-wrap:wrap;justify-content:center;font-weight:700;margin:6px 0}.lg.on{display:flex}
+.lg b{display:inline-block;width:18px;height:14px;vertical-align:middle;margin-right:6px;border-radius:3px}
+
+.cover{border-radius:22px;padding:22px 16px;text-align:center;color:#fff;background:linear-gradient(135deg,#1f3a8a,#2a9d8f 60%,#f4a261);box-shadow:0 8px 0 rgba(0,0,0,.18);margin-bottom:14px}
+.cover small{letter-spacing:.12em;font-weight:800;opacity:.9}.cover h2{margin:6px 0;font-size:1.7rem;color:#fff}.cover p{margin:4px 0}
+.cover .tg{display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:4px 14px;font-weight:800;margin-top:6px}
+.scg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.sc{border:0;border-radius:18px;padding:14px 10px;font:inherit;text-align:center;cursor:pointer;background:var(--paper);color:var(--ink);border:3px solid var(--line);box-shadow:0 5px 0 rgba(0,0,0,.14);min-height:120px;position:relative}
+.sc:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.14)}
+.sc .no{position:absolute;top:8px;left:10px;background:var(--coral);color:#fff;border-radius:999px;font-weight:800;font-size:.8rem;padding:2px 9px}
+.sc .ic{display:block;font-size:2.4rem;margin:8px 0 2px}.sc b{display:block;font-size:1.05rem}.sc span.s{font-size:.85rem;color:var(--muted)}
+.sech{font-weight:800;font-size:1.1rem;margin-bottom:6px}.sech .secn{background:var(--coral);color:#fff;border-radius:999px;padding:2px 12px;margin-right:6px}
+.secnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}.secnav button{border:0;border-radius:14px;padding:12px 16px;font:inherit;font-weight:800;background:var(--sky);color:#fff;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.2);min-height:48px}
+
+@media print{.hero,.tabs,.secnav,.anc,#snd,.lang,button,.hint{display:none!important}body{background:#fff!important}}
+.rp{list-style:none;padding:0;columns:2;gap:14px}.rp li{padding:4px 0;font-weight:700}
 </style>
 </head>
 <body>
@@ -104,7 +153,7 @@ sub:{te:'6వ తరగతి సోషల్: ఆడు, చేసి చూడ
 next:{te:'తర్వాత ▶',en:'Next ▶'},again:{te:'మళ్లీ ఆడు 🔄',en:'Play again 🔄'},
 good:{te:'సరైనది! 🎉',en:'Correct! 🎉'},bad:{te:'కాదు. సరైన జవాబు గుర్తించాం.',en:'Not quite. The right answer is marked.'},
 sc:{te:'మీ స్కోరు',en:'Your score'},got:{te:'⭐ వచ్చింది!',en:'⭐ earned!'},tryagain:{te:'80% వస్తే ⭐ వస్తుంది. మళ్లీ ప్రయత్నించు!',en:'Score 80% to earn a ⭐. Try again!'}};
-const TABS=[['dir','🧭',{te:'దిక్కులు',en:'Directions'}],['mp','🗺️',{te:'పటాల రకాలు (ఆట)',en:'Map types (game)'}],['cp','🌳',{te:'దిక్కుల చిహ్నాలు (ఆట)',en:'Symbols game'}],['cr','🏫',{te:'తరగతి గది పటం (ఆట)',en:'Classroom game'}],['scale','📏',{te:'స్కేలు',en:'Scale'}],['sym','🔣',{te:'చిహ్నాలు',en:'Symbols'}],['map','🗺️',{te:'పటం చదువు',en:'Read a map'}],['td','🏞️',{te:'తెలంగాణ జిల్లాలు',en:'Telangana districts'}],['route','🚶',{te:'మల్లిక ఇంటికి దారి',en:'Mallika\'s route'}],['game','🎯',{te:'రహస్య ప్రదేశం',en:'Secret place'}],['make','✏️',{te:'పటం తయారుచేయి',en:'Make a map'}],['do','✋',{te:'చేసి చూడు',en:'Do it'}]];
+const TABS=[['dir','🧭',{te:'దిక్కులు',en:'Directions'}],['mp','🗺️',{te:'పటాల రకాలు (ఆట)',en:'Map types (game)'}],['cp','🌳',{te:'దిక్కుల చిహ్నాలు (ఆట)',en:'Symbols game'}],['cr','🏫',{te:'తరగతి గది పటం (ఆట)',en:'Classroom game'}],['scale','📏',{te:'స్కేలు',en:'Scale'}],['sym','🔣',{te:'చిహ్నాలు',en:'Symbols'}],['map','🗺️',{te:'పటం చదువు',en:'Read a map'}],['td','🏞️',{te:'తెలంగాణ జిల్లాలు',en:'Telangana districts'}],['route','🚶',{te:'మల్లిక ఇంటికి దారి',en:'Mallika\'s route'}],['game','🎯',{te:'రహస్య ప్రదేశం',en:'Secret place'}],['make','✏️',{te:'పటం తయారుచేయి',en:'Make a map'}],['do','✋',{te:'చేసి చూడు',en:'Do it'}],['anim','🎬',{te:'గ్రామం → పటం',en:'Village → map'}],['spin','🧭',{te:'కంపాస్ తిప్పు (ఆట)',en:'Spin the compass'}],['mem','🧠',{te:'చిహ్నాల జ్ఞాపకం (ఆట)',en:'Memory match'}],['tf','✅',{te:'నిజమా? అబద్ధమా?',en:'True or False'}],['skm','✏️',{te:'చిత్తుపటమా? పటమా?',en:'Sketch or Map?'}],['sk1','🏠',{te:'లైలా కథ క్విజ్',en:'Story quiz'}],['arrow','➡️',{te:'బాణం అనుసరించు (ఆట)',en:'Follow the arrow'}],['dm','🧭',{te:'పటంలో దిక్కుల క్విజ్',en:'Map directions quiz'}],['fill','📝',{te:'ఖాళీలు పూరించు (ఆట)',en:'Fill the blanks'}],['match','🔗',{te:'జతపరచు (ఆట)',en:'Match'}],['song','🎵',{te:'పాటలు, కథలు',en:'Songs & stories'}],['dist','📐',{te:'దూరం లెక్కించు (ఆట)',en:'Distance game'}],['race','⏱️',{te:'దిక్కుల రేస్ (ఆట)',en:'Direction race'}],['qz','🏆',{te:'క్విజ్',en:'Quiz'}],['kw','🔑',{te:'కీలకపదాలు',en:'Keywords'}],['il','📝',{te:'మీ అభ్యసనాన్ని మెరుగుపరచుకోండి',en:'Improve your learning'}],['jr','🏅',{te:'నా ప్రగతి',en:'My progress'}]];
 let tab='dir';
 
 /* feedback: flowers, emoji, sound */
@@ -491,16 +540,340 @@ function crInit(){
     place:(t,z,f)=>{const el=f.querySelector(`[data-z="${z}"]`);if(t=='wall')el.classList.add('has-wall');else el.insertAdjacentHTML('beforeend',`<span class="pl">${CR.find(x=>x[0]==t)[1]}</span>`)},
     final:()=>`<b>${L({te:'సూచిక',en:'Index'})}:</b> ${CR.map(x=>x[1].replace(/<svg[^>]*>/,'<svg viewBox="0 0 64 32" width="34" height="17">')+' '+L(x[2])).join(' · ')}<br>📏 ${L({te:'స్కేలు: 1 సెం.మీ. = 1 మీ.',en:'Scale: 1 cm = 1 m'})} · 🧭 N ↑`});
 }
+
+/* ===== Phase 1 additions: True/False, Spin the Compass, Memory Match, Progress ===== */
+function tfTab(){return `<h2>✅ ${L({te:'నిజమా? అబద్ధమా?',en:'True or False?'})}</h2><p class="hint">${L({te:'వాక్యం చదివి నిజమో అబద్ధమో ఎంచుకో. 80% సరైతే ⭐!',en:'Read each statement and pick True or False. Score 80% to earn a ⭐!'})}</p><div id="qbox"></div>`}
+function tfInit(){
+  const o=[{te:'✅ నిజం',en:'✅ True'},{te:'❌ అబద్ధం',en:'❌ False'}];
+  const x=(te,en,a,ete,een)=>({q:{te,en},o,a:a?0:1,e:{te:ete,en:een}});
+  quiz(shuffle([
+    x('పటంలో సాధారణంగా ఉత్తరం పైన ఉంటుంది.','On a map, North is usually at the top.',1,'ఉత్తరం పైన, తూర్పు కుడివైపు.','North is on top and East is on the right.'),
+    x('సూర్యుడు పడమర ఉదయిస్తాడు.','The sun rises in the West.',0,'సూర్యుడు తూర్పున ఉదయిస్తాడు.','The sun rises in the East.'),
+    x('ఈశాన్యం అంటే ఉత్తరం, తూర్పుల మధ్య దిక్కు.','North-East lies between North and East.',1,'ఈశాన్యం = ఉత్తరం + తూర్పు.','North-East = North + East.'),
+    x('నైరుతి అంటే ఉత్తరం, తూర్పుల మధ్య దిక్కు.','South-West lies between North and East.',0,'నైరుతి = దక్షిణం + పడమర.','South-West = South + West.'),
+    x('పటంలో నిజమైన వస్తువులను చిహ్నాలతో చూపుతాం.','On a map, real things are shown with symbols.',1,'అన్నీ గీయలేం కాబట్టి చిహ్నాలు వాడతాం.','We cannot draw everything, so we use symbols.'),
+    x('స్కేలు 1 సెం.మీ. = 100 మీ. అయితే పటంలో 3 సెం.మీ. అంటే 300 మీ.','If the scale is 1 cm = 100 m, then 3 cm on the map is 300 m.',1,'3 × 100 = 300 మీ.','3 × 100 = 300 m.'),
+    x('స్కేలు 1 సెం.మీ. = 50 మీ. అయితే పటంలో 2 సెం.మీ. అంటే 50 మీ.','If the scale is 1 cm = 50 m, then 2 cm on the map is 50 m.',0,'2 × 50 = 100 మీ.','2 × 50 = 100 m.'),
+    x('దిక్కులు తెలుసుకోవడానికి కంపాస్ ఉపయోగపడుతుంది.','A compass helps us find directions.',1,'కంపాస్ ముల్లు ఉత్తరాన్ని చూపిస్తుంది.','The compass needle points North.'),
+    x('పటంలోని చిహ్నాల అర్థం సూచికలో ఉంటుంది.','The legend (index) tells the meaning of map symbols.',1,'సూచిక = చిహ్నాల అర్థాల జాబితా.','The legend lists what each symbol means.'),
+    x('పటంలో కుడివైపు పడమర ఉంటుంది.','On a map, West is on the right side.',0,'కుడివైపు తూర్పు, ఎడమవైపు పడమర.','East is on the right and West on the left.')
+  ]),'tf');
+}
+const CMP=[['n',0,{te:'ఉత్తరం',en:'North'}],['ne',45,{te:'ఈశాన్యం',en:'North-East'}],['e',90,{te:'తూర్పు',en:'East'}],['se',135,{te:'ఆగ్నేయం',en:'South-East'}],['s',180,{te:'దక్షిణం',en:'South'}],['sw',225,{te:'నైరుతి',en:'South-West'}],['w',270,{te:'పడమర',en:'West'}],['nw',315,{te:'వాయువ్యం',en:'North-West'}]];
+function spinTab(){return `<h2>🧭 ${L({te:'కంపాస్ తిప్పు ఆట',en:'Spin the Compass'})}</h2><p class="hint">${L({te:'ముల్లు తిరిగి ఆగుతుంది. అది ఏ దిక్కును చూపుతోందో చెప్పు. 8 లో 7 సరైతే ⭐!',en:'The needle spins and stops. Which direction does it point to? Get 7 of 8 to earn a ⭐!'})}</p><div id="sp"></div>`}
+function spinInit(){
+  const box=$('#sp');let r=0,s=0,last=-1;const R=8;
+  const show=()=>{
+    if(r>=R){const win=s>=7;if(win){done.spin=true;save();stars()}
+      box.innerHTML=`<div class="big">${L(UI.sc)}: ${s}/${R}</div><p class="big">${win?L(UI.got):L(UI.tryagain)}</p><div style="text-align:center"><button class="again">${L(UI.again)}</button></div>`;
+      box.querySelector('.again').onclick=()=>{r=0;s=0;show()};return}
+    let i;do{i=Math.random()*8|0}while(i===last);last=i;const c=CMP[i];
+    const ord=shuffle([c,...shuffle(CMP.filter(x=>x!==c)).slice(0,3)]);
+    const ticks=CMP.map(x=>`<line x1="110" y1="14" x2="110" y2="${x[1]%90?22:28}" stroke="#1f2a5a" stroke-width="${x[1]%90?2:4}" transform="rotate(${x[1]} 110 110)"/>`).join('');
+    box.innerHTML=`<div class="prog"><i style="width:${r/R*100}%"></i></div>
+    <svg class="compass" viewBox="0 0 220 220" role="img" aria-label="compass"><circle cx="110" cy="110" r="104" fill="#fff6cf" stroke="#1f2a5a" stroke-width="6"/><circle cx="110" cy="110" r="88" fill="#fff" stroke="#e6dcc3" stroke-width="3"/>${ticks}
+    <text x="110" y="46" text-anchor="middle" font-size="22" font-weight="800" fill="#d93f3f">N</text><text x="184" y="118" text-anchor="middle" font-size="22" font-weight="800" fill="#1f2a5a">E</text><text x="110" y="196" text-anchor="middle" font-size="22" font-weight="800" fill="#1f2a5a">S</text><text x="36" y="118" text-anchor="middle" font-size="22" font-weight="800" fill="#1f2a5a">W</text>
+    <g class="needle" id="nd"><polygon points="110,52 100,110 120,110" fill="#e11d1d"/><polygon points="110,168 100,110 120,110" fill="#8a93b8"/></g><circle cx="110" cy="110" r="9" fill="#1f2a5a"/></svg>
+    <div class="q" style="text-align:center">${L({te:'ముల్లు ఏ దిక్కును చూపుతోంది?',en:'Which direction is the needle pointing to?'})}</div>
+    <div class="opts">${ord.map(x=>`<button class="opt" data-k="${x[0]}">${L(x[2])}</button>`).join('')}</div><div class="fb"></div>`;
+    const nd=$('#nd');nd.style.transform='rotate(0deg)';setTimeout(()=>{nd.style.transform=`rotate(${c[1]+1080}deg)`},60);
+    let locked=false;
+    box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      if(locked)return;locked=true;const ok=b.dataset.k===c[0];if(ok)s++;
+      b.classList.add(ok?'ok':'no');fb(ok);if(!ok)shakePanel();
+      box.querySelectorAll('.opt').forEach(x=>{if(x.dataset.k===c[0])x.classList.add('ok')});
+      box.querySelector('.fb').innerHTML=(ok?L(UI.good):L(UI.bad))+'<br><button class="next">'+L(UI.next)+'</button>';
+      box.querySelector('.next').onclick=()=>{r++;show()};
+    });
+  };
+  show();
+}
+function memTab(){return `<h2>🧠 ${L({te:'చిహ్నాల జ్ఞాపకశక్తి ఆట',en:'Symbol Memory Match'})}</h2><p class="hint">${L({te:'రెండు కార్డులు తిప్పు. చిహ్నం, దాని పేరు జతైతే అవి ఉండిపోతాయి. 12 ప్రయత్నాల్లో అన్నీ జత చేస్తే ⭐!',en:'Flip two cards. A symbol and its name make a pair. Match all pairs in 12 tries or fewer to earn a ⭐!'})}</p><div id="mm"></div>`}
+function memInit(){
+  const box=$('#mm');
+  const start=()=>{
+    const pick=shuffle(SY).slice(0,6);
+    const cards=shuffle(pick.flatMap(x=>[{id:x[0],f:x[1],nm:0},{id:x[0],f:L(x[2]),nm:1}]));
+    let open=[],tries=0,found=0,lock=false;
+    box.innerHTML=`<div class="big" id="mt">${L({te:'ప్రయత్నాలు',en:'Tries'})}: 0</div><div class="mgrid">${cards.map((c,i)=>`<button class="mc" data-i="${i}" aria-label="card">❓</button>`).join('')}</div><div class="fb" id="mf"></div>`;
+    box.querySelectorAll('.mc').forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.i;if(lock||open.includes(i)||b.classList.contains('hit'))return;
+      const c=cards[i];b.classList.add('up');if(c.nm)b.classList.add('nm');b.innerHTML=c.f;beep(true);open.push(i);
+      if(open.length<2)return;
+      tries++;$('#mt').textContent=L({te:'ప్రయత్నాలు',en:'Tries'})+': '+tries;
+      const [a,d]=open,A=box.querySelectorAll('.mc')[a],D=box.querySelectorAll('.mc')[d];
+      if(cards[a].id===cards[d].id){A.className='mc hit';D.className='mc hit';if(cards[a].nm)A.classList.add('nm');if(cards[d].nm)D.classList.add('nm');open=[];found++;fb(true);
+        if(found===6){const win=tries<=12;if(win){done.mem=true;save();stars()}
+          $('#mf').innerHTML=`<p class="big">🎉 ${tries} ${L({te:'ప్రయత్నాల్లో పూర్తి!',en:'tries!'})} ${win?L(UI.got):L({te:'12 లోపు చేస్తే ⭐ వస్తుంది. మళ్లీ ప్రయత్నించు!',en:'Finish in 12 or fewer for a ⭐. Try again!'})}</p><div style="text-align:center"><button class="again" id="ma">${L(UI.again)}</button></div>`;$('#ma').onclick=start}
+      }else{lock=true;beep(false);setTimeout(()=>{[A,D].forEach((e,k)=>{e.className='mc';e.innerHTML='❓'});open=[];lock=false},1000)}
+    });
+  };
+  start();
+}
+function jrTab(){
+  const has=k=>!!done[k],cnt=a=>a.filter(has).length;
+  const B=[['🧭',{te:'దిక్కుల మాస్టర్',en:'Direction Master'},['dir','cp','spin']],['🗺️',{te:'పటం అన్వేషకుడు',en:'Map Explorer'},['mp','map','td']],['🔎',{te:'చిహ్నాల డిటెక్టివ్',en:'Symbol Detective'},['mem','tf']],['📏',{te:'దూరం నిపుణుడు',en:'Distance Expert'},['scale','ruler']],['✏️',{te:'పటం సృష్టికర్త',en:'Map Creator'},['make','cr','route']]];
+  const on=B.map(b=>b[2].every(has)),all=on.every(Boolean);
+  const GK=['mp','cp','cr','td','route','game','make','tf','spin','mem'];
+  return `<h2>🏅 ${L({te:'నా పటాల అభ్యసన ప్రయాణం',en:'My Map Learning Journey'})}</h2><p class="hint">${L({te:'ఆటలు పూర్తి చేసి ⭐ సంపాదిస్తే బ్యాడ్జ్‌లు వస్తాయి!',en:'Finish games, earn ⭐ and unlock badges!'})}</p>
+  <div class="stat"><div><span>${cnt(GK)}/${GK.length}</span>${L({te:'ఆటలు పూర్తి',en:'Games done'})}</div><div><span>${Object.values(done).filter(Boolean).length}</span>⭐ ${L({te:'నక్షత్రాలు',en:'Stars'})}</div><div><span>${on.filter(Boolean).length+(all?1:0)}/6</span>${L({te:'బ్యాడ్జ్‌లు',en:'Badges'})}</div></div>
+  <div class="bgrid">${B.map((b,i)=>`<div class="bd ${on[i]?'on':''}"><div class="em">${on[i]?b[0]:'🔒'}</div><b>${L(b[1])}</b><small>${cnt(b[2])}/${b[2].length} ${L({te:'పూర్తి',en:'done'})}</small></div>`).join('')}
+  <div class="bd ${all?'on':''}"><div class="em">${all?'🏆':'🔒'}</div><b>${L({te:'పటాల ఛాంపియన్',en:'Map Champion'})}</b><small>${L({te:'మిగతా 5 బ్యాడ్జ్‌లు సాధించు',en:'Earn all 5 badges'})}</small></div></div>`}
+function jrInit(){
+  const R=[['anim',{te:'గ్రామం → పటం యానిమేషన్',en:'Village → map animation'}],['td',{te:'తెలంగాణ జిల్లాలు',en:'Telangana districts'}],['route',{te:'మల్లిక ఇంటికి దారి',en:'Way to Mallika\u2019s house'}],['dir',{te:'దిక్కులు క్విజ్',en:'Directions quiz'}],['spin',{te:'కంపాస్ తిప్పు',en:'Spin the compass'}],['race',{te:'దిక్కుల రేస్',en:'Direction race'}],['map',{te:'పటం చదువు',en:'Read a map'}],['scale',{te:'స్కేలు',en:'Scale'}],['dist',{te:'దూరం లెక్కించు',en:'Distance calculator'}],['mem',{te:'చిహ్నాల జ్ఞాపకం',en:'Symbol memory'}],['tf',{te:'నిజమా? అబద్ధమా?',en:'True or False'}],['make',{te:'పటం తయారీ',en:'Map making'}],['skm',{te:'చిత్తుపటమా? పటమా?',en:'Sketch or Map?'}],['sk1',{te:'లైలా కథ క్విజ్',en:'Story quiz'}],['arrow',{te:'బాణం అనుసరించు',en:'Follow the arrow'}],['dm',{te:'పటంలో దిక్కుల క్విజ్',en:'Map directions quiz'}],['fill',{te:'ఖాళీలు పూరించు',en:'Fill the blanks'}],['match',{te:'జతపరచు',en:'Match'}],['qz1',{te:'క్విజ్: చిత్తుపటం, పటం',en:'Quiz: Sketch & Map'}],['qz2',{te:'క్విజ్: దిక్కులు',en:'Quiz: Directions'}],['qz3',{te:'క్విజ్: స్కేలు',en:'Quiz: Scale'}],['qz4',{te:'క్విజ్: చిహ్నాలు',en:'Quiz: Symbols'}],['final',{te:'తుది మూల్యాంకనం',en:'Final test'}]];
+  const n=R.filter(r=>done[r[0]]).length,nv=document.querySelector('.secnav');
+  if(nv)nv.insertAdjacentHTML('beforebegin',`<h3>📋 ${L({te:'ఉపాధ్యాయ నివేదిక',en:'Teacher report'})}: ${n}/${R.length}</h3><ul class="rp">${R.map(r=>`<li>${done[r[0]]?'✅':'⬜'} ${L(r[1])}</li>`).join('')}</ul><div class="anc"><button id="rpp">🖨️ ${L({te:'నివేదిక ప్రింట్',en:'Print report'})}</button></div>`);
+  const b=$('#rpp');if(b)b.onclick=()=>window.print();
+}
+
+/* ===== Phase 2: Keywords + Improve your learning (textbook p.14-15) ===== */
+const qaList=(items,cls)=>`<div class="${cls||''}">${items.map((x,i)=>`<details class="qa"><summary><span class="n">${x.k||i+1}</span>${L(x.q)}</summary><div class="ans">${x.t?`<span class="tag">${L(x.t)}</span>`:''}${L(x.a)}</div></details>`).join('')}</div>`;
+function kwTab(){
+  const K=[
+   {k:'✏️',q:{te:'చిత్తుపటం (స్కెచ్)',en:'Sketch'},a:{te:`<p>ఒక చోటికి వెళ్లే దారిని, ముఖ్యమైన గుర్తులను చేతితో గీసే సుమారు చిత్రం. మల్లిక ఇంటికి దారి చూపే చిత్రం దీనికి ఉదాహరణ.</p><p>ఇందులో దూరాలు ఉండవు, భవనాలు వాస్తవ పరిమాణంలో ఉండవు. అందుకే లైలా దూరాన్ని తెలుసుకోలేకపోయింది.</p>`,en:`<p>A rough hand-drawn picture showing the way to a place and its landmarks. Mallika's drawing of the way to her house is an example.</p><p>It does not show distances, and buildings are not in real size. That is why Laila could not know the distance.</p>`}},
+   {k:'🗺️',q:{te:'పటం',en:'Map'},a:{te:`<p>భూమిపై ఒక ప్రదేశాన్ని కాగితంపై చిన్నగా చూపే చిత్రం. ఇందులో చిహ్నాలు, స్కేలు, ఉత్తర దిక్కును చూపే బాణం ఉంటాయి.</p><p>ఒకే పటంలో అన్ని వివరాలు ఉండవు, అందుకే భౌతిక, రాజకీయ, చారిత్రక పటాలను చూడాలి.</p>`,en:`<p>A small picture on paper of a place on the earth. It has symbols, a scale and an arrow showing North.</p><p>One map cannot show everything, so we use physical, political and historical maps.</p>`}},
+   {k:'📏',q:{te:'స్కేలు',en:'Scale'},a:{te:`<p>పటంలో రెండు ప్రదేశాల మధ్య దూరానికి, భూమిపై వాస్తవ దూరానికి మధ్య ఉన్న నిష్పత్తి.</p><p>ఉదాహరణ: 1 సెం.మీ. = 50 మీ. అంటే పటంలో 1 సెం.మీ. దూరం భూమిపై 50 మీటర్లు. స్కేలు సహాయంతో వాస్తవ దూరాన్ని తగ్గించి పటంలో చూపుతాం.</p>`,en:`<p>The ratio between the distance of two places on the map and their real distance on the ground.</p><p>Example: 1 cm = 50 m means 1 cm on the map is 50 metres on the ground. We use the scale to reduce real distances on a map.</p>`}},
+   {k:'🧭',q:{te:'దిక్కు (దిశ)',en:'Direction'},a:{te:`<p>దిక్కు ఎప్పుడూ ఒక స్థానానికి సాపేక్షంగా చెబుతాం. తూర్పు చూస్తూ నిలబడితే కుడివైపు దక్షిణం, ఎడమవైపు ఉత్తరం, వెనుక పడమర.</p><p>పటాల్లో ఉత్తరం పైన, దక్షిణం కింద, తూర్పు కుడివైపు, పడమర ఎడమవైపు ఉంటాయి. ఉత్తరాన్ని బాణంతో చూపుతారు.</p>`,en:`<p>A direction is always told relative to something. Facing East, your right is South, left is North and behind is West.</p><p>On maps, North is at the top, South at the bottom, East on the right and West on the left. North is shown with an arrow.</p>`}}];
+  return `<h2>🔑 ${L({te:'కీలకపదాలు',en:'Keywords'})}</h2><p class="hint">${L({te:'పదాన్ని నొక్కితే దాని అర్థం తెరుచుకుంటుంది.',en:'Tap a word to see its meaning.'})}</p>${qaList(K,'kwg')}`}
+function kwInit(){}
+function ilTab(){
+  const A=L({te:'కృత్యం',en:'Activity'}),R=L({te:'కారణం',en:'Reason'});
+  const I=[
+   {t:{te:'కృత్యం',en:'Activity'},q:{te:'వివిధ రకాల పటాలను సేకరించి పరిశీలించండి. సందేహాలను ఉపాధ్యాయులను అడిగి తీర్చుకోండి.',en:'Collect different kinds of maps and study them. Clarify doubts with your teacher.'},a:{te:`<p>భౌతిక, రాజకీయ, చారిత్రక పటాలు, జిల్లా పటం, తెలంగాణ, భారతదేశ పటాలను సేకరించండి. ప్రతి పటంలో పేరు, చిహ్నాలు, సూచిక, స్కేలు, ఉత్తర బాణం ఉన్నాయో చూడండి. అర్థం కాని వాటిని ఉపాధ్యాయులను అడగండి.</p>`,en:`<p>Collect physical, political and historical maps, plus district, Telangana and India maps. Check each for its name, symbols, index, scale and north arrow. Ask your teacher about anything you do not understand.</p>`}},
+   {t:{te:'కృత్యం',en:'Activity'},q:{te:'పటంలో మీ మండల కేంద్రం నుంచి జిల్లా కేంద్రానికి గల దూరాన్ని కొలిచి వాస్తవ దూరం ఎంతో తెలుసుకోండి.',en:'Find the distance from your mandal headquarters to the district headquarters by converting the map distance into actual distance.'},a:{te:`<ol><li>జిల్లా పటంలో స్కేలును చూడండి.</li><li>రెండు కేంద్రాల మధ్య దూరాన్ని రూలర్‌తో (వంకర దారి అయితే దారంతో) సెం.మీ.లలో కొలవండి.</li><li>ఆ సంఖ్యను స్కేలుతో గుణించండి.</li></ol><p>ఉదాహరణ (మాత్రమే): స్కేలు 1 సెం.మీ. = 5 కి.మీ., పటంలో దూరం 4 సెం.మీ. అయితే వాస్తవ దూరం 4 × 5 = 20 కి.మీ.</p>`,en:`<ol><li>Find the scale on your district map.</li><li>Measure the distance between the two centres in cm with a ruler (use a thread for a bendy road).</li><li>Multiply that number by the scale.</li></ol><p>Example only: scale 1 cm = 5 km and 4 cm on the map gives 4 × 5 = 20 km.</p>`}},
+   {t:{te:'కారణం',en:'Reason'},q:{te:'భూమిపైనున్న వాస్తవ దూరాన్ని పటంలో ఎందుకు తగ్గించాలి?',en:'Why is the actual distance on the ground reduced on the map?'},a:{te:`<p>భూమిపై దూరాలు చాలా ఎక్కువ. వాటిని అలాగే గీస్తే కాగితంపై పట్టవు. అందుకే ఒక స్కేలు ప్రకారం అన్ని దూరాలను సమానంగా తగ్గించి పటంలో చూపుతాం. స్కేలు ఉంటే పటంలోని దూరం నుంచి వాస్తవ దూరాన్ని లెక్కించవచ్చు.</p>`,en:`<p>Distances on the ground are very large and will not fit on paper. So we reduce all distances equally by a scale. With the scale we can work out the real distance from the map distance.</p>`}},
+   {t:{te:'వివరణ',en:'Explain'},q:{te:'పటాల తయారీలో చిహ్నాల ఆవశ్యకతను వివరించండి.',en:'Explain the need of symbols in preparing maps.'},a:{te:`<p>పటాలు చాలా చిన్నవి. పాఠశాల, బస్టాండు, ఇళ్లను వాస్తవంగా ఉన్నట్లు గీస్తే చాలా స్థలం కావాలి. అందుకే వాటిని చిహ్నాలతో చూపుతాం. తయారుచేసేవారు తమ అవసరానికి చిహ్నాలు చేసుకుంటారు. చెట్టు, చెరువు, రోడ్డు వంటి కొన్ని సాధారణ చిహ్నాలను 'సాంప్రదాయక చిహ్నాలు' అంటారు. వాటి అర్థం సూచికలో ఉంటుంది.</p>`,en:`<p>Maps are small. Drawing a school, bus stand or houses as they really look would need a lot of space, so we show them with symbols. Map makers make symbols for their needs, and common ones are called conventional symbols. Their meaning is given in the index.</p>`}},
+   {t:{te:'కృత్యం',en:'Activity'},q:{te:'వివిధ జలాశయాలను, ఆరాధన స్థలాలను, ప్రభుత్వ కార్యాలయాల చిహ్నాలను గీసి తరగతి గదిలో ప్రదర్శించండి.',en:'Draw the symbols of different water bodies, places of worship and public offices and present them in class.'},a:{te:`<p>పాఠంలోని పటం 1 సూచిక నుంచి గీయండి:</p><ul><li><b>జలాశయాలు:</b> చెరువు (నీలి రంగు ఆకారం), నది (నీలి వంకర గీత)</li><li><b>ఆరాధన స్థలాలు:</b> మసీదు, గుడి, చర్చి</li><li><b>ప్రభుత్వ కార్యాలయాలు:</b> PO – పోస్టాఫీసు, PS – పోలీసు స్టేషన్, RS – రైల్వే స్టేషన్, PTO – తంతితపాల కార్యాలయం</li></ul>`,en:`<p>Draw these from the index of Map 1 in the lesson:</p><ul><li><b>Water bodies:</b> tank (blue shape), river (blue curved line)</li><li><b>Places of worship:</b> masjid, temple, church</li><li><b>Public offices:</b> PO – post office, PS – police station, RS – railway station, PTO – post and telegraph office</li></ul>`}},
+   {t:{te:'కృత్యం',en:'Activity'},q:{te:'మీ ఇంటి చిత్తుపటం వేసి, దాన్ని పటంగా మార్చండి.',en:'Draw a sketch of your house and change it into a map.'},a:{te:`<ol><li>ఇంటి చిత్తుపటం గీయండి: గదులు, తలుపులు, కిటికీలు.</li><li>ఉత్తర దిక్కును గుర్తించి ఉత్తర గోడను పైవైపు ఉంచండి.</li><li>గోడలను స్కేలుతో కొలవండి. స్కేలు 1 సెం.మీ. = 1 మీ. తీసుకోండి (7 మీ. గోడ = 7 సెం.మీ. గీత).</li><li>వస్తువులకు చిహ్నాలు గీయండి.</li><li>చిహ్నాల సూచిక, స్కేలు, ఉత్తర బాణం రాయండి.</li></ol>`,en:`<ol><li>Draw a sketch of the house: rooms, doors, windows.</li><li>Find North and keep the northern wall at the top.</li><li>Measure the walls and take a scale of 1 cm = 1 m (a 7 m wall = a 7 cm line).</li><li>Draw symbols for the objects.</li><li>Add an index of symbols, the scale and a north arrow.</li></ol>`}},
+   {t:{te:'వివరణ',en:'Explain'},q:{te:'పటంలో ఏ అంశాలు ముఖ్యమైనవని మీరు అనుకుంటున్నారు?',en:'What are the important features of a map?'},a:{te:`<ul><li>పటం పేరు</li><li>ఉత్తర దిక్కును చూపే బాణం</li><li>స్కేలు</li><li>చిహ్నాలు, వాటి సూచిక</li></ul><p>పాఠంలోని పటం 1లో ఇవన్నీ ఉన్నాయి: చిహ్నాలు, సూచిక, స్కేలు (1 సెం.మీ. = 50 మీ.), ఉత్తర బాణం.</p>`,en:`<ul><li>Name of the map</li><li>An arrow showing North</li><li>Scale</li><li>Symbols and their index</li></ul><p>Map 1 in the lesson has all of these: symbols, index, scale (1 cm = 50 m) and a north arrow.</p>`}},
+   {t:{te:'వ్యాఖ్యానం',en:'Comment'},q:{te:'పేజీ నెం. 13 లోని \u2018చిహ్నాలు\u2019 చదివి, వ్యాఖ్యానించండి.',en:'Read the paragraph titled Symbols on that page and comment on it.'},a:{te:`<p>పటాలు చిన్నవి కాబట్టి వస్తువులను నిజంగా ఉన్నట్లు గీయలేం, చిహ్నాలతోనే చూపాలి. జిల్లా పటంలో గ్రామాలు, పట్టణాలను చుక్కలతో, వృత్తాలతో చూపుతారు. పటం తయారుచేసేవారు తమ అవసరానికి చిహ్నాలు చేసుకుంటారు, కొన్ని సాంప్రదాయక చిహ్నాలను అందరూ వాడతారు. అందువల్ల చిహ్నాలు పటాన్ని చిన్నగా, స్పష్టంగా, అందరికీ అర్థమయ్యేలా చేస్తాయి.</p>`,en:`<p>Maps are small, so things cannot be drawn as they really look and are shown with symbols. On a district map, villages and towns are shown with dots and circles. Map makers create symbols for their needs, while some conventional symbols are used by everyone. So symbols keep a map small, clear and understandable to all.</p>`}},
+   {t:{te:'కృత్యం',en:'Activity'},q:{te:'అట్లాస్‌లోని వివిధ రకాల పటాలను పరిశీలించి, వివరాలను పట్టికలో నమోదు చేయండి.',en:'Observe the different maps in the Atlas and fill the table with details.'},a:{te:`<p>మీ అట్లాస్‌లోని ప్రతి పటాన్ని చూసి పట్టిక నింపండి. నమూనా వరుస:</p><table style="width:100%;border-collapse:collapse" border="1"><tr><th>క్ర.సం.</th><th>పటం పేరు</th><th>చిహ్నాలు</th><th>ముఖ్యాంశాలు</th></tr><tr><td>1</td><td>పాఠంలోని పటం 1 (గూడెం, శ్రీపురం, సిద్ధిపేట)</td><td>చెట్టు, చెరువు, మట్టిరోడ్డు, తారురోడ్డు, రైలుమార్గం, నివాస ప్రాంతాలు, మసీదు, గుడి, చర్చి</td><td>సూచిక, స్కేలు 1 సెం.మీ. = 50 మీ., ఉత్తర బాణం</td></tr></table>`,en:`<p>Look at each map in your Atlas and fill the table. Sample row:</p><table style="width:100%;border-collapse:collapse" border="1"><tr><th>S.No.</th><th>Map</th><th>Symbols</th><th>Features</th></tr><tr><td>1</td><td>Map 1 in the lesson (Gudem, Sripuram, Siddipeta)</td><td>Tree, tank, kutcha road, pucca road, railway, settlement, masjid, temple, church</td><td>Index, scale 1 cm = 50 m, north arrow</td></tr></table>`}}];
+  return `<h2>📝 ${L({te:'మీ అభ్యసనాన్ని మెరుగుపరచుకోండి',en:'Improve your learning'})}</h2><p class="hint">${L({te:'ప్రశ్నను నొక్కితే జవాబు తెరుచుకుంటుంది. ముందు మీరే ప్రయత్నించండి!',en:'Tap a question to see the answer. Try it yourself first!'})}</p>${qaList(I)}`}
+function ilInit(){}
+
+/* ===== Phase 2: Village -> Map animation ===== */
+function animTab(){
+  const H=[[50,40],[100,40],[150,40],[260,40],[310,40],[50,120],[100,120],[150,120],[260,120],[310,120]];
+  const TR=[[28,210],[150,212],[200,28],[355,185],[20,108],[375,100]];
+  const col=['#e9573f','#4a89dc','#f6bb42','#a0d468','#ac92ec'];
+  const real=H.map((h,i)=>`<rect x="${h[0]}" y="${h[1]}" width="28" height="20" fill="${col[i%5]}" stroke="#5b3a1e"/><polygon points="${h[0]-3},${h[1]} ${h[0]+14},${h[1]-13} ${h[0]+31},${h[1]}" fill="#b5532f" stroke="#5b3a1e"/>`).join('')
+   +TR.map(x=>`<rect x="${x[0]-2}" y="${x[1]}" width="4" height="10" fill="#6b4423"/><circle cx="${x[0]}" cy="${x[1]-3}" r="12" fill="#2e8b3d"/><circle cx="${x[0]-4}" cy="${x[1]-7}" r="5" fill="#49b05a"/>`).join('');
+  const map=H.map(h=>`<rect x="${h[0]+3}" y="${h[1]+2}" width="22" height="16" fill="#b3261e"/>`).join('')
+   +TR.map(x=>`<circle cx="${x[0]}" cy="${x[1]-3}" r="6" fill="#43a84f"/><line x1="${x[0]}" y1="${x[1]+3}" x2="${x[0]}" y2="${x[1]+10}" stroke="#2f7a38" stroke-width="2"/>`).join('');
+  return `<h2>🎬 ${L({te:'గ్రామం నుంచి పటంగా',en:'From village to map'})}</h2><p class="hint">${L({te:'గ్రామాన్ని పైనుంచి చూస్తే ఎలా ఉంటుందో, అది పటంగా ఎలా మారుతుందో చూడండి.',en:'See how a village seen from above turns into a map.'})}</p>
+  <svg class="an" id="an" data-s="0" viewBox="0 0 400 260" role="img" aria-label="village to map"><rect class="gr" width="400" height="260"/>
+   <g class="real"><rect y="84" width="400" height="18" fill="#8b8b8b"/><rect x="206" y="102" width="18" height="158" fill="#8b8b8b"/><line x1="0" y1="93" x2="400" y2="93" stroke="#fff" stroke-dasharray="8 6" stroke-width="2"/><ellipse cx="90" cy="205" rx="44" ry="24" fill="#4aa8e0" stroke="#2b7fb8" stroke-width="3"/><ellipse cx="80" cy="200" rx="18" ry="7" fill="#8fd3f5"/><rect x="238" y="170" width="64" height="40" fill="#f2c14e" stroke="#5b3a1e"/><polygon points="234,170 270,148 306,170" fill="#c0392b" stroke="#5b3a1e"/><line x1="270" y1="148" x2="270" y2="130" stroke="#333" stroke-width="2"/><polygon points="270,130 284,135 270,140" fill="#ff7a00"/>${real}</g>
+   <g class="mp"><rect y="84" width="400" height="18" fill="#fff" stroke="#333" stroke-width="2"/><rect x="206" y="102" width="18" height="158" fill="#fff" stroke="#333" stroke-width="2"/><rect x="202" y="86" width="26" height="14" fill="#fff"/><ellipse cx="90" cy="205" rx="40" ry="22" fill="#7fe0f0" stroke="#1ea5b8" stroke-width="2"/><rect x="240" y="172" width="60" height="36" fill="#f6c84a" stroke="#333" stroke-width="2"/>${map}</g>
+   <g class="ex"><text x="270" y="195" text-anchor="middle" font-size="11" font-weight="800" fill="#222">${L({te:'పాఠశాల',en:'School'})}</text><text x="90" y="209" text-anchor="middle" font-size="11" font-weight="800" fill="#0b5563">${L({te:'చెరువు',en:'Tank'})}</text>
+    <line x1="375" y1="48" x2="375" y2="18" stroke="#222" stroke-width="3"/><polygon points="375,10 368,24 382,24" fill="#222"/><text x="388" y="22" font-size="14" font-weight="800">N</text>
+    <rect x="320" y="238" width="40" height="5" fill="#222"/><text x="340" y="254" text-anchor="middle" font-size="9" font-weight="800">1 cm = 50 m</text></g></svg>
+  <div class="lg" id="lg"><span><b style="background:#b3261e"></b>${L({te:'నివాసాలు',en:'Houses'})}</span><span><b style="background:#43a84f"></b>${L({te:'చెట్టు',en:'Tree'})}</span><span><b style="background:#7fe0f0;border:1px solid #1ea5b8"></b>${L({te:'చెరువు',en:'Tank'})}</span><span><b style="background:#fff;border:2px solid #333"></b>${L({te:'తారురోడ్డు',en:'Pucca road'})}</span><span><b style="background:#f6c84a;border:1px solid #333"></b>${L({te:'పాఠశాల',en:'School'})}</span></div>
+  <div class="q" id="cap" style="text-align:center"></div>
+  <div class="anc"><button id="pv">◀ ${L({te:'వెనక్కి',en:'Back'})}</button><span class="dots" id="dt"><i></i><i></i><i></i></span><button id="nx">${L({te:'ముందుకు',en:'Next'})} ▶</button><button id="pl" style="background:var(--coral)">▶ ${L({te:'ఆటో ప్లే',en:'Auto play'})}</button></div>`}
+function animInit(){
+  const sv=$('#an'),cap=$('#cap'),C=[
+   {te:'1. గ్రామాన్ని పైనుంచి చూస్తే ఇలా కనిపిస్తుంది: ఇళ్లు, చెట్లు, చెరువు, రోడ్లు, పాఠశాల.',en:'1. This is how a village looks from above: houses, trees, a tank, roads and a school.'},
+   {te:'2. అన్నింటినీ నిజంగా ఉన్నట్లు గీయడం కష్టం. అందుకే చిహ్నాలుగా మార్చాం. ఇదే పటం.',en:'2. Drawing everything as it looks takes too much space, so we change them into symbols. This is a map.'},
+   {te:'3. ఉత్తర బాణం, స్కేలు, సూచిక చేర్చాం. ఇప్పుడిది పూర్తి పటం!',en:'3. We add a north arrow, a scale and an index. Now it is a complete map!'}];
+  let s=0,tm=null;
+  const set=n=>{s=Math.max(0,Math.min(2,n));sv.dataset.s=s;cap.textContent=L(C[s]);
+    $('#lg').classList.toggle('on',s===2);document.querySelectorAll('#dt i').forEach((d,i)=>d.classList.toggle('on',i===s));
+    $('#pv').disabled=s===0;$('#nx').disabled=s===2;
+    if(s===2&&!done.anim){done.anim=true;save();stars()}};
+  const stop=()=>{if(tm){clearInterval(tm);tm=null}};
+  $('#pv').onclick=()=>{stop();set(s-1)};$('#nx').onclick=()=>{stop();set(s+1)};
+  $('#pl').onclick=()=>{stop();set(0);tm=setInterval(()=>{if(!document.body.contains(sv)||s>=2){stop();return}set(s+1)},2800)};
+  set(0);
+}
+
+/* ===== Phase 4: Textbook quiz sets ===== */
+const QZ=(()=>{
+  const m=(qt,qe,o,a,et,ee)=>({q:{te:qt,en:qe},o:o.map(x=>({te:x[0],en:x[1]})),a,e:{te:et,en:ee}});
+  return [
+  {n:'qz1',ic:'✏️',t:{te:'చిత్తుపటం, పటం',en:'Sketch & Map'},q:[
+   m('బస్టాప్ నుంచి మల్లిక ఇంటికి వెళ్లేటప్పుడు లైలాకు ఏ సమస్య వచ్చింది?','What problem did Laila face on the way from the bus stop to Mallika\u2019s house?',[['దారి తప్పింది','She lost her way'],['చిత్తుపటంలో దూరం లేదు','The sketch had no distance'],['ఇల్లు కనబడలేదు','The house was not shown'],['బస్సు దొరకలేదు','She missed the bus']],1,'చిత్తుపటంలో దూరం చూపకపోవడంతో లైలా చాలా దూరం నడవాల్సి వచ్చింది.','The sketch did not show the distance, so Laila had to walk a long way.'),
+   m('మల్లిక ఇల్లు వెంకటాపురంలో ఏ భాగంలో ఉంది?','In which part of Venkatapuram is Mallika\u2019s house?',[['ఉత్తరం','North'],['తూర్పు','East'],['దక్షిణం','South'],['పడమర','West']],2,'ఇల్లు గ్రామానికి దక్షిణాన ఉంది, అందుకే దక్షిణ వెంకటాపురం.','The house is in the south of the village, so it is South Venkatapuram.'),
+   m('చిత్తుపటంలో భవనాలు ఎలా ఉంటాయి?','How are buildings drawn in a sketch map?',[['వాస్తవ పరిమాణంలో','In real size'],['సుమారుగా, వాస్తవ పరిమాణంలో కాదు','Roughly, not in real size'],['స్కేలు ప్రకారం','According to a scale'],['కనిపించవు','They are not shown']],1,'చిత్తుపటంలో కొలతలు, స్కేలు ఉండవు.','A sketch map has no measurements or scale.'),
+   m('ఒకే పటంలో అన్ని వివరాలూ ఉండవు. అందుకే మనం ఏం చేయాలి?','One map cannot show everything. So what should we do?',[['వివిధ రకాల పటాలను చూడాలి','Study different kinds of maps'],['ఒక పటాన్నే నమ్మాలి','Trust only one map'],['పటాలను వదిలేయాలి','Ignore maps'],['ఫోటో చూడాలి','Look at a photo']],0,'భౌతిక, రాజకీయ, చారిత్రక పటాలు వేర్వేరు వివరాలు ఇస్తాయి.','Physical, political and historical maps give different details.'),
+   m('జిల్లా పటం ఆటలో మొదటి జట్టు ఎలా సమాధానం చెప్పాలి?','In the district map game, how does the first team answer?',[['పూర్తి వాక్యంలో','In full sentences'],['అవును లేదా కాదు అని మాత్రమే','Only Yes or No'],['మౌనంగా','Silently'],['పటం చూపి','By pointing on the map']],1,'రెండవ జట్టు ప్రశ్నలు అడుగుతుంది, మొదటి జట్టు అవును/కాదు అంటుంది.','The second team asks questions and the first team says only yes or no.'),
+   m('ఏ జట్టు గెలుస్తుంది?','Which team wins the game?',[['ఎక్కువ ప్రశ్నలు అడిగిన జట్టు','The team that asks the most questions'],['తక్కువ ప్రశ్నలతో ప్రాంతం కనుగొన్న జట్టు','The team that finds the place with the fewest questions'],['మొదట ఆడిన జట్టు','The team that played first'],['ఉపాధ్యాయుడు ఎంచిన జట్టు','The team the teacher picks']],1,'తక్కువ ప్రశ్నలతో కనుగొన్నవారు విజేతలు.','The team that finds it with the fewest questions wins.')]},
+  {n:'qz2',ic:'🧭',t:{te:'దిక్కులు',en:'Directions'},q:[
+   m('తూర్పు వైపు చూస్తూ నిలబడితే కుడివైపు ఏ దిక్కు?','Facing East, which direction is on your right?',[['ఉత్తరం','North'],['దక్షిణం','South'],['పడమర','West'],['తూర్పు','East']],1,'కుడి = దక్షిణం, ఎడమ = ఉత్తరం, వెనుక = పడమర.','Right = South, left = North, behind = West.'),
+   m('తూర్పు వైపు చూస్తూ నిలబడితే వెనుక ఏ దిక్కు?','Facing East, which direction is behind you?',[['పడమర','West'],['ఉత్తరం','North'],['దక్షిణం','South'],['ఈశాన్యం','North-East']],0,'తూర్పుకు ఎదురుగా పడమర.','West is opposite to East.'),
+   m('పటాల్లో సాధారణంగా తూర్పు ఎటువైపు ఉంటుంది?','On maps, East is usually on which side?',[['ఎడమ','Left'],['పైన','Top'],['కుడి','Right'],['కింద','Bottom']],2,'ఉత్తరం పైన, తూర్పు కుడివైపు.','North is at the top and East on the right.'),
+   m('పటం 1.3లో లలిత జాన్‌కు ఏ దిక్కులో ఉంది?','In Fig 1.3, in which direction of John is Lalitha?',[['ఉత్తరం','North'],['దక్షిణం','South'],['తూర్పు','East'],['పడమర','West']],0,'జాన్ దక్షిణం చివర ఉన్నాడు, లలిత అతనికి పైన ఉంది.','John is at the south end and Lalitha is above him.'),
+   m('నాజర్ రాముకు ఏ దిక్కులో ఉన్నాడు?','In which direction of Ramu is Nazar?',[['పడమర','West'],['తూర్పు','East'],['దక్షిణం','South'],['ఉత్తరం','North']],1,'రాము ఎడమవైపు (పడమర) చివర, నాజర్ కుడివైపు.','Ramu is at the left (west) end and Nazar is to his right.'),
+   m('లక్ష్మణ్ శేఖర్‌కు ఏ దిక్కులో ఉన్నాడు?','In which direction of Sekhar is Laxman?',[['తూర్పు','East'],['పడమర','West'],['ఉత్తరం','North'],['దక్షిణం','South']],1,'శేఖర్ తూర్పు చివర, లక్ష్మణ్ అతనికి ఎడమవైపు.','Sekhar is at the east end and Laxman is to his left.')]},
+  {n:'qz3',ic:'📏',t:{te:'స్కేలు',en:'Scale'},q:[
+   m('స్కేలు అంటే ఏమిటి?','What is a scale?',[['పటం పేరు','The name of the map'],['పటంలో దూరానికి, భూమిపై వాస్తవ దూరానికి మధ్య నిష్పత్తి','The ratio of map distance to real distance on the ground'],['దిక్కు బాణం','The direction arrow'],['చిహ్నాల జాబితా','A list of symbols']],1,'స్కేలు వాస్తవ దూరాన్ని తగ్గించి చూపే నిష్పత్తి.','A scale is the ratio that reduces real distance for the map.'),
+   m('వంతెనపై 6 దీపస్తంభాలు, ప్రతి రెండింటి మధ్య 100 మీ. మొదటి నుంచి చివరి స్తంభానికి దూరం?','A bridge has 6 lamp posts, 100 m apart. What is the distance from the first to the last post?',[['600 మీ.','600 m'],['500 మీ.','500 m'],['100 మీ.','100 m'],['300 మీ.','300 m']],1,'6 స్తంభాల మధ్య 5 ఖాళీలు, 5 × 100 = 500 మీ.','6 posts have 5 gaps, 5 × 100 = 500 m.'),
+   m('లైలా చిత్తుపటంలో మొదటి నుంచి చివరి స్తంభానికి దూరం 5 సెం.మీ. వాస్తవ దూరం 500 మీ. అయితే 1 సెం.మీ. = ?','In Laila\u2019s sketch, 5 cm stands for 500 m. So 1 cm = ?',[['50 మీ.','50 m'],['500 మీ.','500 m'],['100 మీ.','100 m'],['5 మీ.','5 m']],2,'500 ÷ 5 = 100 మీ.','500 ÷ 5 = 100 m.'),
+   m('స్కేలు 1 సెం.మీ. = 50 మీ. పటంలో 6 సెం.మీ. అంటే వాస్తవ దూరం?','Scale 1 cm = 50 m. What is the real distance for 6 cm on the map?',[['300 మీ.','300 m'],['56 మీ.','56 m'],['120 మీ.','120 m'],['600 మీ.','600 m']],0,'6 × 50 = 300 మీ.','6 × 50 = 300 m.'),
+   m('\u20181 సెం.మీ. = 1 కి.మీ.\u2019 అని మాటల్లో చెప్పే స్కేలును ఏమంటారు?','A scale written in words like 1 cm = 1 km is called?',[['స్టేట్‌మెంట్ స్కేలు','Statement scale'],['దిక్కు స్కేలు','Direction scale'],['చిహ్న స్కేలు','Symbol scale'],['చిత్తు స్కేలు','Sketch scale']],0,'దీనిని స్టేట్‌మెంట్ స్కేలు అంటారు.','It is called a Statement Scale.'),
+   m('భూమిపై వాస్తవ దూరాన్ని పటంలో ఎందుకు తగ్గించాలి?','Why do we reduce real distances on a map?',[['అందంగా కనబడటానికి','To look beautiful'],['కాగితంపై పట్టడానికి','So that it fits on paper'],['రంగులు వేయడానికి','To colour it'],['దిక్కులు చూపడానికి','To show directions']],1,'భూమిపై దూరాలు చాలా పెద్దవి.','Distances on the ground are very large.')]},
+  {n:'qz4',ic:'🔣',t:{te:'చిహ్నాలు, పటం 1',en:'Symbols & Map 1'},q:[
+   m('పటాల్లో చిహ్నాలను ఎందుకు వాడతాం?','Why do we use symbols on maps?',[['వాస్తవ వస్తువులను గీయడానికి చాలా స్థలం కావాలి','Drawing real things needs too much space'],['రంగులు వేయడానికి','For colouring'],['పటం పేరు రాయడానికి','To write the map name'],['స్కేలు మార్చడానికి','To change the scale']],0,'పటాలు చిన్నవి, కాబట్టి చిహ్నాలతో చూపుతాం.','Maps are small, so we show things with symbols.'),
+   m('అందరూ తరచుగా వాడే సాధారణ చిహ్నాలను ఏమంటారు?','What are commonly used symbols called?',[['సాంప్రదాయక చిహ్నాలు','Conventional symbols'],['చిత్తు చిహ్నాలు','Sketch symbols'],['దిక్కు చిహ్నాలు','Direction symbols'],['స్కేలు చిహ్నాలు','Scale symbols']],0,'వీటిని సాంప్రదాయక చిహ్నాలు అంటారు.','They are called Conventional Symbols.'),
+   m('పటం 1లో PS అంటే?','In Map 1, what does PS stand for?',[['పోస్టాఫీసు','Post office'],['రైల్వే స్టేషన్','Railway station'],['పోలీసు స్టేషన్','Police station'],['పాఠశాల','School']],2,'PS = పోలీసు స్టేషన్, RS = రైల్వే స్టేషన్, PO = పోస్టాఫీసు.','PS = Police Station, RS = Railway Station, PO = Post Office.'),
+   m('పటం 1లో రైలు మార్గానికి ఉత్తరాన ఉన్న గ్రామం?','In Map 1, which village is north of the railway track?',[['గూడెం','Gudem'],['శ్రీపురం','Sripuram'],['సిద్ధిపేట','Siddipeta'],['వెంకటాపురం','Venkatapuram']],2,'సిద్ధిపేట పటంలో రైలు మార్గానికి పైన ఉంది.','Siddipeta lies above the track on the map.'),
+   m('పటం 1లో N తో ఉన్న బాణం దేన్ని చూపుతుంది?','What does the arrow marked N on Map 1 show?',[['ఉత్తర దిక్కు','North direction'],['నది ప్రవాహం','River flow'],['రైలు దిశ','Train direction'],['స్కేలు','The scale']],0,'ఉత్తర దిక్కును బాణంతో చూపుతారు.','North is shown with an arrow.'),
+   m('పటం 1 స్కేలు ఎంత?','What is the scale of Map 1?',[['1 సెం.మీ. = 5 మీ.','1 cm = 5 m'],['1 సెం.మీ. = 500 మీ.','1 cm = 500 m'],['1 సెం.మీ. = 50 మీ.','1 cm = 50 m'],['1 సెం.మీ. = 1 కి.మీ.','1 cm = 1 km']],2,'పటంలో స్కేలు 1 సెం.మీ. = 50 మీ. అని ఉంది.','The map says 1 cm = 50 m.')]}];
+})();
+function qzTab(){return `<h2>🏆 ${L({te:'క్విజ్ కేంద్రం',en:'Quiz Centre'})}</h2><p class="hint">${L({te:'ఒక అంశాన్ని ఎంచుకో. 6 ప్రశ్నల్లో 5 సరైతే ⭐. తప్పు చేస్తే వివరణ చూసి మళ్లీ ప్రయత్నించు.',en:'Pick a topic. Get 5 of 6 right to earn a ⭐. If you are wrong, read the explanation and try again.'})}</p>
+  <div class="bgrid" id="qzs">${QZ.map((s,i)=>`<button class="mc" style="font-size:1.05rem;flex-direction:column;min-height:92px" data-i="${i}"><span style="font-size:2rem">${s.ic}</span>${L(s.t)}${done[s.n]?' ⭐':''}</button>`).join('')}</div><div style="text-align:center;margin:14px 0"><button class="again" id="fin">🏁 ${L({te:'తుది మూల్యాంకనం (15 ప్రశ్నలు)',en:'Final test (15 questions)'})}${done.final?' ⭐':''}</button></div><div id="qbox"></div>`}
+function qzInit(){$('#fin').onclick=()=>{quiz(shuffle(QZ.flatMap(s=>s.q)).slice(0,15),'final');$('#qbox').scrollIntoView({behavior:'smooth'})};document.querySelectorAll('#qzs .mc').forEach(b=>b.onclick=()=>{const s=QZ[+b.dataset.i];quiz(shuffle(s.q.slice()),s.n);$('#qbox').scrollIntoView({behavior:'smooth'})})}
+
+/* ===== Final additions: distance game, direction race, songs/stories, final test, report, save map ===== */
+function distTab(){return `<h2>📐 ${L({te:'దూరం లెక్కించు (ఆట)',en:'Distance Calculator'})}</h2><p class="hint">${L({te:'స్కేలు, పటంలో దూరం ఇస్తారు. వాస్తవ దూరం చెప్పు. 6 లో 5 సరైతే ⭐!',en:'You get the scale and the map distance. Find the real distance. Get 5 of 6 to earn a ⭐!'})}</p><div id="qbox"></div>`}
+function distInit(){
+  const S=[10,20,50,100,200,500],items=[];
+  for(let i=0;i<6;i++){const sc=S[Math.random()*S.length|0],d=2+(Math.random()*8|0),r=sc*d;
+    const w=[...new Set([r+sc,r-sc,r*2,r+10,d+sc].filter(x=>x>0&&x!==r))].slice(0,3);
+    items.push({q:{te:`స్కేలు 1 సెం.మీ. = ${sc} మీ. పటంలో రెండు ప్రదేశాల మధ్య దూరం ${d} సెం.మీ. అయితే వాస్తవ దూరం ఎంత?`,en:`Scale: 1 cm = ${sc} m. Two places are ${d} cm apart on the map. What is the real distance?`},o:[r,...w].map(x=>({te:x+' మీ.',en:x+' m'})),a:0,e:{te:`${d} × ${sc} = ${r} మీ.`,en:`${d} × ${sc} = ${r} m.`}})}
+  quiz(items,'dist');
+}
+function raceTab(){return `<h2>⏱️ ${L({te:'దిక్కుల రేస్',en:'Direction Race'})}</h2><p class="hint">${L({te:'40 సెకన్లలో ఎదురుగా ఉన్న దిక్కులను గుర్తించు. 8 సరైతే ⭐!',en:'In 40 seconds, pick the opposite direction. Get 8 right to earn a ⭐!'})}</p><div id="rc"></div>`}
+function raceInit(){
+  const box=$('#rc');let sc=0,left=40,iv=null;
+  const end=()=>{clearInterval(iv);const win=sc>=8;if(win&&!done.race){done.race=true;save();stars()}
+    box.innerHTML=`<div class="big">${L(UI.sc)}: ${sc}</div><p class="big">${win?L(UI.got):L({te:'8 సరైనవి కావాలి. మళ్లీ ప్రయత్నించు!',en:'You need 8 correct. Try again!'})}</p><div style="text-align:center"><button class="again">${L(UI.again)}</button></div>`;box.querySelector('.again').onclick=start};
+  const next=()=>{const i=Math.random()*8|0,c=CMP[(i+4)%8],ord=shuffle([c,...shuffle(CMP.filter(x=>x!==c&&x!==CMP[i])).slice(0,3)]);
+    box.innerHTML=`<div class="big" id="rt">⏱️ ${left}</div><div class="big">⭐ ${sc}</div><div class="q" style="text-align:center">${L({te:CMP[i][2].te+'కు ఎదురుగా ఉన్న దిక్కు ఏది?',en:'Which direction is opposite to '+CMP[i][2].en+'?'})}</div><div class="opts">${ord.map(x=>`<button class="opt" data-k="${x[0]}">${L(x[2])}</button>`).join('')}</div>`;
+    box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.k===c[0];if(ok)sc++;beep(ok);next()})};
+  function start(){clearInterval(iv);sc=0;left=40;next();iv=setInterval(()=>{if(!document.body.contains(box)){clearInterval(iv);return}left--;const e=$('#rt');if(e)e.textContent='⏱️ '+left;if(left<=0)end()},1000)}
+  start();
+}
+function songTab(){
+  const I=[
+   {k:'🎵',q:{te:'దిక్కుల పాట',en:'Directions Song'},a:{te:'<p>తూర్పున సూర్యుడు ఉదయించేను,<br>పడమరన చీకటి కమ్ముకునేను,<br>ఉత్తరం పైన, దక్షిణం కింద,<br>నాలుగు దిక్కులు నేర్చుకుందాం!</p>',en:'<p>The sun comes up in the East,<br>It sets in the West each day,<br>North is up and South is down,<br>Let us learn the directions today!</p>'}},
+   {k:'🎵',q:{te:'చిహ్నాల పాట',en:'Map Symbols Song'},a:{te:'<p>చెట్టుకు చిన్న పచ్చని చుక్క,<br>చెరువుకు నీలం ఆకారం,<br>ఇంటికి ఎరుపు చతురస్రం,<br>చిహ్నాలే పటానికి అలంకారం!</p>',en:'<p>A little green dot for a tree,<br>A blue shape for a tank,<br>A red square for a house,<br>Symbols make a map speak!</p>'}},
+   {k:'📖',q:{te:'కథ: లైలా, మల్లిక ఇల్లు',en:'Story: Laila and Mallika\u2019s house'},a:{te:'<p>లైలా తన స్నేహితురాలు మల్లిక ఇంటికి వెళ్లాలనుకుంది. మల్లిక చిత్తుపటం పంపింది, కానీ దానిలో దూరం లేదు. లైలా చాలా దూరం నడిచి అలసిపోయింది. "దూరం రాయడం మరచాను" అంది మల్లిక. "ఇల్లు గ్రామానికి దక్షిణాన ఉంది" అని చెప్పింది. అప్పుడు లైలా నేర్చుకుంది: మంచి పటంలో దిక్కు, స్కేలు, చిహ్నాలు ఉండాలి!</p>',en:'<p>Laila wanted to visit her friend Mallika. Mallika sent a sketch, but it showed no distance. Laila walked a long way and got tired. Mallika said she forgot the distance and that her house is in the south of the village. Laila learned that a good map needs directions, a scale and symbols!</p>'}}];
+  return `<h2>🎵 ${L({te:'పాటలు, కథలు',en:'Songs & Stories'})}</h2><p class="hint">${L({te:'నొక్కి చదువు, తరగతిలో కలిసి పాడండి.',en:'Tap to read and sing together in class.'})}</p>${qaList(I)}`}
+function songInit(){}
+function addSave(){
+  const svg=$('#mk');if(!svg||$('#mksv'))return;
+  const d=document.createElement('div');d.id='mksv';d.className='anc';
+  d.innerHTML=`<button id="mkp">💾 ${L({te:'పటం సేవ్ (PNG)',en:'Save map (PNG)'})}</button><button id="mkq" style="background:var(--coral)">🖨️ ${L({te:'ప్రింట్',en:'Print'})}</button>`;
+  svg.parentNode.insertBefore(d,svg.nextSibling);
+  $('#mkq').onclick=()=>window.print();
+  $('#mkp').onclick=()=>{const vb=(svg.getAttribute('viewBox')||'0 0 400 300').split(/[\s,]+/).map(Number),w=vb[2]||400,h=vb[3]||300;
+    const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=w*3;c.height=h*3;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);const a=document.createElement('a');a.download='my-map.png';a.href=c.toDataURL('image/png');a.click()};
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg))};
+}
+
+/* ===== More games: Sketch or Map, Mallika quiz, Follow the Arrow, Directions-on-map quiz, Fill blanks, Match ===== */
+const mq=(qt,qe,o,a,et,ee)=>({q:{te:qt,en:qe},o:o.map(x=>({te:x[0],en:x[1]})),a,e:{te:et,en:ee}});
+const gtab=(ic,te,en,ht,he)=>`<h2>${ic} ${L({te,en})}</h2><p class="hint">${L({te:ht,en:he})}</p><div id="qbox"></div>`;
+function skmTab(){return gtab('✏️','చిత్తుపటమా? పటమా?','Sketch map or Map?','ప్రతి వాక్యం చిత్తుపటానికా, పటానికా చెప్పు. 8 లో 7 సరైతే ⭐!','Is each sentence about a sketch map or a map? Get 7 of 8 to earn a ⭐!')}
+function skmInit(){
+  const o=[['చిత్తుపటం','Sketch map'],['పటం','Map']],x=(a,b,k,c,d)=>mq(a,b,o,k,c,d);
+  quiz(shuffle([
+   x('దూరాలు చూపరు.','It does not show distances.',0,'చిత్తుపటంలో దూరం ఉండదు, లైలా సమస్య అదే.','A sketch has no distance, which was Laila\u2019s problem.'),
+   x('స్కేలు ప్రకారం గీస్తారు.','It is drawn according to a scale.',1,'పటాలు స్కేలుతో తయారవుతాయి.','Maps are made with a scale.'),
+   x('భవనాలు వాస్తవ పరిమాణంలో ఉండవు.','Buildings are not in real size.',0,'చిత్తుపటంలో సుమారుగా గీస్తారు.','A sketch is drawn roughly.'),
+   x('చిహ్నాల సూచిక ఉంటుంది.','It has an index of symbols.',1,'పటంలో సూచిక ఉంటుంది.','A map has an index.'),
+   x('ఉత్తర దిక్కును చూపే బాణం ఉంటుంది.','It has an arrow showing North.',1,'పూర్తి పటంలో ఉత్తర బాణం ఉంటుంది.','A complete map has a north arrow.'),
+   x('మల్లిక ఇంటికి దారి చూపే చిత్రం.','The picture showing the way to Mallika\u2019s house.',0,'అది చేతితో గీసిన చిత్తుపటం.','It is a hand-drawn sketch.'),
+   x('రెండు ప్రదేశాల వాస్తవ దూరాన్ని కొలిచి తెలుసుకోవచ్చు.','You can find the real distance between two places from it.',1,'స్కేలు ఉంటే వాస్తవ దూరం లెక్కించవచ్చు.','With a scale you can work out the real distance.'),
+   x('కొలతలు లేకుండా చేతితో గీసిన సుమారు చిత్రం.','A rough hand-drawn picture without measurements.',0,'ఇదే చిత్తుపటం.','This is a sketch map.')]),'skm');
+}
+function sk1Tab(){return gtab('🏠','లైలా, మల్లిక కథ క్విజ్','Laila & Mallika quiz','పాఠంలోని కథ చదివావా? 6 లో 5 సరైతే ⭐!','Did you read the story? Get 5 of 6 to earn a ⭐!')}
+function sk1Init(){
+  quiz(shuffle([
+   mq('లైలా ఏ ఊరిలో ఉంటుంది?','Where does Laila live?',[['నిజామాబాద్','Nizamabad'],['ఆదిలాబాద్','Adilabad'],['వెంకటాపురం','Venkatapuram'],['హైదరాబాద్','Hyderabad']],1,'లైలా ఆదిలాబాద్‌లో, మల్లిక వెంకటాపురంలో ఉంటారు.','Laila lives in Adilabad and Mallika in Venkatapuram.'),
+   mq('లైలా, మల్లిక ఎక్కడ కలుసుకున్నారు?','Where did Laila and Mallika meet?',[['రెడ్‌క్రాస్ సేవా కార్యక్రమంలో, నిజామాబాద్‌లో','At a Red Cross service activity in Nizamabad'],['పాఠశాలలో','At school'],['బస్టాండులో','At the bus stand'],['వంతెనపై','On the bridge']],0,'అక్కడే వారు స్నేహితులయ్యారు.','They became close friends there.'),
+   mq('మల్లిక ఇంటికి ఎలా వెళ్లాలో లైలా ఎలా అడిగింది?','How did Laila ask the way to Mallika\u2019s house?',[['ఫోన్ చేసి','By phone'],['ఉత్తరం రాసి','By writing a letter'],['నేరుగా వెళ్లి','By going straight there'],['ఎవరినీ అడగలేదు','She asked nobody']],1,'బస్టాండు నుంచి ఇంటికి ఎలా రావాలో ఉత్తరం రాసింది.','She wrote a letter asking how to reach the house from the bus stand.'),
+   mq('మల్లిక ఇంటికి చేరిన లైలా ఏమంది?','What did Laila say when she reached Mallika\u2019s house?',[['దూరం తెలిస్తే ఆటో ఎక్కేదాన్ని','If I had known the distance, I would have taken an auto'],['నాకు ఇల్లు నచ్చింది','I like your house'],['ఇంకా నడుస్తాను','I will walk more'],['దారి తప్పాను','I lost my way']],0,'చిత్తుపటంలో దూరం లేకపోవడమే కారణం.','The sketch did not show the distance.'),
+   mq('ఆటోలో వెళ్లేటప్పుడు ఏమని చెప్పమంది మల్లిక?','What did Mallika say to tell the auto driver?',[['ఉత్తర వెంకటాపురం','North Venkatapuram'],['దక్షిణ వెంకటాపురం','South Venkatapuram'],['తూర్పు వెంకటాపురం','East Venkatapuram'],['పడమర వెంకటాపురం','West Venkatapuram']],1,'ఇల్లు గ్రామానికి దక్షిణాన ఉంది.','The house is in the south of the village.'),
+   mq('మల్లిక ఇంటికి ఎదురుగా ఉన్న దిశ ఏది?','Which direction is opposite to Mallika\u2019s house (south of the village)?',[['పడమర','West'],['తూర్పు','East'],['ఉత్తరం','North'],['దక్షిణం','South']],2,'దక్షిణానికి ఎదురుగా ఉత్తరం.','North is opposite to South.')]),'sk1');
+}
+function arrowTab(){return `<h2>➡️ ${L({te:'బాణం అనుసరించు',en:'Follow the Arrow'})}</h2><p class="hint">${L({te:'పటంలో ఉత్తరం పైన, తూర్పు కుడివైపు. 📍 నుంచి చెప్పిన దిక్కుల్లో నడిచి చేరే గడిని నొక్కు. 6 లో 5 సరైతే ⭐!',en:'On a map North is up and East is right. Walk from 📍 in the given directions and tap the square you reach. Get 5 of 6 to earn a ⭐!'})}</p><div id="ar"></div>`}
+function arrowInit(){
+  const box=$('#ar'),N=5,DN={n:{te:'ఉత్తరం',en:'North'},e:{te:'తూర్పు',en:'East'},s:{te:'దక్షిణం',en:'South'},w:{te:'పడమర',en:'West'}},D={n:[-1,0],e:[0,1],s:[1,0],w:[0,-1]};
+  let r=0,sc=0;
+  const show=()=>{
+    if(r>=6){const win=sc>=5;if(win){done.arrow=true;save();stars()}box.innerHTML=`<div class="big">${L(UI.sc)}: ${sc}/6</div><p class="big">${win?L(UI.got):L(UI.tryagain)}</p><div style="text-align:center"><button class="again">${L(UI.again)}</button></div>`;box.querySelector('.again').onclick=()=>{r=0;sc=0;show()};return}
+    let st,mv,en;
+    for(;;){st=[Math.random()*N|0,Math.random()*N|0];en=st.slice();mv=[];const k=2+(Math.random()*2|0);let ok=true;
+      for(let i=0;i<k;i++){const d=Object.keys(D)[Math.random()*4|0],n=1+(Math.random()*2|0);en=[en[0]+D[d][0]*n,en[1]+D[d][1]*n];mv.push([d,n]);if(en[0]<0||en[0]>=N||en[1]<0||en[1]>=N)ok=false}
+      if(ok&&(en[0]!==st[0]||en[1]!==st[1]))break}
+    const ins=mv.map(m=>L({te:`${DN[m[0]].te}కు ${m[1]} గడి`,en:`${m[1]} square${m[1]>1?'s':''} ${DN[m[0]].en}`})).join(' → ');
+    let cells='';for(let a=0;a<N;a++)for(let b=0;b<N;b++)cells+=`<button class="mc up" style="min-height:56px;font-size:1.6rem" data-a="${a}" data-b="${b}">${a===st[0]&&b===st[1]?'📍':''}</button>`;
+    box.innerHTML=`<div class="prog"><i style="width:${r/6*100}%"></i></div><div class="q" style="text-align:center">${ins}</div><div style="max-width:340px;margin:8px auto"><div style="text-align:center;font-weight:800">⬆️ N</div><div style="display:flex;align-items:center;gap:6px"><div class="mgrid" style="grid-template-columns:repeat(${N},1fr);flex:1;margin:0">${cells}</div><b>E ➡️</b></div></div><div class="fb"></div>`;
+    let lock=false;box.querySelectorAll('.mc').forEach(c=>c.onclick=()=>{if(lock)return;lock=true;const ok=+c.dataset.a===en[0]&&+c.dataset.b===en[1];if(ok)sc++;if(ok)c.classList.add('hit');fb(ok);
+      if(!ok){box.querySelectorAll('.mc').forEach(x=>{if(+x.dataset.a===en[0]&&+x.dataset.b===en[1]){x.classList.add('hit');x.textContent='🎯'}})}
+      box.querySelector('.fb').innerHTML=(ok?L(UI.good):L(UI.bad))+'<br><button class="next">'+L(UI.next)+'</button>';box.querySelector('.next').onclick=()=>{r++;show()}});
+  };show();
+}
+function dmTab(){return gtab('🧭','పటంలో దిక్కుల క్విజ్','Directions on a map quiz','పటంలో దిక్కులను ఎలా చూపుతారో పరీక్షించుకో. 6 లో 5 సరైతే ⭐!','Test how directions are shown on a map. Get 5 of 6 to earn a ⭐!')}
+function dmInit(){
+  const N=['ఉత్తరం','North'],E=['తూర్పు','East'],S=['దక్షిణం','South'],W=['పడమర','West'];
+  quiz(shuffle([
+   mq('పటాల్లో ఉత్తర దిక్కు సాధారణంగా ఎక్కడ ఉంటుంది?','Where is North usually placed on a map?',[['పైన','At the top'],['కింద','At the bottom'],['కుడివైపు','On the right'],['ఎడమవైపు','On the left']],0,'ఉత్తరం పైన, దక్షిణం కింద.','North is at the top and South at the bottom.'),
+   mq('పటంలో కింది భాగం ఏ దిక్కు?','On a map, the bottom is which direction?',[N,S,E,W],1,'దక్షిణం కిందివైపు ఉంటుంది.','South is at the bottom.'),
+   mq('పటంలో ఎడమవైపు ఏ దిక్కు?','On a map, the left side is which direction?',[E,N,W,S],2,'పడమర ఎడమవైపు, తూర్పు కుడివైపు.','West is on the left and East on the right.'),
+   mq('పటంలో ఉత్తర దిక్కును దేనితో చూపిస్తారు?','How is North shown on a map?',[['బాణంతో','With an arrow'],['వృత్తంతో','With a circle'],['చుక్కతో','With a dot'],['గీతతో','With a line']],0,'ఉత్తరం బాణం గుర్తుతో చూపుతారు.','North is shown with an arrow.'),
+   mq('పటంలో ఒక ప్రదేశం మరో ప్రదేశానికి కుడివైపు ఉంటే అది ఏ దిక్కులో ఉన్నట్లు?','If a place is to the right of another place on a map, in which direction is it?',[W,S,N,E],3,'కుడివైపు = తూర్పు.','Right = East.'),
+   mq('పటంలో ఒక ప్రదేశం మరో ప్రదేశానికి పైన ఉంటే అది ఏ దిక్కులో ఉన్నట్లు?','If a place is above another place on a map, in which direction is it?',[S,N,W,E],1,'పైన = ఉత్తరం.','Above = North.')]),'dm');
+}
+function fillTab(){return gtab('📝','ఖాళీలు పూరించు','Fill in the blanks','సరైన పదం ఎంచుకో. 6 లో 5 సరైతే ⭐!','Choose the right word. Get 5 of 6 to earn a ⭐!')}
+function fillInit(){
+  const op=(...a)=>a;
+  quiz(shuffle([
+   mq('సూర్యుడు ఉదయించే దిక్కు ______.','The sun rises in the ______.',[['తూర్పు','East'],['పడమర','West'],['ఉత్తరం','North'],['దక్షిణం','South']],0,'సూర్యుడు తూర్పున ఉదయిస్తాడు.','The sun rises in the East.'),
+   mq('పటంలో దూరానికి, వాస్తవ దూరానికి మధ్య నిష్పత్తిని ______ అంటారు.','The ratio of map distance to real distance is called the ______.',[['చిహ్నం','symbol'],['స్కేలు','scale'],['సూచిక','index'],['దిక్కు','direction']],1,'ఇదే స్కేలు.','This is the scale.'),
+   mq('వస్తువులను పటంలో ______ తో చూపుతాం.','We show things on a map with ______.',[['ఫోటోలు','photos'],['చిహ్నాలు','symbols'],['అక్షరాలు మాత్రమే','letters only'],['రంగులు మాత్రమే','colours only']],1,'చిహ్నాలు తక్కువ స్థలంలో చూపిస్తాయి.','Symbols show things in little space.'),
+   mq('పటంలో చిహ్నాల అర్థం ______ లో ఉంటుంది.','The meaning of symbols on a map is given in the ______.',[['సూచిక','index'],['బాణం','arrow'],['స్కేలు','scale'],['పేరు','title']],0,'సూచికలో ప్రతి చిహ్నం అర్థం ఉంటుంది.','The index tells what each symbol means.'),
+   mq('తూర్పుకు అభిముఖంగా నిలబడితే ఎడమవైపు ______.','Facing East, the left side is ______.',[['దక్షిణం','South'],['పడమర','West'],['ఉత్తరం','North'],['తూర్పు','East']],2,'ఎడమ = ఉత్తరం.','Left = North.'),
+   mq('కొలతలు లేకుండా గీసిన సుమారు చిత్రాన్ని ______ అంటారు.','A rough drawing without measurements is called a ______.',[['పటం','map'],['చిత్తుపటం','sketch'],['సూచిక','index'],['స్కేలు','scale']],1,'ఇది చిత్తుపటం (స్కెచ్).','It is a sketch.')]),'fill');
+}
+function matchTab(){return `<h2>🔗 ${L({te:'జతపరచు',en:'Match the Following'})}</h2><p class="hint">${L({te:'ఎడమ పదాన్ని నొక్కి, దాని సరైన అర్థాన్ని కుడివైపు నొక్కు.',en:'Tap a word on the left, then tap its correct meaning on the right.'})}</p><div id="mt2"></div>`}
+function matchInit(){
+  const R=[[[{te:'చిత్తుపటం',en:'Sketch'},{te:'దూరాలు లేని సుమారు చిత్రం',en:'Rough drawing without distances'}],[{te:'పటం',en:'Map'},{te:'చిహ్నాలు, స్కేలు, ఉత్తర బాణం ఉన్న చిత్రం',en:'Picture with symbols, scale and north arrow'}],[{te:'స్కేలు',en:'Scale'},{te:'పటం దూరానికి, వాస్తవ దూరానికి మధ్య నిష్పత్తి',en:'Ratio of map distance to real distance'}],[{te:'దిక్కు',en:'Direction'},{te:'ఒక స్థానానికి సాపేక్షంగా చెప్పేది',en:'Told relative to a place'}]],
+   [[{te:'PS',en:'PS'},{te:'పోలీసు స్టేషన్',en:'Police station'}],[{te:'RS',en:'RS'},{te:'రైల్వే స్టేషన్',en:'Railway station'}],[{te:'PO',en:'PO'},{te:'పోస్టాఫీసు',en:'Post office'}],[{te:'PTO',en:'PTO'},{te:'తంతితపాల కార్యాలయం',en:'Post and telegraph office'}]]];
+  const box=$('#mt2');let r=0;
+  const show=()=>{
+    if(r>=R.length){done.match=true;save();stars();box.innerHTML=`<p class="big">🎉 ${L(UI.got)}</p><div style="text-align:center"><button class="again">${L(UI.again)}</button></div>`;box.querySelector('.again').onclick=()=>{r=0;show()};return}
+    const S=R[r],rt=shuffle(S.map((x,i)=>i));let sel=null,left=S.length;
+    box.innerHTML=`<div class="big">${r+1}/${R.length}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div>${S.map((x,i)=>`<button class="opt" style="width:100%;margin:4px 0" data-l="${i}">${L(x[0])}</button>`).join('')}</div><div>${rt.map(i=>`<button class="opt" style="width:100%;margin:4px 0" data-r="${i}">${L(S[i][1])}</button>`).join('')}</div></div>`;
+    box.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(b.disabled)return;box.querySelectorAll('[data-l]').forEach(x=>x.style.outline='');sel=b.dataset.l;b.style.outline='4px solid var(--sun)'});
+    box.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(b.disabled||sel===null)return;
+      if(b.dataset.r===sel){const l=box.querySelector(`[data-l="${sel}"]`);[b,l].forEach(x=>{x.classList.add('ok');x.disabled=true;x.style.outline=''});sel=null;beep(true);if(--left===0)setTimeout(()=>{r++;show()},700)}
+      else{beep(false);b.classList.add('no');setTimeout(()=>b.classList.remove('no'),500)}});
+  };show();
+}
 /* shell */
 const stars=()=>{$('#stars').textContent=Object.values(done).filter(Boolean).length};
+
+const SEC=[
+ {ic:'📖',t:{te:'పరిచయం',en:'Introduction'},s:{te:'పటాల ప్రపంచంలోకి',en:'Into the world of maps'},k:['anim','song','kw']},
+ {ic:'🗺️',t:{te:'జిల్లా పటం',en:'District Map'},s:{te:'తెలంగాణ జిల్లాలు',en:'Telangana districts'},k:['td','game','mp']},
+ {ic:'✏️',t:{te:'స్కెచ్ మ్యాప్',en:'Sketch Map'},s:{te:'మల్లిక ఇంటికి దారి',en:'Way to Mallika\u2019s house'},k:['route','skm','sk1']},
+ {ic:'🧭',t:{te:'దిక్కులు',en:'Directions'},s:{te:'ఎనిమిది దిక్కులు',en:'Learn the directions'},k:['dir','cp','spin','race']},
+ {ic:'📍',t:{te:'పటంలో దిక్కులు',en:'Directions on a Map'},s:{te:'పటం చదువు',en:'Read a map'},k:['map','arrow','dm']},
+ {ic:'📏',t:{te:'స్కేలు, దూరం',en:'Scale & Distance'},s:{te:'కొలుద్దాం',en:'Let\u2019s measure'},k:['scale','dist']},
+ {ic:'🔣',t:{te:'పటం చిహ్నాలు',en:'Map Symbols'},s:{te:'చిహ్నాల సూచిక',en:'Symbols and index'},k:['sym','mem','match']},
+ {ic:'🛠️',t:{te:'పటం తయారీ',en:'Map Making Lab'},s:{te:'మనమే తయారు చేద్దాం',en:'Make your own'},k:['make','cr','do']},
+ {ic:'🎮',t:{te:'గేమ్స్',en:'Game Zone'},s:{te:'అన్ని ఆటలు',en:'All the games'},k:['mp','td','game','route','cp','spin','race','dist','mem','tf','cr','skm','arrow','fill','match']},
+ {ic:'🏆',t:{te:'క్విజ్, మూల్యాంకనం',en:'Quiz & Assessment'},s:{te:'పరీక్షించుకో',en:'Test yourself'},k:['qz','kw','il','jr']}];
+let sec=null;
+function homeHtml(){return `<div class="cover"><small>TLM FOR ALL • ${L({te:'6వ తరగతి సాంఘిక శాస్త్రం',en:'CLASS 6 SOCIAL STUDIES'})}</small><h2>${L({te:'పటాల అధ్యయనం – తయారీ',en:'Reading and Making Maps'})}</h2><p>${L({te:'మ్యాప్‌లను చదవడం, తయారు చేయడం',en:'Learn to read and make maps'})}</p><span class="tg">${L({te:'చూడు • అన్వేషించు • ఆడు • సృష్టించు • నేర్చుకో',en:'SEE • EXPLORE • PLAY • CREATE • LEARN'})}</span></div>
+ <h3>${L({te:'అధ్యాయ విభాగాలు',en:'Chapter sections'})}</h3><div class="scg">${SEC.map((s,i)=>`<button class="sc" data-i="${i}"><span class="no">${String(i+1).padStart(2,'0')}</span><span class="ic">${s.ic}</span><b>${L(s.t)}</b><span class="s">${L(s.s)}</span></button>`).join('')}</div>`}
 function render(){
   document.documentElement.lang=lang;$('#snd').textContent=snd?'🔊':'🔇';
   $('#back').textContent=L(UI.back);$('#ttl').textContent=L(UI.ttl);$('#sub').textContent=L(UI.sub);
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
-  $('#tabs').innerHTML=TABS.map(t=>`<button class="tab" role="tab" data-t="${t[0]}" aria-selected="${t[0]===tab}">${t[1]} ${L(t[2])}</button>`).join('');
-  $('#tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
-  const V={dir:[dirTab,()=>{cmpInit();quizDir()}],scale:[scaleTab,scaleInit],sym:[symTab,symInit],map:[mapTab,mapInit],td:[tdTab,tdInit],mp:[mpTab,mpInit],cp:[cpTab,cpInit],cr:[crTab,crInit],route:[routeTab,routeInit],game:[gameTab,gameInit],make:[makeTab,makeInit],do:[doTab,doInit]}[tab];
-  $('#panel').innerHTML=V[0]();V[1]();stars();
+  if(sec!==null&&!SEC[sec].k.includes(tab))tab=SEC[sec].k[0];
+  const TL=sec===null?[]:SEC[sec].k.map(k=>TABS.find(x=>x[0]===k)).filter(Boolean);
+  $('#tabs').innerHTML=(sec===null?'':`<button class="tab" data-t="__home">🏠 ${L({te:'అధ్యాయం',en:'Chapter'})}</button>`)+TL.map(t=>`<button class="tab" role="tab" data-t="${t[0]}" aria-selected="${t[0]===tab}">${t[1]} ${L(t[2])}</button>`).join('');
+  $('#tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(b.dataset.t==='__home')sec=null;else tab=b.dataset.t;render();window.scrollTo(0,0)});
+  const V={dir:[dirTab,()=>{cmpInit();quizDir()}],scale:[scaleTab,scaleInit],sym:[symTab,symInit],map:[mapTab,mapInit],td:[tdTab,tdInit],mp:[mpTab,mpInit],cp:[cpTab,cpInit],cr:[crTab,crInit],route:[routeTab,routeInit],game:[gameTab,gameInit],make:[makeTab,makeInit],do:[doTab,doInit],anim:[animTab,animInit],spin:[spinTab,spinInit],mem:[memTab,memInit],tf:[tfTab,tfInit],jr:[jrTab,jrInit],skm:[skmTab,skmInit],sk1:[sk1Tab,sk1Init],arrow:[arrowTab,arrowInit],dm:[dmTab,dmInit],fill:[fillTab,fillInit],match:[matchTab,matchInit],song:[songTab,songInit],dist:[distTab,distInit],race:[raceTab,raceInit],qz:[qzTab,qzInit],kw:[kwTab,kwInit],il:[ilTab,ilInit]}[tab];
+  if(sec===null){$('#panel').innerHTML=homeHtml();document.querySelectorAll('.sc').forEach(c=>c.onclick=()=>{sec=+c.dataset.i;tab=SEC[sec].k[0];render();window.scrollTo(0,0)});stars();return}
+  const S=SEC[sec],pv=SEC[sec-1],nx=SEC[sec+1];
+  $('#panel').innerHTML=`<div class="sech"><span class="secn">${String(sec+1).padStart(2,'0')}</span>${S.ic} ${L(S.t)}</div>`+V[0]()+`<div class="secnav">${pv?`<button id="sp_p">◀ ${L(pv.t)}</button>`:'<span></span>'}${nx?`<button id="sp_n">${L(nx.t)} ▶</button>`:`<button id="sp_h">🏠 ${L({te:'అధ్యాయ పేజీ',en:'Chapter page'})}</button>`}</div>`;
+  V[1]();if(tab==='make')addSave();stars();
+  const go=n=>{sec=n;if(n!==null)tab=SEC[n].k[0];render();window.scrollTo(0,0)};
+  if($('#sp_p'))$('#sp_p').onclick=()=>go(sec-1);if($('#sp_n'))$('#sp_n').onclick=()=>go(sec+1);if($('#sp_h'))$('#sp_h').onclick=()=>go(null);
 }
 function quizDir(){
   const pairs=[['lalitha','john'],['lalitha','uma'],['nazar','sekhar'],['nazar','ramu'],['laxman','somu'],['laxman','sekhar'],['tara','john']];
