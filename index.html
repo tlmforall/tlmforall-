@@ -2852,7 +2852,7 @@ async function openTlmPdf(folder){
    TLM_R2_PERIODS : చాప్టర్ నంబర్ : ఆ చాప్టర్‌లో పీరియడ్ల సంఖ్య
    కొత్త చాప్టర్ చేర్చాలంటే  13: 4  అని జోడించండి (కామాతో) */
 var TLM_R2_BASE = 'https://pub-a110bb32a5214cba9111c528370ef07f.r2.dev';
-var TLM_R2_PERIODS = { 10: 3, 11: 3, 12: 3 };
+var TLM_R2_PERIODS = { 10: 3, 11: 5, 12: 4 };
 
 async function openTlmPeriodPpts(chapterNumber) {
 
@@ -4376,7 +4376,7 @@ var TLM_FILE_MAP={};
       return;
     }
     pvB.innerHTML='<div class="pv-msg">Loading…</div>';curUrl=v.k.u;
-    loadLib().then(function(){return pdfjsLib.getDocument({url:v.k.u,rangeChunkSize:131072}).promise}).then(function(doc){
+    loadLib().then(function(){return pdfjsLib.getDocument({url:v.k.u,rangeChunkSize:524288}).promise}).then(function(doc){
       if(my!==token){try{doc.destroy()}catch(e){}return}
       curDoc=doc;return doc.getPage(1).then(function(p1){if(my!==token)return;build(doc,p1,my)});
     }).catch(function(){if(my===token)pvB.innerHTML='<div class="pv-msg">⚠️ This file could not be opened.<br>Please check your internet and try again.</div>'});
@@ -4388,7 +4388,7 @@ var TLM_FILE_MAP={};
     for(var i=1;i<=doc.numPages;i++){var c=document.createElement('canvas');c.dataset.n=i;host.appendChild(c);pages.push({c:c,done:false,ratio:ratio,task:null})}
     size();
     if(io)io.disconnect();
-    io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)draw(doc,+e.target.dataset.n,my)})},{root:pvB,rootMargin:'600px 0px'});
+    io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)draw(doc,+e.target.dataset.n,my)})},{root:pvB,rootMargin:'1000px 0px'});
     pages.forEach(function(p){io.observe(p.c)});
     pvP.textContent='1 / '+doc.numPages;
     pvB.onscroll=function(){var y=pvB.scrollTop+pvB.clientHeight/3,n=1;for(var i=0;i<pages.length;i++){if(pages[i].c.offsetTop<=y)n=i+1;else break}pvP.textContent=n+' / '+pages.length};
