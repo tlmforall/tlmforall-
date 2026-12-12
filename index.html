@@ -1566,6 +1566,7 @@ body::before,body::after{display:none!important}
 <section class="search"><h2>🔎 What do you want to learn today?</h2><div class="searchbar"><input id="q" placeholder="Search Chapter, PPT, Worksheet, Question, AI Tool, Activity..."><button onclick="search()">AI SEARCH</button></div></section>
 <main class="dashboard"><div class="cards">
 <div class="card classes zc" onclick="classes()"><img data-zone="classes" alt="classes"><div class="zfb"><div class="pic">🌍📚</div><h2>CLASSES<br><span>ZONE</span></h2><p>State → Class → Subject → Chapters → PPTs &amp; more</p></div></div>
+<div class="card tenth zc" onclick="tenthSpecial()"><img data-zone="tenth" alt="10th Class Special"><div class="zfb"><div class="pic">🎓🏆</div><h2>10th CLASS<br><span>SPECIAL</span></h2><p>పదవ తరగతి స్పెషల్ • పబ్లిక్ పరీక్షల తయారీ<br>Public Exam Preparation</p></div></div>
 <div class="card doing zc" onclick="doingSubjects()"><img data-zone="social" alt="Social Lab"><div class="zfb"><div class="pic">🌍🧭</div><h2>SOCIAL<br><span>LAB</span></h2><p>సోషల్ ల్యాబ్ • చేస్తూ నేర్చుకో<br>Learn Social Studies by doing</p></div></div>
 <div class="card earth" onclick="openEarth()"><div class="pic">🛰️🌍</div><h2>TLM<br><span>EARTH</span></h2><p>గూగుల్ ఎర్త్ • ప్రపంచాన్ని 3Dలో అన్వేషించు<br>Google Earth • Explore the world</p></div>
 <div class="card today" onclick="todayClass()"><div class="pic">💡📖</div><h2>TODAY'S<br><span>CLASS</span></h2><p id="todayHint">Class → Subject → Chapters. Opens your last class.</p></div>
@@ -4305,7 +4306,7 @@ document.querySelectorAll('#dailyContent article.dc').forEach(function(a){
 </script>
 <script>
 /* ===== ZONE CARD IMAGES — change a file name here if yours is different ===== */
-var ZONE_IMG={social:'assets/social-lab.jpg',classes:'assets/classes-zone.png',teacher:'assets/teacher-zone.png',student:'assets/student-zone.png',ai:'assets/ai-creator-zone.png',competitive:'assets/competitive-zone.png'};
+var ZONE_IMG={social:'assets/social-lab.jpg',tenth:'assets/tenth-special.jpg',classes:'assets/classes-zone.png',teacher:'assets/teacher-zone.png',student:'assets/student-zone.png',ai:'assets/ai-creator-zone.png',competitive:'assets/competitive-zone.png'};
 document.querySelectorAll('img[data-zone]').forEach(function(im){
   var k=im.getAttribute('data-zone');
   im.onerror=function(){im.parentNode.classList.add('nofile')};
@@ -4378,7 +4379,7 @@ tlmGreet();setInterval(tlmGreet,30000);
   function loadMap(i){var im=new Image();
     im.onload=function(){try{var o=document.createElement('canvas');o.width=1024;o.height=512;var oc=o.getContext('2d');oc.drawImage(im,0,0,1024,512);startGlobe(oc.getImageData(0,0,1024,512).data)}catch(e){}};
     im.onerror=function(){if(i+1<MAPS.length)loadMap(i+1)};im.src=MAPS[i]}
-  addEventListener('load',function(){setTimeout(function(){if(!window.TLM_LITE)loadMap(0)},600)});
+  loadMap(0);
   function startGlobe(tex){
     var cv=document.createElement('canvas');cv.width=cv.height=N;cv.style.cssText='width:100%;height:100%;display:block;border-radius:50%';
     var cx2=cv.getContext('2d'),out=cx2.createImageData(N,N),d=out.data,r=N/2,tilt=.41,ct=Math.cos(tilt),st=Math.sin(tilt);
@@ -4590,5 +4591,62 @@ function openEarth(){openM('<h2>🛰️ TLM EARTH</h2><p>గూగుల్ ఎ�
     if(x.closest&&x.closest('.card,.step,.rt,.zsub,.zbar,.zbadge,.back,.close,button,a,.daily article,[onclick]'))chime()},true);
   btn.onclick=function(){on=!on;try{localStorage.setItem('tlm-click-snd',on?'on':'off')}catch(e){}btn.textContent=on?'🔔':'🔕';if(on){ac();chime()}};
 })();
+</script>
+<style>
+/* ===== v11: cards one below another on phone, tablet, computer and IFP panel ===== */
+.dashboard .cards{display:grid!important;grid-template-columns:1fr!important;grid-auto-rows:auto!important;gap:clamp(16px,2.4vw,30px)!important;width:min(94%,860px)!important;max-width:860px!important;margin:0 auto!important;align-items:start!important}
+.dashboard .card,.dashboard .card.classes,.dashboard .card.doing,.dashboard .card.earth,.dashboard .card.tenth{grid-column:1/-1!important;position:relative!important;inset:auto!important;transform:none;width:100%!important;height:auto!important;margin:0!important;float:none!important}
+.dashboard .card.zc:not(.nofile)>img{display:block;width:100%!important;height:auto!important;object-fit:contain}
+.dashboard .card.earth,.dashboard .card.zc.nofile{min-height:clamp(240px,30vw,360px)!important}
+.dashboard .card.zc{height:auto!important}
+.dashboard .card:hover{transform:translateY(-4px) scale(1.01)}
+.dashboard .card.tenth.zc.nofile{background:linear-gradient(160deg,#ff8a00,#c2185b)!important}
+</style>
+<script>
+/* ===== 10th CLASS SPECIAL: chapters -> question-bank by marks ===== */
+var TLM_TENTH_PARTS=[
+ ['భాగం – 1 : వనరుల అభివృద్ధి మరియు సమానత్వం','#2563eb',[
+  'భారతదేశ భౌతిక స్వరూపాలు','అభివృద్ధి భావనలు','ఉత్పత్తి మరియు ఉపాధి','భారతదేశ వాతావరణం','భారతదేశ నదులు మరియు జలవనరులు','భారతదేశ జనాభా','నివాస ప్రాంతాలు – వలసలు','రాంపూర్: ఒక గ్రామ ఆర్థిక వ్యవస్థ','ప్రపంచీకరణ','ఆహార భద్రత','సమానత్వంతో కూడిన సుస్థిర అభివృద్ధి']],
+ ['భాగం – 2 : సమకాలీన ప్రపంచం మరియు భారతదేశం','#c2185b',[
+  'రెండు ప్రపంచ యుద్ధాల మధ్య ప్రపంచం','వలస దేశాలలో జాతీయ విముక్తి ఉద్యమాలు','భారతదేశ జాతీయోద్యమం – విభజన మరియు స్వాతంత్ర్యం (1939–1947)','స్వతంత్ర భారత రాజ్యాంగ నిర్మాణం','భారతదేశంలో ఎన్నికల ప్రక్రియ','స్వతంత్ర భారతదేశం – మొదటి 30 సంవత్సరాలు (1947–1977)','1977 నుండి 2000 వరకు ఉద్భవించిన రాజకీయ ధోరణులు','యుద్ధానంతర ప్రపంచం మరియు భారతదేశం','మన కాలంలోని సామాజిక ఉద్యమాలు','తెలంగాణ రాష్ట్ర ఏర్పాటు ఉద్యమం']]
+];
+/* Exam pattern (Telangana SSC Social Studies, 80 marks): key, icon, title, Telugu, marks info */
+var TLM_TENTH_CATS=[
+ ['1m','✅','1 Mark – Bits (MCQ)','1 మార్కు ప్రశ్నలు','Part B • 20 × 1 = 20 marks'],
+ ['2m','✏️','2 Marks','2 మార్కుల ప్రశ్నలు','Part A, Section I • 6 × 2 = 12 marks'],
+ ['4m','📝','4 Marks','4 మార్కుల ప్రశ్నలు','Part A, Section II • 6 × 4 = 24 marks'],
+ ['6m','📚','6 Marks (Essay)','6 మార్కుల ప్రశ్నలు','Part A, Section III • 4 × 6 = 24 marks'],
+ ['map','🗺️','Map Pointing','మ్యాప్ పాయింటింగ్','Map questions come in every section']
+];
+/* ADD YOUR FILES LATER: key = chapterNo|category|q (questions) or a (questions & answers); value = link (PDF / PPT / page) */
+var TLM_TENTH_FILES={
+ /* example:  '1|2m|q':'https://.../ch1-2marks-questions.pdf',  '1|2m|a':'https://.../ch1-2marks-QA.pdf' */
+};
+function tenthSpecial(){
+  var n=0,h='<h2>🎓 10th Class Special</h2><p>పదవ తరగతి స్పెషల్ • Social Studies • Chapter ఎంచుకోండి</p><div class="chlist">';
+  TLM_TENTH_PARTS.forEach(function(p){
+    h+='<div class="chth"><b>'+p[0]+'</b></div>';
+    p[2].forEach(function(name){n++;
+      h+='<div class="chx" style="--ac:'+p[1]+'" onclick="tenthChapter('+n+')"><div class="chn"><span>📘</span><em>CH '+n+'</em></div><div class="chb"><b>'+String(n).padStart(2,'0')+'. '+name+'</b><span class="che">2 • 4 • 6 marks • Bits • Map</span></div><div class="cha">›</div></div>';
+    });
+  });
+  openM(h+'</div>');
+}
+function tenthName(n){var i=0,r='';TLM_TENTH_PARTS.forEach(function(p){p[2].forEach(function(x){i++;if(i===n)r=x})});return r}
+function tenthChapter(n){
+  var h='<button class="back" onclick="tenthSpecial()">← Chapters</button><h2>📘 '+String(n).padStart(2,'0')+'. '+tenthName(n)+'</h2>'
+   +'<p>Telangana SSC Social Studies • 80 marks (Part A 60 + Part B 20) • ప్రతి విభాగంలో Questions మరియు Questions &amp; Answers వేరువేరుగా</p>';
+  TLM_TENTH_CATS.forEach(function(c){
+    h+='<div class="chth" style="margin-top:16px"><b>'+c[1]+' '+c[2]+' — '+c[3]+'</b><span>'+c[4]+'</span></div><div class="steps">'
+      +tenthStep(n,c[0],'q','❓ Questions','ప్రశ్నలు')
+      +tenthStep(n,c[0],'a','✅ Questions &amp; Answers','ప్రశ్నలు – జవాబులు')+'</div>';
+  });
+  openM(h);
+}
+function tenthStep(n,c,t,label,te){
+  var u=TLM_TENTH_FILES[n+'|'+c+'|'+t];
+  return u?'<div class="step" onclick="doingOpen(\''+u+'\')"><b>'+label+'</b><small>'+te+' • Open →</small></div>'
+          :'<div class="step" style="opacity:.6" onclick="alert(\'త్వరలో • Coming soon\')"><b>'+label+'</b><small>'+te+' • 🚧 త్వరలో</small></div>';
+}
 </script>
 </body></html>
