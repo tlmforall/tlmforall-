@@ -1,4 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TLM FOR ALL</title><style>
+<!doctype html><html lang="en"><head>
+<script>(function(){var c=navigator.connection;window.TLM_LITE=!!(c&&(c.saveData||/(^|-)(2g|3g)$/.test(c.effectiveType||'')));if(window.TLM_LITE)document.documentElement.classList.add('lite')})()</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TLM FOR ALL</title><style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f8ff;color:#08143d;}
   .hero{
   min-height:430px;
@@ -1407,6 +1408,78 @@ body::before,body::after{display:none!important}
 </style>
 <style>.dashboard .card.doing{background:linear-gradient(160deg,#00a86b,#006d4a)}.dashboard .card.earth{background:linear-gradient(160deg,#1a73e8,#0b3d91)}</style>
 <style>
+/* 3 big home cards: Classes, Social Lab, TLM Earth */
+.dashboard .cards{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(14px,2.2vw,32px)!important;max-width:1400px!important;align-items:stretch}
+.dashboard .card.classes.zc,.dashboard .card.doing,.dashboard .card.earth{grid-column:auto!important}
+.dashboard .card.earth,.dashboard .card.zc.nofile{display:flex!important;flex-direction:column;justify-content:center;align-items:center;text-align:center!important;min-height:clamp(320px,36vw,520px)!important;padding:28px 20px!important;border-radius:26px;box-shadow:0 12px 32px rgba(0,0,0,.45),0 0 22px rgba(90,150,255,.35);transition:transform .25s,box-shadow .25s}
+.dashboard .card.doing:hover,.dashboard .card.earth:hover,.dashboard .card.zc:hover{transform:translateY(-6px) scale(1.015)}
+.dashboard .card.earth .pic,.dashboard .card.zc.nofile .pic{font-size:clamp(80px,10vw,170px)!important;line-height:1;max-height:none!important;overflow:visible!important;margin-bottom:10px;grid-row:auto}
+.dashboard .card.earth h2,.dashboard .card.zc.nofile h2{font-size:clamp(30px,4vw,60px)!important;line-height:1.1;align-self:center}
+.dashboard .card.earth p,.dashboard .card.zc.nofile p{font-size:clamp(14px,1.6vw,23px)!important;align-self:center;margin-top:10px!important}
+.dashboard .card.zc{height:100%}.dashboard .card.zc>img{height:100%;object-fit:cover}
+.dashboard .card.today{display:none!important}
+.dashboard .card.doing.zc.nofile{background:linear-gradient(160deg,#00a86b,#005f46)!important}
+.dashboard .card.zc:not(.nofile){padding:0!important;overflow:hidden}
+@media(max-width:900px){.dashboard .cards{grid-template-columns:1fr!important}.dashboard .card.earth,.dashboard .card.zc.nofile{min-height:260px!important}}
+</style>
+<style>
+/* ===== full-screen panels (Classes Zone etc.) ===== */
+.modal.show{padding:0!important}
+.modal .panel{max-width:none!important;width:100%;min-height:100vh;margin:0!important;border-radius:0!important;padding:calc(var(--tlmbar,0px) + 16px) clamp(14px,4vw,60px) 48px!important;box-sizing:border-box}
+.modal .panel .steps,.modal .panel .zv,.modal .panel .chhead,.modal .panel .chmaps,.modal .panel .chlist{max-width:1240px;margin-left:auto;margin-right:auto}
+.zgrid{max-width:min(1240px,100%)!important}
+@media(min-width:700px){
+ .ztree{width:clamp(140px,24vw,340px)!important}
+ .zbadge{width:clamp(48px,7vw,96px)!important;height:clamp(48px,7vw,96px)!important;font-size:clamp(24px,4vw,50px)!important}
+ .zbar{font-size:clamp(14px,2.2vw,28px)!important;padding:8px clamp(10px,2vw,30px)!important}
+ .zsub{font-size:clamp(13px,1.9vw,22px)!important;padding:10px clamp(12px,2.2vw,28px)!important}
+ .zbrand{font-size:clamp(20px,3.2vw,40px)!important}
+ .ztitle{font-size:clamp(26px,4vw,44px)!important}
+ .zq p{font-size:clamp(16px,2vw,24px)!important}
+}
+/* classes in serial order 6-7-8-9-10 on top; tree + TLM FOR ALL + dialogue below */
+.zgrid{grid-template-rows:auto!important;grid-auto-rows:auto!important;align-content:start!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-areas:"c6 c7 c8 c9 c10"!important;max-width:min(1280px,100%)!important;gap:clamp(10px,1.6vw,26px)!important;margin:0 auto!important}
+.zcls{align-items:center!important}
+.zcls .zrow{flex-direction:column!important;gap:0!important}
+.zbadge{width:clamp(56px,6.5vw,92px)!important;height:clamp(56px,6.5vw,92px)!important;font-size:clamp(28px,3.4vw,48px)!important;position:relative;z-index:2}
+.zbar{margin:-12px 0 0!important;padding:16px 10px 8px!important;font-size:clamp(14px,1.5vw,22px)!important;white-space:normal!important;text-align:center;width:100%;border-radius:10px!important}
+.zsub{font-size:clamp(12px,1.2vw,17px)!important;padding:8px 10px!important;width:100%}
+.zcenter{grid-area:auto!important;padding-top:0!important;margin:clamp(22px,4vw,46px) auto 0!important}
+.zcenter .ztree{width:clamp(150px,26vw,300px)!important}
+@media(max-width:899px){.zgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-areas:"c6 c7" "c8 c9" "c10 c10"!important;row-gap:18px!important}.z10{width:50%;margin:0 auto}}
+/* education dialogue under the tree */
+.zq{margin:22px auto 6px;max-width:min(94%,760px);padding:14px 20px;border-radius:18px;background:linear-gradient(135deg,#ffffff22,#ffffff0d);border:1.5px solid #ffd84a;box-shadow:0 0 22px #ffd84a55;text-align:center;position:relative;z-index:2}
+.zq span{display:block;font-weight:900;color:#ffd84a;letter-spacing:.5px;font-size:clamp(13px,2.2vw,19px)}
+.zq p{margin:8px 0 4px!important;font-size:clamp(14px,3.4vw,19px);font-weight:700;line-height:1.55;color:#fff}
+.zq small{display:block;color:#cfe6ff;font-size:clamp(12px,2vw,16px);line-height:1.4}
+/* professional chapter list */
+.chhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:4px 0 16px}
+.chtag{background:#132a8c;color:#fff;border-radius:999px;padding:3px 14px;font-weight:800;font-size:13px;letter-spacing:1px}
+.chhead h2{margin:0;font-size:clamp(22px,4vw,36px);color:#10224f}
+.chhead p{margin:0;color:#5b6385;flex-basis:100%}
+.chmaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-bottom:16px}
+.chm{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #dbe3f5;border-radius:14px;padding:14px 16px;cursor:pointer;box-shadow:0 2px 8px #1a2a6c14;transition:.18s;color:#10224f}
+.chm:hover{transform:translateY(-2px);box-shadow:0 8px 20px #1a2a6c26}
+.chm small{margin-left:auto;color:#2563eb;font-weight:700}
+.chlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:12px}
+.chx{--ac:#2563eb;display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #dbe3f5;border-left:6px solid var(--ac);border-radius:14px;padding:14px 16px;cursor:pointer;box-shadow:0 2px 8px #1a2a6c14;transition:transform .15s,box-shadow .15s;color:#10224f}
+.chx:hover{transform:translateY(-2px);box-shadow:0 8px 20px #1a2a6c26}
+.chn{flex:none;width:62px;height:62px;border-radius:16px;background:color-mix(in srgb,var(--ac) 12%,#fff);color:var(--ac);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.chn span{font-size:30px}.chn em{font-style:normal;font-weight:900;font-size:11px;margin-top:3px;letter-spacing:.5px}
+.chth{grid-column:1/-1;margin:14px 0 2px;padding:10px 16px;border-radius:12px;background:linear-gradient(90deg,#132a8c,#3b5bdb);color:#fff}.chth b{display:block;font-size:clamp(15px,2.2vw,20px)}.chth span{display:block;font-size:13px;opacity:.85}
+.chxl{display:block;margin-top:5px;font-size:12.5px;color:#27408b;background:#eef3ff;border-radius:8px;padding:4px 8px;line-height:1.4}
+.chhead h2 small{font-size:.55em;color:#5b6385;font-weight:600;margin-left:6px}
+.chb{flex:1;min-width:0}.chb b{display:block;font-size:clamp(16px,2.2vw,20px);line-height:1.3}
+.che{display:block;color:#5b6385;font-size:13px}
+.cht{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
+.cht i{font-style:normal;background:#eef3ff;color:#27408b;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.cha{flex:none;font-size:30px;color:var(--ac);line-height:1}
+/* speed: skip off-screen work, calm heavy animations on slow phones */
+.daily,.footer{content-visibility:auto;contain-intrinsic-size:auto 260px}
+.lite .galaxy,.lite .hx-stage .pl.sun::before,.lite .hx-stage .pl.sun::after,.lite .space-fx i,.lite .ztree .canopy,.lite .ztree{animation:none!important}
+.lite .galaxy{filter:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
 .panel:has(.zv){background:radial-gradient(circle at 50% 0%,#17407a 0%,#0a1f44 55%,#06122b 100%);color:#fff;position:relative;overflow:hidden}
 .panel:has(.zv)::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff9,transparent),radial-gradient(1.5px 1.5px at 90px 80px,#fff8,transparent),radial-gradient(2px 2px at 150px 20px,#ffe9a899,transparent),radial-gradient(1px 1px at 60px 120px,#fff7,transparent);background-size:180px 150px;opacity:.7}
 .panel:has(.zv) .back{background:#ffffff22;border:1px solid #ffffff55;position:relative;z-index:2}
@@ -1493,10 +1566,8 @@ body::before,body::after{display:none!important}
 <section class="search"><h2>🔎 What do you want to learn today?</h2><div class="searchbar"><input id="q" placeholder="Search Chapter, PPT, Worksheet, Question, AI Tool, Activity..."><button onclick="search()">AI SEARCH</button></div></section>
 <main class="dashboard"><div class="cards">
 <div class="card classes zc" onclick="classes()"><img data-zone="classes" alt="classes"><div class="zfb"><div class="pic">🌍📚</div><h2>CLASSES<br><span>ZONE</span></h2><p>State → Class → Subject → Chapters → PPTs &amp; more</p></div></div>
-<div class="card teacher zc" onclick="zone('Teacher Zone',['Lesson Planner','Teaching Notes','TLM Materials','Worksheets','Assessment','Question Papers'])"><img data-zone="teacher" alt="teacher"><div class="zfb"><div class="pic">👩‍🏫</div><h2>TEACHER<br><span>ZONE</span></h2><p>Lesson Plans, TLM, Worksheets and resources</p></div></div>
-<div class="card student zc" onclick="zone('Student Zone',['Student Notes','Practice','Worksheets','Projects','Quiz','Homework'])"><img data-zone="student" alt="student"><div class="zfb"><div class="pic">🎒</div><h2>STUDENT<br><span>ZONE</span></h2><p>Notes, Practice, Projects and activities</p></div></div>
-<div class="card doing" onclick="doingSubjects()"><div class="pic">🧪🎮</div><h2>LEARNING<br><span>WITH DOING</span></h2><p>చేస్తూ నేర్చుకో • Games, Quizzes &amp; Activities</p></div>
-<div class="card earth" onclick="openEarth()"><div class="pic">🛰️🌍</div><h2>TLM<br><span>EARTH</span></h2><p>Google Earth • Explore the world</p></div>
+<div class="card doing zc" onclick="doingSubjects()"><img data-zone="social" alt="Social Lab"><div class="zfb"><div class="pic">🌍🧭</div><h2>SOCIAL<br><span>LAB</span></h2><p>సోషల్ ల్యాబ్ • చేస్తూ నేర్చుకో<br>Learn Social Studies by doing</p></div></div>
+<div class="card earth" onclick="openEarth()"><div class="pic">🛰️🌍</div><h2>TLM<br><span>EARTH</span></h2><p>గూగుల్ ఎర్త్ • ప్రపంచాన్ని 3Dలో అన్వేషించు<br>Google Earth • Explore the world</p></div>
 <div class="card today" onclick="todayClass()"><div class="pic">💡📖</div><h2>TODAY'S<br><span>CLASS</span></h2><p id="todayHint">Class → Subject → Chapters. Opens your last class.</p></div>
 </div></main><footer class="footer"><span>🚀 NEP 2020 Aligned</span><span>🛡️ CCE Based Learning</span><span>👨‍👩‍👧‍👦 For Teachers & Students</span><b>❤️ Think • Learn • Create • Share</b><span>© 2026 TLM FOR ALL</span></footer>
 <div id="pdfv"><div class="pv-bar"><b id="pvT">Document</b><span id="pvP"></span><button id="pvO" title="Zoom out">−</button><button id="pvI" title="Zoom in">+</button><button class="x" id="pvX" title="Close">✕</button></div><div class="pv-body" id="pvB"></div></div>
@@ -2763,6 +2834,17 @@ setInterval(clock,1000);
 clock();
    function openM(x){document.getElementById('content').innerHTML=x;document.getElementById('modal').classList.add('show')}function closeM(){document.getElementById('modal').classList.remove('show')}
 function classes(){classList2()}
+var TLM_EDU=[
+['చదువు నిన్ను ఆలోచించేలా చేస్తుంది, ఆలోచన నిన్ను ఎదిగేలా చేస్తుంది, ఎదిగిన నువ్వు సమాజాన్ని మారుస్తావు.','Education makes you think, thinking makes you grow, and a grown person changes society.'],
+['చదువు ఒక దీపం; ఒకసారి వెలిగితే జీవితమంతా దారి చూపుతుంది.','Education is a lamp; once lit, it shows the way for life.'],
+['ధనాన్ని దొంగలు దోచుకోవచ్చు, కానీ చదువును ఎవరూ దోచుకోలేరు.','Thieves can steal wealth, but no one can steal your education.'],
+['చదువు లేని జీవితం రెక్కలు లేని పక్షి లాంటిది; చదువుంటే ఆకాశమే హద్దు.','Life without education is a bird without wings; with it, the sky is the limit.'],
+['ఈరోజు నువ్వు చదివే ప్రతి పేజీ రేపటి నీ భవిష్యత్తుకు ఒక మెట్టు.','Every page you read today is a step towards your tomorrow.'],
+['పేదరికాన్ని గెలవాలన్నా, కలను నిజం చేయాలన్నా చదువే తొలి అడుగు.','To beat poverty or to make a dream real, education is the first step.'],
+['చదువుకున్నవాడు ఎక్కడికి వెళ్లినా గౌరవం పొందుతాడు.','An educated person earns respect wherever they go.'],
+['ఎంత ఎక్కువ నేర్చుకుంటే, అంత వినయం, అంత వెలుగు.','The more you learn, the more humble and bright you become.']];
+function tlmEduQuote(){var q=TLM_EDU[Math.floor(Math.random()*TLM_EDU.length)];return '<div class="zq"><span>📖 చదువే నిజమైన సంపద | Education is true wealth</span><p>“'+q[0]+'”</p><small>'+q[1]+'</small></div>'}
+
 function tlmTreeSVG(){
   var seed=7;function r(){seed=(seed*16807)%2147483647;return seed/2147483647}
   var pal=['#ffd84a','#ff9f1c','#ff4d6d','#4cc9f0','#4ade80','#2dd4bf','#a78bfa','#f472b6','#ffffff','#fb7185','#60a5fa','#facc15'];
@@ -2791,8 +2873,8 @@ function classList2(){
     h+='<div class="zcls z'+c+'"><div class="zrow"><div class="zbar" onclick="classOpen('+c+')">'+N[c]+'</div><div class="zbadge" onclick="classOpen('+c+')">'+c+'</div></div>'+
        '<div class="zsub" onclick="classOpen('+c+')">📘 సాంఘిక శాస్త్రం<small>Social Studies</small></div></div>';
   });
-  h+='<div class="zcenter"><div class="ztree">'+tlmTreeSVG()+'</div><div class="zbrand">TLM FOR ALL</div></div>';
-  openM('<div class="zv"><h2 class="ztitle">📚 Classes Zone</h2><div class="zgrid">'+h+'</div></div>');
+  var tree='<div class="zcenter"><div class="ztree">'+tlmTreeSVG()+'</div><div class="zbrand">TLM FOR ALL</div></div>';
+  openM('<div class="zv"><h2 class="ztitle">📚 Classes Zone</h2><div class="zgrid">'+h+'</div>'+tree+tlmEduQuote()+'</div>');
 }
 function classOpen(c){try{localStorage.setItem('tlm-last-class',String(c))}catch(e){}chapters(c,'Social Studies')}
 function subjects(c){try{localStorage.setItem('tlm-last-class',String(c))}catch(e){}let a=['Social Studies'].map(s=>`<div class="step" onclick="chapters(${c},'${s}')"><b>${s}</b><small>Open →</small></div>`).join('');openM(`<button class="back" onclick="classList2()">← Classes</button><h2>Class ${c}</h2><p>Select Subject</p><div class="steps">${a}</div>`)}
@@ -2802,11 +2884,61 @@ function subjects(c){try{localStorage.setItem('tlm-last-class',String(c))}catch(
    Class 6 Social Studies: 21 Chapters + Maps Part-A/B
    ========================================================= */
 
+
+/* Class 6 Social Studies (Telangana SCERT) — chapter names. Add periods later with p:3 etc. */
+var TLM_THEMES={'6|Social Studies':{
+ 1:['భావన – I: భూమిపై వైవిధ్యం','Theme – I: Diversity on the Earth'],
+ 2:['భావన – II: ఉత్పత్తి, మార్పిడి మరియు జీవనోపాధులు','Theme – II: Production, Exchange and Livelihoods'],
+ 3:['భావన – III: రాజకీయ వ్యవస్థలు మరియు పాలన','Theme – III: Political Systems and Governance'],
+ 4:['భావన – IV: సామాజిక వ్యవస్థ మరియు అసమానతలు','Theme – IV: Social Organisation and Inequities'],
+ 5:['భావన – V: మతం మరియు సమాజం','Theme – V: Religion and Society'],
+ 6:['భావన – VI: సంస్కృతి మరియు సమాచార ప్రసారం','Theme – VI: Culture and Communication']}};
+var TLM_CHAPTER_INFO={'6|Social Studies':{
+ 1:{ic:'🗺️',th:1,te:'పటాలను చదవడం మరియు తయారు చేయడం',en:'Reading and Making Maps'},
+ 2:{ic:'🌍',th:1,te:'భూగోళం – భూమి యొక్క నమూనా',en:'Globe – A Model of the Earth'},
+ 3:{ic:'⛰️',th:1,te:'భూస్వరూపాలు (భాగం – A)',en:'Landforms (Part – A)',x:'భాగం – B: పెనమకూరు – కృష్ణా డెల్టాలోని ఒక గ్రామం | Part – B: Penamakuru – A Village in the Krishna Delta'},
+ 4:{ic:'🏞️',th:1,te:'దోకూర్ – పీఠభూమిపై ఉన్న ఒక గ్రామం',en:'Dokur – A Village on the Plateau'},
+ 5:{ic:'🌄',th:1,te:'పెనుగోలు – కొండలపై ఉన్న ఒక గ్రామం',en:'Penugolu – A Village on the Hills'},
+ 6:{ic:'🌾',th:2,te:'ఆహార సేకరణ నుండి ఆహార సాగు వరకు – ఆదిమ మానవులు',en:'From Gathering Food to Growing Food – The Earliest People'},
+ 7:{ic:'🚜',th:2,te:'మన కాలంలో వ్యవసాయం',en:'Agriculture in Our Times'},
+ 8:{ic:'🏪',th:2,te:'వ్యవసాయ ఉత్పత్తుల వ్యాపారం (భాగం – A)',en:'Trade in Agricultural Produce (Part – A)',x:'భాగం – B: వ్యవసాయ ఉత్పత్తుల వ్యాపారం | Part – B: Trade in Agricultural Produce'},
+ 9:{ic:'🏕️',th:3,te:'ఒక గిరిజన తెగలో సమాజ నిర్ణయాలు',en:'Community Decision Making in a Tribe'},
+ 10:{ic:'👑',th:3,te:'రాజ్యాలు మరియు గణరాజ్యాల ఆవిర్భావం',en:'Emergence of Kingdoms and Republics'},
+ 11:{ic:'🏛️',th:3,te:'తొలి సామ్రాజ్యాలు',en:'First Empires'},
+ 12:{ic:'🗳️',th:3,te:'ప్రజాస్వామ్య ప్రభుత్వం',en:'Democratic Government'},
+ 13:{ic:'🏘️',th:3,te:'గ్రామ పంచాయతీలు',en:'Village Panchayats'},
+ 14:{ic:'🏙️',th:3,te:'పట్టణ ప్రాంతాలలో స్థానిక స్వపరిపాలన',en:'Local Self-Government in Urban Areas'},
+ 15:{ic:'🌈',th:4,te:'మన సమాజంలోని వైవిధ్యం',en:'Diversity in Our Society'},
+ 16:{ic:'⚖️',th:4,te:'లింగ సమానత్వం వైపు',en:'Towards Gender Equality'},
+ 17:{ic:'📿',th:5,te:'ప్రాచీన కాలంలో మతం మరియు సమాజం',en:'Religion and Society in Early Times'},
+ 18:{ic:'🙏',th:5,te:'భగవంతుని పట్ల భక్తి మరియు ప్రేమ',en:'Devotion and Love towards God'},
+ 19:{ic:'📜',th:6,te:'భాష, లిపి మరియు గొప్ప గ్రంథాలు',en:'Language, Writing and Great Books'},
+ 20:{ic:'🗿',th:6,te:'శిల్పాలు మరియు భవనాలు',en:'Sculptures and Buildings'},
+ 21:{ic:'🌳',th:6,te:'తెలంగాణలో పచ్చదనం',en:'Greenery in Telangana'}}};
+function tlmChapterList(c,s){
+  var key=c+'|'+s,info=TLM_CHAPTER_INFO[key]||{},themes=TLM_THEMES[key]||{},isSoc6=(c===6&&s==='Social Studies'),n=isSoc6?21:8,h='',pc=['#2563eb','#7c3aed','#db2777','#ea580c','#059669','#0891b2'],lastTh=0;
+  for(var i=1;i<=n;i++){
+    var d=info[i]||{},p=d.p||(isSoc6&&window.TLM_R2_PERIODS&&TLM_R2_PERIODS[i])||0;
+    if(d.th&&d.th!==lastTh&&themes[d.th]){lastTh=d.th;h+='<div class="chth"><b>'+themes[d.th][0]+'</b><span>'+themes[d.th][1]+'</span></div>'}
+    h+='<div class="chx" style="--ac:'+pc[(i-1)%6]+'" onclick="chapter('+c+',\''+s+'\','+i+')"><div class="chn"><span>'+(d.ic||'📘')+'</span><em>'+String(i).padStart(2,'0')+'</em></div><div class="chb"><b>'+(d.te||('Chapter '+i))+'</b><span class="che">'+(d.en||('Class '+c+' • '+s))+'</span>'+(d.x?'<span class="chxl">➕ '+d.x.replace(' | ','<br>')+'</span>':'')+(p?'<div class="cht"><i>📊 '+p+' Periods</i></div>':'')+'</div><div class="cha">›</div></div>';
+  }
+  var TLM_SHOW_MAPS=false;var maps=(isSoc6&&TLM_SHOW_MAPS)?'<div class="chmaps"><div class="chm" onclick="openTlmPdf(\'resources/class-6/social/maps - part -A\')">🗺️ <b>Maps Part-A</b><small>Open PDF →</small></div><div class="chm" onclick="openTlmPdf(\'resources/class-6/social/Maps-part-B\')">🗺️ <b>Maps Part-B</b><small>Open PDF →</small></div></div>':'';
+  openM('<button class="back" onclick="classList2()">← Classes</button><div class="chhead"><span class="chtag">CLASS '+c+'</span><h2>'+(isSoc6?'సాంఘిక శాస్త్రం <small>Social Studies</small>':s)+'</h2><p>'+n+' Chapters • అధ్యాయాన్ని ఎంచుకోండి</p></div>'+maps+'<div class="chlist">'+h+'</div>');
+}
+/* cached GitHub listing: fast repeat opens, works offline, avoids API rate-limit (15-min cache) */
+var __tlmMem={};
+function tlmCachedFetch(url,ttl){ttl=ttl||900000;
+  if(__tlmMem[url])return __tlmMem[url];
+  var k='tlmgh:'+url,c=null;try{c=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}
+  var wrap=function(d){return{ok:true,status:200,json:function(){return Promise.resolve(d)}}};
+  if(c&&Date.now()-c.t<ttl)return __tlmMem[url]=Promise.resolve(wrap(c.d));
+  return __tlmMem[url]=fetch(url).then(function(r){if(!r.ok)throw new Error('GitHub '+r.status);return r.json()}).then(function(d){try{localStorage.setItem(k,JSON.stringify({t:Date.now(),d:d}))}catch(e){}return wrap(d)}).catch(function(e){delete __tlmMem[url];if(c)return wrap(c.d);throw e});
+}
 async function getTlmGithubFiles(path){
   const api =
     `https://api.github.com/repos/tlmforall/tlmforall-/contents/${path}?ref=main`;
 
-  const response = await fetch(api);
+  const response = await tlmCachedFetch(api);
 
   if(!response.ok){
     throw new Error("GitHub files could not be loaded");
@@ -2914,11 +3046,9 @@ async function openTlmPeriodPpts(chapterNumber) {
   try {
 
     const api =
-      `https://api.github.com/repos/tlmforall/tlmforall-/contents/${chapterFolder}?ref=main&_=${Date.now()}`;
+      `https://api.github.com/repos/tlmforall/tlmforall-/contents/${chapterFolder}?ref=main`;
 
-    const response = await fetch(api, {
-      cache: 'no-store'
-    });
+    const response = await tlmCachedFetch(api);
 
     if (!response.ok) {
       throw new Error(`GitHub returned ${response.status}`);
@@ -2936,6 +3066,7 @@ async function openTlmPeriodPpts(chapterNumber) {
       );
 
     let items = '';
+    await Promise.all(periods.map(function(p){return tlmCachedFetch('https://api.github.com/repos/tlmforall/tlmforall-/contents/'+p.path+'?ref=main').catch(function(){})}));
 
     // Show every period folder, even when it has no PPT file.
     for (const period of periods) {
@@ -2949,9 +3080,8 @@ async function openTlmPeriodPpts(chapterNumber) {
 
       try {
 
-        const periodResponse = await fetch(
-          `https://api.github.com/repos/tlmforall/tlmforall-/contents/${period.path}?ref=main&_=${Date.now()}`,
-          { cache: 'no-store' }
+        const periodResponse = await tlmCachedFetch(
+          `https://api.github.com/repos/tlmforall/tlmforall-/contents/${period.path}?ref=main`
         );
 
         if (periodResponse.ok) {
@@ -3048,6 +3178,7 @@ async function openTlmPeriodPpts(chapterNumber) {
    ========================= */
 
 function chapters(c,s){
+  return tlmChapterList(c,s);
 
   /* CLASS 6 SOCIAL SPECIAL */
   if(c === 6 && s === 'Social Studies'){
@@ -4174,7 +4305,7 @@ document.querySelectorAll('#dailyContent article.dc').forEach(function(a){
 </script>
 <script>
 /* ===== ZONE CARD IMAGES — change a file name here if yours is different ===== */
-var ZONE_IMG={classes:'assets/classes-zone.png',teacher:'assets/teacher-zone.png',student:'assets/student-zone.png',ai:'assets/ai-creator-zone.png',competitive:'assets/competitive-zone.png'};
+var ZONE_IMG={social:'assets/social-lab.jpg',classes:'assets/classes-zone.png',teacher:'assets/teacher-zone.png',student:'assets/student-zone.png',ai:'assets/ai-creator-zone.png',competitive:'assets/competitive-zone.png'};
 document.querySelectorAll('img[data-zone]').forEach(function(im){
   var k=im.getAttribute('data-zone');
   im.onerror=function(){im.parentNode.classList.add('nofile')};
@@ -4247,7 +4378,7 @@ tlmGreet();setInterval(tlmGreet,30000);
   function loadMap(i){var im=new Image();
     im.onload=function(){try{var o=document.createElement('canvas');o.width=1024;o.height=512;var oc=o.getContext('2d');oc.drawImage(im,0,0,1024,512);startGlobe(oc.getImageData(0,0,1024,512).data)}catch(e){}};
     im.onerror=function(){if(i+1<MAPS.length)loadMap(i+1)};im.src=MAPS[i]}
-  loadMap(0);
+  addEventListener('load',function(){setTimeout(function(){if(!window.TLM_LITE)loadMap(0)},600)});
   function startGlobe(tex){
     var cv=document.createElement('canvas');cv.width=cv.height=N;cv.style.cssText='width:100%;height:100%;display:block;border-radius:50%';
     var cx2=cv.getContext('2d'),out=cx2.createImageData(N,N),d=out.data,r=N/2,tilt=.41,ct=Math.cos(tilt),st=Math.sin(tilt);
@@ -4411,6 +4542,7 @@ var TLM_FILE_MAP={};
 })();
 </script>
 <script src="tlm-bar.js"></script>
+<script>if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script>
 <script>
 /* ===== v11: Today's Class - Class -> Subject, remembers the last class on this device ===== */
 function todayLast(){var c=0;try{c=parseInt(localStorage.getItem('tlm-last-class'),10)||0}catch(e){}return(c>=1&&c<=10)?c:0}
@@ -4426,13 +4558,17 @@ todayHintUpdate();
 <script>
 /* ===== Learning with Doing (subject-wise) + TLM Earth ===== */
 var DOING_SUBJECTS=[['Telugu','తెలుగు'],['Hindi','हिन्दी'],['English','English'],['Mathematics','గణితం'],['Science','సైన్స్'],['Social Studies','సాంఘిక శాస్త్రం'],['EVS','పరిసరాల విజ్ఞానం']];
-var DOING_ITEMS={'Social Studies':[['🌍','భూగోళం (Globe)','doing/globe.html'],['🛰️','Google Earth','https://earth.google.com/web/']]};
+var DOING_ITEMS={'Social Studies':[['🌍','భూగోళం (Globe)','social-lab/globe.html'],['🛰️','Google Earth','https://earth.google.com/web/']]};
 function doingSubjects(){var a=DOING_SUBJECTS.map(function(s){return'<div class="step" onclick="doingSub(\''+s[0]+'\')"><b>'+s[0]+'</b><small>'+s[1]+' • Open →</small></div>'}).join('');
-  openM('<h2>🧪 Learning with Doing</h2><p>చేస్తూ నేర్చుకో • Select Subject</p><div class="steps">'+a+'</div>')}
+  openM('<h2>🧪 Social Lab</h2><p>సోషల్ ల్యాబ్ • చేస్తూ నేర్చుకో • Select Subject</p><div class="steps">'+a+'</div>')}
 function doingSub(n){var it=DOING_ITEMS[n]||[],a=it.length?it.map(function(x){return'<div class="step" onclick="doingOpen(\''+x[2]+'\')"><b>'+x[0]+' '+x[1]+'</b><small>Open →</small></div>'}).join(''):'<div class="step"><b>🚧 త్వరలో</b><small>Coming soon</small></div>';
   openM('<button class="back" onclick="doingSubjects()">← Subjects</button><h2>🧪 '+n+'</h2><div class="steps">'+a+'</div>')}
 function doingOpen(u){window.open(u,'_blank')}
-function openEarth(){window.open('https://earth.google.com/web/','_blank')}
+function openEarth(){openM('<h2>🛰️ TLM EARTH</h2><p>గూగుల్ ఎర్త్ • ప్రపంచాన్ని 3Dలో అన్వేషించు | Explore the world in 3D</p><div class="steps">'
++'<div class="step" onclick="doingOpen(\'https://earth.google.com/web/\')"><b>🌍 Google Earth తెరవండి</b><small>Open Google Earth (web) →</small></div>'
++'<div class="step" onclick="doingOpen(\'https://www.google.com/maps\')"><b>🗺️ Google Maps</b><small>Maps, Satellite &amp; Street View →</small></div>'
++'<div class="step" onclick="doingOpen(\'social-lab/globe.html\')"><b>🌍 సోషల్ ల్యాబ్ – భూగోళం</b><small>Globe &amp; Earth – Social Lab →</small></div>'
++'<div class="step"><b>💡 టీచర్లకు, విద్యార్థులకు చిట్కాలు</b><small>హైదరాబాద్, తెలంగాణ, హిమాలయాలు వెతికి చూడండి • Measure tool తో దూరం కొలవండి • Voyager లో గైడెడ్ టూర్స్ • Layers లో సరిహద్దులు, పేర్లు | Search places, measure distances, take Voyager tours</small></div></div>')}
 </script>
 <button id="clickSnd" title="Click sound">🔔</button>
 <script>
