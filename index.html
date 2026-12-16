@@ -2917,12 +2917,13 @@ var TLM_CHAPTER_INFO={'6|Social Studies':{
  20:{ic:'🗿',th:6,te:'శిల్పాలు మరియు భవనాలు',en:'Sculptures and Buildings'},
  21:{ic:'🌳',th:6,te:'తెలంగాణలో పచ్చదనం',en:'Greenery in Telangana'}}};
 function tlmChapterList(c,s){
-  var key=c+'|'+s,info=TLM_CHAPTER_INFO[key]||{},themes=TLM_THEMES[key]||{},isSoc6=(c===6&&s==='Social Studies'),n=isSoc6?21:8,h='',pc=['#2563eb','#7c3aed','#db2777','#ea580c','#059669','#0891b2'],lastTh=0;
+  var key=c+'|'+s,info=TLM_CHAPTER_INFO[key]||{},themes=TLM_THEMES[key]||{},isSoc6=(c===6&&s==='Social Studies'),n=isSoc6?21:((TLM_BOOKS[c]&&s==='Social Studies')?TLM_BOOKS[c].length:8),h='',pc=['#2563eb','#7c3aed','#db2777','#ea580c','#059669','#0891b2'],lastTh=0;
   for(var i=1;i<=n;i++){
-    var d=info[i]||{},p=d.p||(isSoc6&&window.TLM_R2_PERIODS&&TLM_R2_PERIODS[i])||0;
+    var d=info[i]||tlmBookInfo(c,s,i),p=d.p||(isSoc6&&window.TLM_R2_PERIODS&&TLM_R2_PERIODS[i])||0;
     if(d.th&&d.th!==lastTh&&themes[d.th]){lastTh=d.th;h+='<div class="chth"><b>'+themes[d.th][0]+'</b><span>'+themes[d.th][1]+'</span></div>'}
     h+='<div class="chx" style="--ac:'+pc[(i-1)%6]+'" onclick="chapter('+c+',\''+s+'\','+i+')"><div class="chn"><span>'+(d.ic||'📘')+'</span><em>'+String(i).padStart(2,'0')+'</em></div><div class="chb"><b>'+(d.te||('Chapter '+i))+'</b><span class="che">'+(d.en||('Class '+c+' • '+s))+'</span>'+(d.x?'<span class="chxl">➕ '+d.x.replace(' | ','<br>')+'</span>':'')+(p?'<div class="cht"><i>📊 '+p+' Periods</i></div>':'')+'</div><div class="cha">›</div></div>';
   }
+  if(!h&&TLM_BOOKS[c]&&s==='Social Studies')h='<div class="step"><b>Coming soon</b><small>Chapters will be added soon</small></div>';
   var TLM_SHOW_MAPS=false;var maps=(isSoc6&&TLM_SHOW_MAPS)?'<div class="chmaps"><div class="chm" onclick="openTlmPdf(\'resources/class-6/social/maps - part -A\')">🗺️ <b>Maps Part-A</b><small>Open PDF →</small></div><div class="chm" onclick="openTlmPdf(\'resources/class-6/social/Maps-part-B\')">🗺️ <b>Maps Part-B</b><small>Open PDF →</small></div></div>':'';
   openM('<button class="back" onclick="classList2()">← Classes</button><div class="chhead"><span class="chtag">CLASS '+c+'</span><h2>'+(isSoc6?'సాంఘిక శాస్త్రం <small>Social Studies</small>':s)+'</h2><p>'+n+' Chapters • అధ్యాయాన్ని ఎంచుకోండి</p></div>'+maps+'<div class="chlist">'+h+'</div>');
 }
@@ -2986,6 +2987,63 @@ async function openTlmPdf(folder){
    కొత్త చాప్టర్ చేర్చాలంటే  13: 4  అని జోడించండి (కామాతో) */
 var TLM_R2_BASE = 'https://tlmforall-files.tlmforalls.workers.dev';
 var TLM_R2_PERIODS = { 10: 3, 11: 5, 12: 4 };
+
+/* ===== CLASSES 7-10 SOCIAL =====
+   TLM_BOOKS : తరగతి : చాప్టర్ PDF ఫైల్ పేర్ల భాగం (R2 లో class7/chapter-01-<ఈ పేరు>.pdf). కొత్త చాప్టర్ చివర జోడించండి.
+   Learning with Doing పేజీలు GitHub లో: doing/class-7/social/class7-social-ch1.html (చాప్టర్ నంబర్ 0 లేకుండా).
+   ఫైల్ అప్‌లోడ్ చేయగానే ఆ చాప్టర్‌లో బటన్ ఆటోమేటిక్‌గా తెరుచుకుంటుంది. */
+var TLM_BOOKS = {
+  7: ['reading-maps-of-different-kinds','rain-and-rivers','tanks-and-ground-water','oceans-and-fishing','europe','africa','handicrafts-and-handlooms','industrial-revolution','production-in-a-factory-a-paper-mill','importance-of-transport-system','new-kings-and-kingdoms','the-kakatiyas-emergence-of-a-regional-kingdom','the-kings-of-vijayanagara','mughal-empire','establishment-of-the-british-empire-in-india','making-of-laws-in-the-state-assembly','implementation-of-laws-in-the-district','caste-discrimination-and-the-struggle-for-eql','livelihood-and-struggles-of-urban-workers','folk-religion','devotional-paths-to-the-divine','rulers-and-buildings'],
+  8: ['reading-and-analysis-of-maps','rain-and-rivers','earth-movements-and-seasons','the-polar-regions','forests-using-and-protecting','minerals-and-mining','money-and-banking','impact-of-technology-on-livelihoods','public-health-and-the-government','landlords-and-tenants-under-the-british-and','national-movement-the-early-phase-1885-1919','freedom-movement-in-hyderabad-state','the-indian-constitution','parliament-and-central-government','law-and-justice-a-case-study','abolition-of-zamindari-system','understanding-poverty','rights-approach-to-development','social-and-religious-reform-movements','understanding-secularism','performing-arts-and-artistes-in-modern-times','film-and-print-media','sports-nationalism-and-commerce'],
+  9: ['our-earth','the-natural-realms-of-the-earth-lithosphere','hydrosphere','atmosphere','biosphere','agriculture-in-india','industries-in-india','service-activities-in-india','credit-in-the-financial-system','prices-and-cost-of-living','the-government-budget-and-taxation','democratic-and-nationalist-revolutions-17th','industrialisation-and-social-change','social-protest-movements','colonialism-in-latin-america-asia-and-africa','impact-of-colonialism-in-india','expansion-of-democracy','democracy-an-evolving-idea','human-rights-and-fundamental-rights','women-protection-acts','disaster-management','traffic-education'],
+  10: ['india-relief-features','ideas-of-development','production-and-employment','climate-of-india','indian-rivers-and-water-resources','india-population','settlements-migrations','rampur-a-village-economy','globalisation','food-security','sustainable-development-with-equity','world-between-the-world-wars','national-liberation-movements-in-the-colonies','national-movement-in-india-partition-and-inde','the-making-of-independent-indias-constitution','election-process-in-india','independent-india-the-first-30-years-1947-77','emerging-political-trends-1977-to-2000','post-war-world-and-india','social-movements-in-our-times','the-movement-for-the-formation-of-telangana']
+};
+var TLM_TITLE_FIX = {
+  '7-18': 'Caste Discrimination and the Struggle for Equality',
+  '9-2': 'The Natural Realms of the Earth: Lithosphere',
+  '10-14': 'National Movement in India: Partition and Independence'
+};
+function tlmTitle(slug, c, n) {
+  var f = TLM_TITLE_FIX[c + '-' + n];
+  if (f) return f;
+  var t = slug.replace(/-/g, ' ');
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+function tlmBookInfo(c, s, i) {
+  var l = TLM_BOOKS[c];
+  if (!l || s !== 'Social Studies' || !l[i - 1]) return {};
+  return { ic: '📘', te: tlmTitle(l[i - 1], c, i), en: 'Class ' + c + ' • ' + s };
+}
+function tlmDoingPath(c, n) {
+  return 'doing/class-' + c + '/social/class' + c + '-social-ch' + n + '.html';
+}
+async function tlmExists(url) {
+  try {
+    var r = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+    return r.ok;
+  } catch (e) { return false; }
+}
+async function tlmBookChapter(c, s, n) {
+  var slug = TLM_BOOKS[c][n - 1];
+  var nn = String(n).padStart(2, '0');
+  var title = tlmTitle(slug, c, n);
+  var head = '<button class="back" onclick="chapters(' + c + ',\'' + s + '\')">← Chapters</button>' +
+             '<h2>Class ' + c + ' • ' + s + ' • Chapter ' + n + '</h2><p>' + title + '</p>';
+  openM(head + '<div class="steps"><div class="step"><b>⏳ Please wait</b><small>Finding resources...</small></div></div>');
+  var pdfUrl = TLM_R2_BASE + '/class' + c + '/chapter-' + nn + '-' + slug + '.pdf';
+  var dPath = tlmDoingPath(c, n);
+  var has = await tlmExists(dPath);
+  var items = '<div class="step" onclick="window.open(\'' + pdfUrl + '\',\'_blank\')" role="button" tabindex="0">' +
+              '<b>📕 Complete Chapter PDF</b><small>Open PDF →</small></div>';
+  if (has) {
+    items += '<div class="step" onclick="tlmView(\'' + dPath + '\',\'🧪 Learning with Doing\')" role="button" tabindex="0">' +
+             '<b>🧪 Learning with Doing</b><small>చేస్తూ నేర్చుకో • Games &amp; Activities<br>Open →</small></div>';
+  } else {
+    items += '<div class="step"><b>🧪 Learning with Doing</b><small>చేస్తూ నేర్చుకో • త్వరలో | Coming soon</small></div>';
+  }
+  openM(head + tlmResourceView(items));
+}
+
 
 async function openTlmPeriodPpts(chapterNumber) {
 
@@ -3306,6 +3364,9 @@ function tlmResourceView(items){
   return '<div class="zv rv"><div class="rgrid">'+h+'</div></div>';
 }
 async function chapter(c,s,n){
+
+  /* CLASSES 7-10 SOCIAL: chapter PDF + Learning with Doing */
+  if (TLM_BOOKS[c] && TLM_BOOKS[c].length && s === 'Social Studies') { return tlmBookChapter(c, s, n); }
 
   /* CLASS 6 SOCIAL SPECIAL */
   if(c === 6 && s === 'Social Studies'){
@@ -4627,21 +4688,17 @@ function tenthSpecial(){
   TLM_TENTH_PARTS.forEach(function(p){
     h+='<div class="chth"><b>'+p[0]+'</b></div>';
     p[2].forEach(function(name){n++;
-      h+='<div class="chx" style="--ac:'+p[1]+'" onclick="tenthChapter('+n+')"><div class="chn"><span>📘</span><em>CH '+n+'</em></div><div class="chb"><b>'+String(n).padStart(2,'0')+'. '+name+'</b><span class="che">2 • 4 • 6 marks • Bits • Map</span></div><div class="cha">›</div></div>';
+      h+='<div class="chx" style="--ac:'+p[1]+'" onclick="tenthChapter('+n+')"><div class="chn"><span>📘</span><em>CH '+n+'</em></div><div class="chb"><b>'+String(n).padStart(2,'0')+'. '+name+'</b><span class="che">Open →</span></div><div class="cha">›</div></div>';
     });
   });
   openM(h+'</div>');
 }
 function tenthName(n){var i=0,r='';TLM_TENTH_PARTS.forEach(function(p){p[2].forEach(function(x){i++;if(i===n)r=x})});return r}
-function tenthChapter(n){
-  var h='<button class="back" onclick="tenthSpecial()">← Chapters</button><h2>📘 '+String(n).padStart(2,'0')+'. '+tenthName(n)+'</h2>'
-   +'<p>Telangana SSC Social Studies • 80 marks (Part A 60 + Part B 20) • ప్రతి విభాగంలో Questions మరియు Questions &amp; Answers వేరువేరుగా</p>';
-  TLM_TENTH_CATS.forEach(function(c){
-    h+='<div class="chth" style="margin-top:16px"><b>'+c[1]+' '+c[2]+' — '+c[3]+'</b><span>'+c[4]+'</span></div><div class="steps">'
-      +tenthStep(n,c[0],'q','❓ Questions','ప్రశ్నలు')
-      +tenthStep(n,c[0],'a','✅ Questions &amp; Answers','ప్రశ్నలు – జవాబులు')+'</div>';
-  });
-  openM(h);
+async function tenthChapter(n){
+  var path=tlmDoingPath(10,n),nm=String(n).padStart(2,'0')+'. '+tenthName(n);
+  var ok=await tlmExists(path);
+  if(ok){tlmView(path,'📘 '+nm);return}
+  openM('<button class="back" onclick="tenthSpecial()">← Chapters</button><h2>📘 '+nm+'</h2><div class="steps"><div class="step"><b>🚧 త్వరలో</b><small>ఈ చాప్టర్ పేజీ త్వరలో వస్తుంది • Coming soon</small></div></div>');
 }
 function tenthStep(n,c,t,label,te){
   var u=TLM_TENTH_FILES[n+'|'+c+'|'+t];
