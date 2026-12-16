@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>అధ్యాయం 2 – అభివృద్ధి భావనలు | 10వ తరగతి స్పెషల్</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b2340;--mu:#5a6280;--bg:#f7f8fb;--in:#2a3a8c;--sa:#f0a024;--te:#0f7f78;--ln:#dde1ee;--ok:#1d8a4e;--no:#c0392b}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Noto Sans Telugu",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+.w{max-width:900px;margin:0 auto;padding:0 14px}
+header{background:var(--in);color:#fff;padding:22px 0;border-bottom:5px solid var(--sa)}
+header a{color:#fff;opacity:.85;font-size:.9rem}
+header h1{font-size:1.5rem;font-weight:800;margin-top:4px}
+nav{background:#fff}
+nav .w{display:flex;flex-direction:column;gap:8px;padding:14px}
+nav button{text-align:left;border:1px solid var(--ln);border-left:5px solid var(--in);background:#fff;border-radius:8px;padding:12px 14px;font:inherit;font-weight:600;cursor:pointer}
+nav button:hover{background:#eef0fb}
+#back{padding:10px 14px}
+#extra{padding:10px 14px 40px}
+#extra details ul{margin:6px 0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
+.pn a{background:var(--in);color:#fff;text-decoration:none;border-radius:8px;padding:10px 16px;font-weight:600}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--sa);outline-offset:2px}
+main{padding:20px 0 60px}
+.pane{display:none}.pane.on{display:block}
+h2{font-size:1.25rem;margin-bottom:2px}.sub{color:var(--mu);margin-bottom:14px;font-size:.92rem}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{border:2px solid var(--in);background:#fff;color:var(--in);border-radius:8px;padding:5px 18px;font:inherit;font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--in);color:#fff}
+details{background:#fff;border:1px solid var(--ln);border-radius:8px;margin-bottom:8px;padding:10px 14px}
+summary{cursor:pointer;font-weight:600}
+.tag{font-size:.72rem;background:var(--sa);color:#1b2340;border-radius:4px;padding:1px 6px;margin-right:6px}
+.ans{margin-top:8px;padding-top:8px;border-top:1px dashed var(--ln)}
+.ans b{color:var(--in)}
+.note{background:#fff7e6;border-left:4px solid var(--sa);padding:8px 12px;border-radius:6px;font-size:.9rem;margin-bottom:12px}
+.btn{background:var(--te);color:#fff;border:0;border-radius:8px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--ln);border-radius:8px;padding:8px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt.ok{background:#e6f5ec;border-color:var(--ok)}.opt.no{background:#fbeaea;border-color:var(--no)}
+.exp{font-size:.9rem;color:var(--mu);margin-top:6px}
+.map{position:relative;width:100%;max-width:520px;aspect-ratio:5/6;margin:10px auto;background:#e9f3f2;border:2px solid var(--te);border-radius:10px;touch-action:none}
+.z{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.7rem;border:2px dashed #7aa;border-radius:8px;background:rgba(255,255,255,.7);color:var(--mu);padding:2px}
+.z.ok{border:2px solid var(--ok);background:#e6f5ec;color:var(--ink);font-weight:600}
+.z.bad{border-color:var(--no);background:#fbeaea}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:44px}
+.chip{background:var(--in);color:#fff;border-radius:8px;padding:5px 12px;font-size:.88rem;cursor:grab;touch-action:none;user-select:none}
+.chip.sel{outline:3px solid var(--sa)}
+.chip.drag{position:fixed;z-index:20;pointer-events:none;opacity:.9}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:.9rem}th,td{border:1px solid var(--ln);padding:5px 8px;text-align:left;vertical-align:top}th{background:#eef0fb}
+.flt button{border-color:var(--te);color:var(--te);font-size:.8rem;padding:2px 12px}.flt button.on{background:var(--te);color:#fff}
+.map{background:#def1f0 url(data:image/png;base64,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) center/100% 100% no-repeat;aspect-ratio:727/1035!important;max-width:460px!important}.z{border-radius:50%}.z.ok{font-size:.62rem;white-space:nowrap;overflow:visible;z-index:2;background:rgba(230,245,236,.95)}
+.lib{display:block;background:var(--te);color:#fff;text-decoration:none;border-radius:10px;padding:18px;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a href="../index.html">← 10వ తరగతి స్పెషల్</a>
+<h1>అధ్యాయం 2 – అభివృద్ధి భావనలు</h1>
+<div style="opacity:.85;font-size:.9rem">Ideas of Development</div><button class="btn" id="mu" style="margin-top:8px">🎵 సంగీతం: ఆఫ్</button>
+</div></header>
+<nav><div class="w" id="nav"></div></nav>
+<div class="w" id="back" style="display:none"><button class="btn" id="bk">← అన్ని విభాగాలు</button></div>
+<main class="w" id="main"></main>
+<div class="w" id="extra"></div>
+
+<script>
+/* అధ్యాయం 2 – అభివృద్ధి భావనలు */
+var T=function(h,r){return "<table><tr>"+h.map(function(x){return "<th>"+x+"</th>"}).join("")+"</tr>"+r.map(function(a){return "<tr>"+a.map(function(x){return "<td>"+x+"</td>"}).join("")+"</tr>"}).join("")+"</table>"};
+var SEC=[{id:"s1",t:"1. విషయ అవగాహన",en:"Conceptual Understanding",d:{1:[],2:[],4:[],6:[]}},
+{id:"s2",t:"2. పఠనం – అవగాహన – వ్యాఖ్యానం",en:"Reading and Interpretation",d:{1:[],2:[],4:[],6:[]}},
+{id:"s3",t:"3. సమాచార నైపుణ్యాలు",en:"Information Skills",d:{1:[],2:[],4:[],6:[]}},
+{id:"s4",t:"4. సమకాలీన అంశాలపై ఆలోచన",en:"Reflection on Contemporary Issues",d:{1:[],2:[],4:[],6:[]}},
+{id:"s5",t:"5. పట నైపుణ్యాలు",en:"Mapping Skills",d:{1:[],2:[],4:[],6:[]}},
+{id:"s6",t:"6. ప్రశంస – సున్నితత్వం",en:"Appreciation and Sensitivity",d:{1:[],2:[],4:[],6:[]}}];
+function Q(id,m,t,imp,q,a){SEC.filter(function(x){return x.id===id})[0].d[m].push({tag:t==="M"?"MODEL":"REVISED",imp:imp,q:q,a:a})}
+var MCQ=[],ZONES=[];
+[
+["s1",1,"M",1,"అభివృద్ధి అంటే ఏమిటి?","ప్రజల జీవితం మెరుగుపడటానికి లక్ష్యాలను నిర్ణయించుకొని, వాటిని చేరే మార్గాల గురించి ఆలోచించడం."],
+["s1",1,"M",1,"తలసరి ఆదాయం అంటే ఏమిటి?","దేశ మొత్తం ఆదాయాన్ని మొత్తం జనాభాతో భాగిస్తే వచ్చే సగటు ఆదాయం."],
+["s1",1,"M",1,"IMR అంటే ఏమిటి?","శిశు మరణాల రేటు – ప్రతి 1,000 సజీవ జననాల్లో ఒక సంవత్సరం లోపు చనిపోయే పిల్లల సంఖ్య."],
+["s1",1,"M",1,"అక్షరాస్యత శాతం అంటే?","7 సంవత్సరాలు, ఆ పైబడిన వయసు వారిలో అక్షరాస్యుల శాతం."],
+["s1",1,"M",0,"నికర హాజరు శాతం (NAR) అంటే?","9, 10 తరగతుల్లో బడికి హాజరవుతున్న పిల్లల శాతం."],
+["s1",1,"M",1,"HDI అంటే ఏమిటి?","మానవాభివృద్ధి సూచిక – విద్య, ఆరోగ్యం, తలసరి ఆదాయం ఆధారంగా దేశాల స్థానం."],
+["s1",1,"M",1,"మానవాభివృద్ధి నివేదిక (HDR) ను ఎవరు ప్రచురిస్తారు?","ఐక్యరాజ్యసమితి అభివృద్ధి కార్యక్రమం (UNDP)."],
+["s1",1,"M",0,"PDS అంటే ఏమిటి?","ప్రజా పంపిణీ వ్యవస్థ – రేషన్ దుకాణాల ద్వారా సరసమైన ధరలకు సరుకులు అందించడం."],
+["s1",1,"M",1,"2017 ప్రకారం అధిక, తక్కువ ఆదాయ దేశాలు అంటే?","అధిక: తలసరి ఆదాయం $12,055 లేదా ఎక్కువ. తక్కువ: $995 లేదా తక్కువ."],
+["s1",1,"M",0,"భారతదేశం ఇప్పుడు ఏ వర్గం దేశం?","మధ్య ఆదాయ దేశం (ఒక దశాబ్దం క్రితం తక్కువ ఆదాయ దేశం)."],
+["s1",2,"M",1,"వేర్వేరు వ్యక్తులకు వేర్వేరు అభివృద్ధి లక్ష్యాలు ఎందుకు ఉంటాయి?","వ్యక్తుల జీవన పరిస్థితులు వేరుగా ఉంటాయి కాబట్టి. ఉదా: భూమిలేని కూలీకి పని, మంచి కూలి ముఖ్యం; ధనిక రైతుకు అధిక మద్దతు ధర ముఖ్యం."],
+["s1",2,"M",1,"ఆదాయం కాకుండా ప్రజలు కోరుకునే ఇతర లక్ష్యాలేవి?","సమానత్వం, స్వేచ్ఛ, భద్రత, ఇతరుల నుండి గౌరవం, వివక్ష లేకపోవడం."],
+["s1",2,"M",1,"దేశం A, B ల సగటు ఆదాయం లెక్కించండి.","A: (9500+10500+9800+10000+10200)÷5 = 50,000÷5 = <b>రూ.10,000</b>.<br>B: (500+500+500+500+48000)÷5 = <b>రూ.10,000</b>.<br>సగటు సమానం, కానీ పంపిణీ వేరు."],
+["s1",2,"M",1,"ప్రజా సదుపాయాలు అంటే ఏమిటి?","అందరికీ సామూహికంగా అందించే విద్య, ఆరోగ్యం, రక్షణ, రేషన్, తాగునీరు వంటి వస్తువులు, సేవలు."],
+["s1",2,"M",0,"మానవాభివృద్ధి నివేదిక దేశాలను వేటి ఆధారంగా పోలుస్తుంది?","ప్రజల విద్యా స్థాయి, ఆరోగ్య స్థితి, తలసరి ఆదాయం."],
+["s1",4,"M",1,"దేశాలను వర్గీకరించడానికి ప్రపంచ బ్యాంకు ఉపయోగించే ప్రధాన ప్రమాణం ఏమిటి? దాని పరిమితులేవి?","<b>ప్రమాణం:</b> తలసరి (సగటు) ఆదాయం. 2017లో $12,055+ = అధిక ఆదాయ దేశాలు; $995 లేదా తక్కువ = తక్కువ ఆదాయ దేశాలు.<br><b>పరిమితులు:</b><br>1) సగటు ప్రజల మధ్య ఆదాయ అంతరాలను దాచిపెడుతుంది.<br>2) ఆదాయం ఎలా పంపిణీ అయిందో తెలియదు.<br>3) ఆరోగ్యం, విద్య, భద్రత, పర్యావరణం వంటివి కొలవదు.<br>4) డబ్బు కొనలేని సదుపాయాలను (కాలుష్యంలేని వాతావరణం) పట్టించుకోదు."],
+["s1",4,"M",1,"అభివృద్ధిని కొలవడంలో ప్రపంచ బ్యాంకు, UNDP ప్రమాణాల మధ్య తేడా ఏమిటి?",T(["అంశం","ప్రపంచ బ్యాంకు","UNDP"],[["ప్రమాణం","తలసరి ఆదాయం మాత్రమే","విద్య, ఆరోగ్యం, తలసరి ఆదాయం"],["దృష్టి","ఆర్థిక స్థితి","ప్రజల సంక్షేమం, మానవ వికాసం"],["కొలమానం","ఆదాయం (డాలర్లు)","మానవాభివృద్ధి సూచిక (HDI) ర్యాంకు"],["ఫలితం","ధనిక, మధ్య, తక్కువ ఆదాయ దేశాలు","189 దేశాల్లో ర్యాంకులు"]])],
+["s1",4,"M",1,"సగటును ఎందుకు ఉపయోగిస్తాం? దాని పరిమితులేవి? ఉదాహరణతో వివరించండి.","<b>ఉపయోగం:</b> జనాభా వేరుగా ఉన్న దేశాలను పోల్చడానికి సగటు ఉపయోగపడుతుంది.<br><b>పరిమితి:</b> ప్రజల మధ్య అంతరాలను దాచిపెడుతుంది.<br><b>ఉదాహరణ:</b> దేశం A, B లో సగటు రూ.10,000. A లో అందరికీ దాదాపు సమాన ఆదాయం; B లో నలుగురికి రూ.500, ఒక్కరికే రూ.48,000. అందుకే A మెరుగైనది."],
+["s1",4,"M",1,"వివిధ వర్గాల ప్రజల అభివృద్ధి ఆకాంక్షలను పట్టికలో రాయండి.",T(["వర్గం","ఆకాంక్షలు"],[["భూమిలేని గ్రామీణ కార్మికులు","ఎక్కువ రోజుల పని, మెరుగైన కూలి, నాణ్యమైన పాఠశాల, వివక్ష లేకపోవడం"],["ధనిక రైతులు","అధిక మద్దతు ధర, తక్కువ కూలికి కష్టపడే కూలీలు"],["వర్షాధార రైతులు","తగినంత వర్షం, నీటిపారుదల, పంటకు మంచి ధర"],["పట్టణ నిరుద్యోగ యువత","మంచి జీతంతో ఉద్యోగం"],["ధనిక పట్టణ అమ్మాయి","సోదరుడితో సమాన స్వేచ్ఛ, ప్రఖ్యాత విద్యా సంస్థల్లో చదువు"],["గనుల ప్రాంత ఆదివాసి","భూమి, జీవనోపాధి రక్షణ; పునరావాసం"],["తీర ప్రాంత మత్స్యకారుడు","మంచి వాతావరణం, చేపల పంట, సురక్షిత తీరం"]])],
+["s1",6,"M",1,"ఆదాయం ఒక్కటే అభివృద్ధికి సరైన కొలమానం కాదు. వివరించండి.","<b>పరిచయం:</b> దేశాలను పోల్చడానికి తలసరి ఆదాయం విస్తృతంగా వాడతారు, కానీ అది సమగ్ర అభివృద్ధిని చూపదు.<br>1) సగటు అంతరాలను దాచిపెడుతుంది (దేశం A, B).<br>2) హర్యానా తలసరి ఆదాయం ఎక్కువ (₹1,80,174) అయినా IMR 33, అక్షరాస్యత 77%; హిమాచల్ ఆదాయం తక్కువ (₹1,49,028) అయినా IMR 25, అక్షరాస్యత 84%.<br>3) డబ్బుతో కాలుష్యంలేని వాతావరణం, కల్తీలేని మందులు కొనలేం.<br>4) సమానత్వం, స్వేచ్ఛ, భద్రత, గౌరవం కొలవలేని ముఖ్య లక్ష్యాలు.<br>5) ఆరోగ్యం, విద్య వంటి ప్రజా సదుపాయాలు ప్రభుత్వ కృషితోనే సాధ్యం.<br><b>ముగింపు:</b> అందుకే ఆదాయంతో పాటు ఆరోగ్యం, విద్యను కూడా చూసే మానవాభివృద్ధి సూచిక వచ్చింది."],
+["s2",2,"M",1,"కుడంకుళం అణు విద్యుత్ కేంద్రాన్ని ప్రజలు ఎందుకు వ్యతిరేకించారు?","భద్రత, రక్షణ, జీవనోపాధి సమస్యల వల్ల; రేడియోధార్మిక ప్రమాదం నుండి తమ తీరాన్ని, దేశాన్ని కాపాడాలని."],
+["s2",2,"M",0,"కుడంకుళం విషయంలో ప్రభుత్వ వాదన ఏమిటి?","అన్ని భద్రతా చర్యలు తీసుకున్నాం; అణుశక్తి శుద్ధమైన శక్తి; ప్రత్యామ్నాయ వనరులు డిమాండ్‌ను తీర్చలేవు."],
+["s2",2,"M",1,"అభివృద్ధి లక్ష్యాల్లో ఘర్షణకు ఒక ఉదాహరణ ఇవ్వండి.","విద్యుత్ కోసం ప్రభుత్వం కొత్త ఆనకట్టలు కడితే భూమి మునిగి గిరిజనులు, రైతులు నిర్వాసితులవుతారు. అలాగే అమ్మాయి సోదరుడితో సమాన స్వేచ్ఛ కోరితే అతనికి నచ్చకపోవచ్చు."],
+["s2",2,"R",0,"2005లో హిమాచల్ ప్రదేశ్ విద్యపై ప్రతి విద్యార్థికి చేసిన ఖర్చు ఎంత?","₹2,005 (భారత రాష్ట్రాల సగటు ₹1,049)."],
+["s2",4,"M",1,"కుడంకుళం అణు విద్యుత్ కేంద్రం విషయంలో ప్రభుత్వం, ప్రజల మధ్య వివాదాంశాలేవి?",T(["అంశం","ప్రభుత్వం","ప్రజలు (మత్స్యకారులు)"],[["లక్ష్యం","దేశ విద్యుత్ అవసరాలు తీర్చడం","భద్రత, రక్షణ, జీవనోపాధి"],["వాదన","అన్ని భద్రతా చర్యలు తీసుకున్నాం; అణుశక్తి శుద్ధమైనది","రేడియోధార్మిక ప్రమాదం; విధ్వంస సామర్థ్యం"],["ప్రత్యామ్నాయం","ప్రత్యామ్నాయ వనరులు సరిపోవు","పునరుత్పాదక ఇంధనం చూడండి"],["మద్దతు","—","శాస్త్రవేత్తలు, పర్యావరణవేత్తలు, ఉద్యమకారులు"]])+"<b>నిర్ధారణ:</b> ఒకరికి అభివృద్ధి మరొకరికి విధ్వంసం కావచ్చు."],
+["s2",4,"M",1,"వార్త చదివి సమాధానాలు రాయండి: లాభం పొందినవారెవరు, పొందనివారెవరు? ఆ దేశ అభివృద్ధి లక్ష్యం ఎలా ఉండాలి? (అబిద్జాన్ విష వ్యర్థాలు)","<b>వార్త:</b> ఐవరీకోస్ట్‌లోని అబిద్జాన్‌లో బహుళజాతి కంపెనీ 500 టన్నుల విష వ్యర్థాలను డంప్ చేసింది; ఏడుగురు చనిపోయారు, 20 మంది ఆసుపత్రిలో, 26,000 మందికి చికిత్స.<br>1) <b>లాభం పొందినవారు:</b> వ్యర్థాలను చౌకగా వదిలించుకున్న కంపెనీలు.<br>2) <b>పొందనివారు:</b> స్థానిక ప్రజలు (ఆరోగ్యం, ప్రాణాలు కోల్పోయారు).<br>3) <b>లక్ష్యం:</b> ప్రజల ఆరోగ్యం, సురక్షిత పర్యావరణం, పరిశ్రమలపై కఠిన నియంత్రణ."],
+["s2",4,"M",1,"'ఆదాయం, ఇతర లక్ష్యాలు' భాగాన్ని మీ సొంత మాటల్లో వివరించండి.","1) ప్రజలందరూ క్రమం తప్పని పని, మంచి కూలి, పంటలకు మంచి ధర అంటే ఎక్కువ ఆదాయం కోరతారు.<br>2) ఆదాయంతో పాటు సమానత్వం, స్వేచ్ఛ, భద్రత, గౌరవం కోరతారు; వివక్షను వ్యతిరేకిస్తారు.<br>3) కొలవలేని వాటిని ముఖ్యం కాదనడం సరికాదు (ఉదా: స్నేహితులు).<br>4) ఉద్యోగం ఎంచుకునేటప్పుడు జీతంతో పాటు కుటుంబ సదుపాయాలు, ఉద్యోగ భద్రత, నేర్చుకునే అవకాశం చూస్తాం.<br>5) మహిళలు వేతన పని చేస్తే కుటుంబ ఆదాయం, గౌరవం పెరుగుతాయి; గౌరవం ఉంటే ఇంటి పని పంచుకుంటారు.<br><b>ముగింపు:</b> అభివృద్ధి లక్ష్యాలు ఆదాయమే కాదు, ఇతర ముఖ్య అంశాలు కూడా."],
+["s2",4,"M",1,"వేర్వేరు వ్యక్తులకు అభివృద్ధిపై వేర్వేరు భావనలు ఎందుకుంటాయి? (అ) వ్యక్తులు వేరు (ఆ) జీవన పరిస్థితులు వేరు – ఏది ముఖ్యం?","<b>(ఆ) జీవన పరిస్థితులు వేరు</b> కావడమే ముఖ్య కారణం.<br>ఒకే వ్యక్తి పరిస్థితి మారితే (పేదవాడు ధనికుడైతే) అతని లక్ష్యాలూ మారతాయి. భూమిలేని కూలీకి పని ముఖ్యం; ధనిక రైతుకు ధర ముఖ్యం."],
+["s2",6,"M",1,"హిమాచల్ ప్రదేశ్‌లో పాఠశాల విద్యా విప్లవానికి దోహదం చేసిన అంశాలేవి?","<b>పరిచయం:</b> స్వాతంత్ర్యం నాటికి హిమాచల్‌లో విద్యాస్థాయి చాలా తక్కువ; కొండ ప్రాంతం, తక్కువ జనసాంద్రత పెద్ద సవాలు. అయినా ప్రభుత్వం, ప్రజలు విద్యపై ఆసక్తి చూపారు.<br>1) పాఠశాలలు తెరిచి విద్యను ఉచితంగా/నామమాత్రపు ఖర్చుతో అందించారు.<br>2) ఉపాధ్యాయులు, తరగతి గదులు, మరుగుదొడ్లు, తాగునీరు వంటి కనీస సదుపాయాలు కల్పించారు.<br>3) విద్యకు అధిక బడ్జెట్: 2005లో ప్రతి విద్యార్థిపై ₹2,005 (భారత సగటు ₹1,049).<br>4) పిల్లలు ఉత్సాహంగా బడికి రావడం; హాజరు ఎక్కువ.<br>5) ఆడపిల్లల చదువుకు సమాన ప్రాధాన్యత; లింగ వివక్ష తక్కువ.<br>6) మహిళలు బయట ఉద్యోగాలు చేయడం, మహిళా మండలాల చురుకైన పాత్ర.<br><b>ముగింపు:</b> అనేక అంశాలు కలిసినప్పుడే మార్పు సాధ్యమని ఇది చూపుతుంది."],
+["s3",1,"M",0,"దేశం A సగటు ఆదాయం ఎంత?","రూ.10,000."],
+["s3",1,"M",0,"దేశం B సగటు ఆదాయం ఎంత?","రూ.10,000 (కానీ పంపిణీ అసమానం)."],
+["s3",1,"M",1,"పట్టిక 3 లో అత్యధిక తలసరి ఆదాయం ఉన్న రాష్ట్రం?","హర్యానా (₹1,80,174)."],
+["s3",1,"M",1,"పట్టిక 3 లో అత్యల్ప తలసరి ఆదాయం ఉన్న రాష్ట్రం?","బీహార్ (₹34,409)."],
+["s3",1,"M",1,"IMR అత్యల్పంగా ఉన్న రాష్ట్రం?","హిమాచల్ ప్రదేశ్ (25)."],
+["s3",1,"M",1,"అక్షరాస్యత అత్యధికంగా ఉన్న రాష్ట్రం?","హిమాచల్ ప్రదేశ్ (84%)."],
+["s3",1,"M",0,"NAR అత్యల్పంగా ఉన్న రాష్ట్రం?","బీహార్ (43)."],
+["s3",1,"M",1,"HDI లో శ్రీలంక, భారత్ ర్యాంకులు?","శ్రీలంక 76, భారత్ 129 (189 దేశాల్లో)."],
+["s3",1,"M",0,"పట్టిక 5 లో తలసరి ఆదాయం అత్యల్పంగా ఉన్న దేశం?","నేపాల్ ($2,471)."],
+["s3",1,"M",0,"హిమాచల్ ప్రదేశ్‌లో స్త్రీల అక్షరాస్యత 2011లో?","76%."],
+["s3",2,"M",1,"పట్టిక 5 ప్రకారం భారత్ కంటే మెరుగైన HDI ర్యాంక్ ఉన్న పొరుగు దేశం ఏది?","శ్రీలంక (76) మాత్రమే. పాకిస్తాన్ 149, మయన్మార్ 147, బంగ్లాదేశ్ 138, నేపాల్ 148 – భారత్ (129) కంటే వెనుక."],
+["s3",2,"M",1,"తలసరి ఆదాయం భారత్‌లో సగం కంటే తక్కువైనా నేపాల్ ఆయుర్దాయంలో ముందుందని ఎలా చెప్పగలం?","నేపాల్ తలసరి ఆదాయం $2,471, భారత్ $6,353. కానీ ఆయుర్దాయం నేపాల్ 70.6, భారత్ 68.8 సంవత్సరాలు."],
+["s3",4,"M",1,"పట్టికలు 3, 4 ఆధారంగా హర్యానా, హిమాచల్ ప్రదేశ్, బీహార్‌లను పోల్చండి.",T(["రాష్ట్రం","తలసరి ఆదాయం (₹)","IMR","అక్షరాస్యత %","NAR"],[["హర్యానా","1,80,174","33","77","61"],["హిమాచల్ ప్రదేశ్","1,49,028","25","84","67"],["బీహార్","34,409","38","64","43"]])+"<b>నిర్ధారణ:</b> ఆదాయంలో హర్యానా ముందు; కానీ ఆరోగ్యం, విద్యలో హిమాచల్ ముందు. బీహార్ అన్నింటిలో వెనుక."],
+["s3",4,"M",1,"పట్టిక 5 ఆధారంగా శ్రీలంక, భారత్, నేపాల్‌లను పోల్చండి.",T(["దేశం","తలసరి ఆదాయం $","ఆయుర్దాయం","పాఠశాల విద్య (సం.)","HDI స్థానం"],[["శ్రీలంక","11,326","75.5","11","76"],["భారత్","6,353","68.8","6","129"],["నేపాల్","2,471","70.6","5","148"]])+"1) శ్రీలంక అన్నింటిలో ముందుంది.<br>2) నేపాల్ తలసరి ఆదాయం తక్కువైనా ఆయుర్దాయంలో భారత్ కంటే ముందుంది.<br>3) ఆదాయం, అభివృద్ధి ఎప్పుడూ సమానం కాదని ఇది చూపుతుంది."],
+["s3",4,"M",1,"2009–10లో రేషన్ దుకాణాల నుండి బియ్యం కొన్న కుటుంబాలు తమిళనాడులో 53%, ఆంధ్రప్రదేశ్‌లో 33%, పశ్చిమ బెంగాల్‌లో 11%, అసోంలో 6%. ఏ రాష్ట్ర ప్రజలు మెరుగ్గా ఉన్నారు? ఎందుకు?","<b>తమిళనాడు ప్రజలు</b> మెరుగ్గా ఉన్నారు.<br>1) PDS బాగా పనిచేస్తోంది; ఎక్కువ కుటుంబాలు చౌకగా బియ్యం పొందుతున్నాయి.<br>2) మార్కెట్ ధరల భారం తగ్గి ఆహార భద్రత, పోషణ మెరుగవుతుంది.<br>3) దుకాణం సరిగా పనిచేయకపోతే ప్రజలు సరిచేయించుకోగలరు."],
+["s3",4,"M",1,"పట్టిక 6 ఆధారంగా హిమాచల్ ప్రదేశ్ పురోగతిని వివరించండి.",T(["","HP 2001","HP 2011","భారత్ 2001","భారత్ 2011"],[["స్త్రీలు","67","76","54","65"],["పురుషులు","85","89","75","82"]])+"1) 2001–2011 మధ్య HP లో స్త్రీల అక్షరాస్యత 9, పురుషుల 4 పాయింట్లు పెరిగింది.<br>2) HP ఎప్పుడూ భారత సగటు కంటే ముందు.<br>3) స్త్రీ–పురుష అంతరం తగ్గుతోంది (2001: 18 → 2011: 13)."],
+["s3",6,"M",1,"హిమాచల్ ప్రదేశ్‌లో తలసరి ఆదాయం తక్కువైనా హర్యానా కంటే మానవాభివృద్ధిలో ముందుంది. మానవాభివృద్ధిలో ఆదాయ ప్రాముఖ్యత ఎంత వరకు ఉంటుంది?","<b>పరిచయం:</b> హర్యానా తలసరి ఆదాయం ₹1,80,174; హిమాచల్ ₹1,49,028.<br>1) IMR: HP 25, హర్యానా 33.<br>2) అక్షరాస్యత: HP 84%, హర్యానా 77%.<br>3) NAR: HP 67, హర్యానా 61.<br>4) కారణం: HP ప్రభుత్వం విద్య, ఆరోగ్య సదుపాయాలపై ఎక్కువ ఖర్చు చేయడం, ప్రజల ఆసక్తి.<br><b>పాఠాలు:</b> ఆదాయం ముఖ్యమే కానీ అదొక్కటే సరిపోదు; ప్రజా సదుపాయాలు, సమానత్వం కూడా కావాలి.<br><b>ముగింపు:</b> మానవాభివృద్ధిలో ఆదాయం ఒక భాగం మాత్రమే."],
+["s4",1,"M",0,"కుడంకుళం అణు విద్యుత్ కేంద్రం ఏ రాష్ట్రంలో ఉంది?","తమిళనాడు, తిరునెల్వేలి జిల్లా."],
+["s4",2,"R",0,"మీ ప్రాంత అభివృద్ధికి కొన్ని లక్ష్యాలు రాయండి.","రోడ్లు, తాగునీరు, మంచి పాఠశాలలు, ఆరోగ్య కేంద్రం, ఉపాధి, విద్యుత్, శుభ్రమైన పరిసరాలు."],
+["s4",2,"M",0,"కుడంకుళంలో ప్రజలు సూచించిన ప్రత్యామ్నాయం ఏమిటి?","పునరుత్పాదక ఇంధన వనరులను పరిశీలించాలని."],
+["s4",4,"M",1,"విద్యాహక్కు చట్టం పిల్లలకు, మానవాభివృద్ధికి ఎందుకు ముఖ్యమైనది?","<b>చట్టం:</b> 6–14 ఏళ్ల పిల్లలకు ఉచిత, నిర్బంధ విద్య.<br>(i) <b>పిల్లలకు:</b> పేద పిల్లలూ బడికి వెళ్లగలరు; ఆడపిల్లల చదువు పెరుగుతుంది; బాల కార్మికత తగ్గుతుంది.<br>(ii) <b>మానవాభివృద్ధికి:</b> అక్షరాస్యత, సగటు పాఠశాల విద్యా సంవత్సరాలు పెరిగి HDI మెరుగవుతుంది; సమానత్వం పెరుగుతుంది."],
+["s4",4,"M",1,"మానవాభివృద్ధిని కొలవడానికి ఈ అధ్యాయంలోని అంశాలతో పాటు ఇంకా ఏ అంశాలు పరిగణించాలి?","1) సురక్షిత తాగునీరు, పారిశుద్ధ్యం.<br>2) కాలుష్యం లేని పర్యావరణం.<br>3) పోషకాహారం.<br>4) లింగ సమానత్వం, సామాజిక భద్రత.<br>5) ఉపాధి, ఉద్యోగ భద్రత.<br>6) ప్రజాస్వామ్యం, పౌరుల భాగస్వామ్యం."],
+["s4",4,"R",0,"అభివృద్ధి ప్రాజెక్టులపై వివాదాలు వచ్చినప్పుడు న్యాయమైన పరిష్కారం ఎలా కనుగొనవచ్చు?","1) ఇరువైపుల వాదనలు వినాలి.<br>2) ప్రభావిత ప్రజలతో చర్చించాలి.<br>3) తగిన పరిహారం, పునరావాసం ఇవ్వాలి.<br>4) భద్రతా, పర్యావరణ అంచనాలను పారదర్శకంగా ప్రకటించాలి.<br>5) ప్రత్యామ్నాయ మార్గాలు పరిశీలించాలి."],
+["s4",6,"M",1,"భారతదేశం అభివృద్ధి చెందిన దేశంగా మారడానికి ఏం చేయాలో మీ ఆలోచన ప్రకారం ఒక పేరా రాయండి.","<b>పరిచయం:</b> అభివృద్ధి అంటే ఆదాయం పెరగడమే కాదు, అందరి జీవన నాణ్యత పెరగడం.<br>1) <b>విద్య:</b> అందరికీ నాణ్యమైన విద్య, ముఖ్యంగా ఆడపిల్లలకు (సగటు పాఠశాల విద్య 6 సంవత్సరాలే).<br>2) <b>ఆరోగ్యం:</b> శిశు మరణాలు తగ్గించడం; ప్రజారోగ్య సదుపాయాలు.<br>3) <b>ఆదాయం:</b> ఉపాధి, మెరుగైన వేతనాలు, ఆదాయ సమాన పంపిణీ.<br>4) <b>ప్రజా సదుపాయాలు:</b> PDS, తాగునీరు, పారిశుద్ధ్యం.<br>5) <b>సమానత్వం:</b> లింగ, కుల వివక్ష తొలగింపు.<br>6) <b>పర్యావరణం:</b> కాలుష్యం తగ్గించడం.<br><b>ముగింపు:</b> HDI లో భారత ర్యాంక్ (129) మెరుగుపరచడమే నిజమైన అభివృద్ధి."],
+["s5",1,"R",1,"పటం 1 (మానవాభివృద్ధి పటం) లో అత్యధిక మానవాభివృద్ధి ఉన్న ప్రాంతాలు?","ఉత్తర అమెరికా, యూరప్, ఆస్ట్రేలియా (ముదురు నీలం)."],
+["s5",1,"R",1,"పటం 1 లో అల్ప మానవాభివృద్ధి ఎక్కువగా ఉన్న ఖండం?","ఆఫ్రికా (లేత రంగు)."],
+["s5",2,"R",1,"పటం 1 ఆధారంగా వివిధ ఖండాల్లో మానవాభివృద్ధి తీరుతెన్నులను వివరించండి.","1) ఉత్తర అమెరికా, యూరప్, ఆస్ట్రేలియా: అత్యధికం.<br>2) దక్షిణ అమెరికా: కొన్ని దేశాలు అధికం, మిగిలినవి మధ్యస్థం.<br>3) ఆసియా: ఎక్కువ దేశాలు మధ్యస్థం/అల్పం; భారత్ మధ్యస్థ వర్గం.<br>4) ఆఫ్రికా: అనేక దేశాలు అల్పం.<br><i>(పటంలోని రంగులను చూసి సరిచూసుకోండి.)</i>"],
+["s6",2,"M",1,"హిమాచల్ ప్రదేశ్ ప్రభుత్వాన్ని, ప్రజలను ప్రశంసించండి.","విద్యకు అత్యధిక ప్రాధాన్యతనిచ్చి ఉచిత విద్య, సదుపాయాలు కల్పించింది; ప్రజలు ఆడపిల్లలనూ చదివించారు; ఫలితంగా పదేళ్ల పాఠశాల విద్య ఒక నియమంగా మారింది."],
+["s6",2,"R",0,"ఆడపిల్లల చదువు పట్ల హిమాచలీ తల్లిదండ్రుల వైఖరి ఎలా ఉంది?","కొడుకుల్లాగే కూతుళ్లనూ చదివించాలని కోరుకుంటారు; 13–18 ఏళ్ల ఆడపిల్లల్లో అత్యధికులు ఎనిమిదో తరగతి పూర్తి చేసి చదువు కొనసాగిస్తున్నారు."],
+["s6",4,"M",1,"అబ్బాయిలతో పోలిస్తే అమ్మాయిల చదువుకు తల్లిదండ్రులు తక్కువ ప్రాధాన్యత ఎందుకు ఇస్తారు?","1) పెళ్లి చేసి పంపాల్సిన అమ్మాయికి ఖర్చు వృథా అనే తప్పుడు భావన.<br>2) అబ్బాయి కుటుంబానికి ఆదాయం తెస్తాడనే నమ్మకం.<br>3) అమ్మాయి భద్రతపై భయం; దూర పాఠశాలలు, మరుగుదొడ్లు లేకపోవడం.<br>4) ఇంటి పని బాధ్యత అమ్మాయిలపై ఉండటం.<br>5) సామాజిక ఆంక్షలు (లింగ వివక్ష).<br><b>పరిష్కారం:</b> అవగాహన, సదుపాయాలు, చట్టాల అమలు."],
+["s6",4,"M",1,"స్త్రీలు ఇంటి బయట పని చేసినప్పుడు లింగ వివక్షపై ప్రభావం ఎలా ఉంటుంది?","1) ఆర్థిక స్వాతంత్ర్యం, ఆత్మవిశ్వాసం పెరుగుతాయి.<br>2) ఇంటి నిర్ణయాల్లో (పిల్లల చదువు, ఆరోగ్యం, పెంపకం) వారి మాటకు ప్రాధాన్యత.<br>3) కూతుళ్లు కూడా ఉద్యోగాలు చేయాలని కోరుతారు కాబట్టి ఆడపిల్లల చదువుకు ప్రాధాన్యత.<br>4) సామాజిక, రాజకీయ భాగస్వామ్యం పెరుగుతుంది.<br>5) వివక్ష తగ్గుతుంది."],
+["s6",4,"M",1,"చదువు కేవలం ఉద్యోగం కోసమేనా? చదువు ఉద్దేశ్యం ఏమిటి? (డిబేట్)","<b>ఉద్యోగం కోసమే కాదు.</b><br>1) విజ్ఞానం, ఆలోచనా శక్తి పెంపొందిస్తుంది.<br>2) మంచి పౌరులుగా, విలువలతో ఎదగడానికి.<br>3) ఆరోగ్యం, ఆత్మవిశ్వాసం, స్వేచ్ఛ కోసం.<br>4) సమాజ అభివృద్ధిలో భాగస్వామ్యం.<br>5) ఉపాధి అవకాశాలు పెరగడం దానిలో ఒక భాగం మాత్రమే."],
+["s6",6,"M",1,"హిమాచల్ ప్రదేశ్‌లో లింగ వివక్ష తక్కువగా ఉండటానికి కారణాలేమిటి?","<b>పరిచయం:</b> ఇతర రాష్ట్రాలతో పోలిస్తే హిమాచల్ ప్రదేశ్‌లో ఆడపిల్లల పట్ల వివక్ష తక్కువ.<br>1) తల్లిదండ్రులు ఆడపిల్లలకూ ఉన్నత విద్యా లక్ష్యాలు పెట్టుకుంటారు.<br>2) అనేకమంది మహిళలు ఇంటి బయట ఉద్యోగాలు చేస్తారు.<br>3) వారు ఆర్థికంగా స్వతంత్రులు, ఆత్మవిశ్వాసం కలవారు.<br>4) ఇంటి నిర్ణయాల్లో వారి మాటకు ప్రాధాన్యత.<br>5) తల్లులు కూతుళ్లు ఉద్యోగం చేయాలని కోరుతారు.<br>6) మహిళా మండలాలు చురుగ్గా పనిచేస్తాయి; ఆడపిల్లల మరణాలు మగపిల్లల కంటే తక్కువ.<br><b>ముగింపు:</b> చదువుకు ప్రాధాన్యత సామాజిక నియమంగా మారింది."]
+].forEach(function(r){Q(r[0],r[1],r[2],r[3],r[4],r[5])});
+[
+["HDR ను ప్రచురించే సంస్థ?","UNDP","ప్రపంచ బ్యాంకు","WHO","IMF","UNDP మానవాభివృద్ధి నివేదికను ప్రచురిస్తుంది."],
+["2017లో అధిక ఆదాయ దేశానికి కనీస తలసరి ఆదాయం?","$12,055","$995","$6,353","$5,000","$12,055 లేదా అంతకంటే ఎక్కువ ఉంటే అధిక ఆదాయ దేశం."],
+["2017లో తక్కువ ఆదాయ దేశానికి తలసరి ఆదాయం?","$995 లేదా తక్కువ","$12,055","$3,000","$6,000","$995 లేదా తక్కువ ఉంటే తక్కువ ఆదాయ దేశం."],
+["భారతదేశం ఏ వర్గంలో ఉంది?","మధ్య ఆదాయ దేశాలు","తక్కువ ఆదాయ దేశాలు","అధిక ఆదాయ దేశాలు","ధనిక దేశాలు","తలసరి ఆదాయం వేగంగా పెరగడంతో భారత్ మధ్య ఆదాయ వర్గంలోకి వచ్చింది."],
+["IMR అంటే?","ఒక సంవత్సరం లోపు శిశు మరణాల రేటు","మాతృ మరణాల రేటు","పాఠశాల హాజరు రేటు","అక్షరాస్యత రేటు","ప్రతి 1,000 సజీవ జననాల్లో ఏడాదిలోపు చనిపోయే పిల్లల సంఖ్య."],
+["అక్షరాస్యత శాతం ఏ వయసు పైబడిన వారికి లెక్కిస్తారు?","7 సంవత్సరాలు","5 సంవత్సరాలు","15 సంవత్సరాలు","18 సంవత్సరాలు","7 ఏళ్లు, ఆ పైబడిన జనాభాలో అక్షరాస్యుల శాతం."],
+["NAR ఏ తరగతులకు లెక్కిస్తారు?","IX, X","I–V","VI–VIII","XI, XII","సెకండరీ స్థాయి (9, 10 తరగతులు) నికర హాజరు శాతం."],
+["HDI లో భారత ర్యాంక్ (2018, 189 దేశాల్లో)?","129","76","149","138","భారత్ 129; శ్రీలంక 76."],
+["పట్టిక 3 లో అత్యధిక తలసరి ఆదాయ రాష్ట్రం?","హర్యానా","హిమాచల్ ప్రదేశ్","బీహార్","పంజాబ్","హర్యానా ₹1,80,174."],
+["అత్యల్ప IMR ఉన్న రాష్ట్రం (పట్టిక 4)?","హిమాచల్ ప్రదేశ్","హర్యానా","బీహార్","కేరళ","HP లో IMR 25."],
+["అత్యల్ప అక్షరాస్యత ఉన్న రాష్ట్రం (పట్టిక 4)?","బీహార్","హర్యానా","హిమాచల్ ప్రదేశ్","పంజాబ్","బీహార్ 64%."],
+["దేశం A, B ల సగటు ఆదాయం?","రెండూ రూ.10,000","A రూ.10,000, B రూ.500","A రూ.9,500, B రూ.48,000","రెండూ రూ.50,000","మొత్తం రూ.50,000 ÷ 5 పౌరులు = రూ.10,000."],
+["కుడంకుళం అణు విద్యుత్ కేంద్రం ఏ జిల్లాలో ఉంది?","తిరునెల్వేలి","చెన్నై","మదురై","కోయంబత్తూర్","తమిళనాడులోని తిరునెల్వేలి జిల్లా."],
+["కుడంకుళం వద్ద ప్రజల ప్రధాన అభ్యంతరం?","భద్రత, రక్షణ, జీవనోపాధి","విద్యుత్ ధర","రవాణా","పన్నులు","రేడియోధార్మిక ప్రమాదం, జీవనోపాధి కోల్పోవడం."],
+["అబిద్జాన్ ఏ దేశంలో ఉంది?","ఐవరీకోస్ట్","కెన్యా","నైజీరియా","ఘనా","ఐవరీకోస్ట్ ఆఫ్రికాలోని దేశం."],
+["పట్టిక 5 లో HDI లో ముందున్న దేశం?","శ్రీలంక","భారత్","పాకిస్తాన్","నేపాల్","శ్రీలంక ర్యాంక్ 76."],
+["పట్టిక 5 లో ఆయుర్దాయం భారత్ కంటే తక్కువ ఉన్న దేశం?","పాకిస్తాన్","నేపాల్","బంగ్లాదేశ్","శ్రీలంక","పాకిస్తాన్ 66.6 (భారత్ 68.8)."],
+["2005లో హిమాచల్ ప్రతి విద్యార్థిపై చేసిన ఖర్చు?","₹2,005","₹1,049","₹500","₹5,000","భారత రాష్ట్రాల సగటు ₹1,049."],
+["హిమాచల్‌లో చురుగ్గా పనిచేసే సంఘాలు?","మహిళా మండలాలు","రైతు సంఘాలు","కార్మిక సంఘాలు","యువజన సంఘాలు","మహిళా మండలాలు అనేక గ్రామాల్లో చురుగ్గా ఉన్నాయి."],
+["సగటు ఆదాయానికి మరో పేరు?","తలసరి ఆదాయం","జాతీయ ఆదాయం","మొత్తం ఆదాయం","స్థూల ఆదాయం","తలసరి ఆదాయం = దేశ ఆదాయం ÷ జనాభా."],
+["PDS అంటే?","ప్రజా పంపిణీ వ్యవస్థ","ప్రజా అభివృద్ధి వ్యవస్థ","ప్రజా రక్షణ వ్యవస్థ","పౌర సరఫరా సేవ","రేషన్ దుకాణాల ద్వారా సరుకుల పంపిణీ."],
+["2009–10లో రేషన్ బియ్యం శాతం తమిళనాడులో?","53%","33%","11%","6%","తమిళనాడు 53, ఆంధ్రప్రదేశ్ 33, బెంగాల్ 11, అసోం 6."],
+["HP లో స్త్రీల అక్షరాస్యత 2011లో?","76%","67%","89%","65%","పట్టిక 6: స్త్రీలు 76, పురుషులు 89."],
+["అభివృద్ధి పట్ల అందరికీ ఒకే భావన ఉంటుందా?","ఉండదు","ఎప్పుడూ ఉంటుంది","ధనికులకే ఉంటుంది","పేదలకే ఉంటుంది","ప్రతి ఒక్కరి కోరికలు, పరిస్థితులు వేరు."],
+["UNDP HDI ఏ మూడు అంశాలపై ఆధారపడుతుంది?","విద్య, ఆరోగ్యం, తలసరి ఆదాయం","ఆదాయం, పన్నులు, జనాభా","భూమి, నీరు, గాలి","రక్షణ, వాణిజ్యం, పరిశ్రమలు","విద్యా స్థాయి, ఆరోగ్య స్థితి, తలసరి ఆదాయం."],
+["వివక్షను తగ్గించడానికి ముఖ్యమైనది?","మహిళలు బయట పని చేయడం","పన్నులు పెంచడం","పరిశ్రమలు పెరగడం","జనాభా పెరగడం","ఆర్థిక స్వాతంత్ర్యం వల్ల ఆత్మవిశ్వాసం, గౌరవం పెరుగుతాయి."],
+["విద్యాహక్కు చట్టం ఏ వయసు పిల్లలకు?","6–14 సంవత్సరాలు","3–6 సంవత్సరాలు","14–18 సంవత్సరాలు","18–21 సంవత్సరాలు","6–14 ఏళ్ల పిల్లలకు ఉచిత, నిర్బంధ విద్య."]
+].forEach(function(r,i){var w=r.slice(2,5),pos=(i*3+1)%4;w.splice(pos,0,r[1]);MCQ.push({q:r[0],o:w,c:pos,e:r[5]})});
+[
+["s2",1,"M",1,"కుడంకుళం నిరసనకు మద్దతు ఇచ్చినవారెవరు?","శాస్త్రవేత్తలు, పర్యావరణవేత్తలు, సామాజిక కార్యకర్తలు."],
+["s2",1,"M",0,"ప్రభుత్వం కుడంకుళం ప్లాంట్‌ను ఎందుకు స్థాపించింది?","పెరుగుతున్న దేశ విద్యుత్ అవసరాలు తీర్చడానికి."],
+["s2",1,"R",0,"అబిద్జాన్‌లో వ్యర్థాలు డంప్ చేసింది ఎవరు?","పెట్రోలియం, లోహాల వ్యాపారం చేసే ఒక బహుళజాతి కంపెనీ."],
+["s2",1,"M",0,"హిమాచల్ పిల్లలకు పదేళ్ల పాఠశాల విద్య ఏమైంది?","ఒక నియమంగా (norm) మారింది."],
+["s2",1,"M",1,"మహిళా మండలాలు అంటే ఏమిటి?","గ్రామాల్లో మహిళలు చురుగ్గా నడిపే సంఘాలు (హిమాచల్‌లో ఎక్కువ)."],
+["s2",1,"M",1,"కుడంకుళం చర్చ నుండి స్పష్టమైన రెండు విషయాలేవి?","1) వేర్వేరు వ్యక్తులకు వేర్వేరు అభివృద్ధి లక్ష్యాలు. 2) ఒకరికి అభివృద్ధి మరొకరికి విధ్వంసం కావచ్చు."],
+["s2",2,"R",0,"హిమాచల్ ఆడపిల్లల చదువులో ఏ మంచి ధోరణి కనిపిస్తోంది?","లింగ వివక్ష తక్కువ; ఆడపిల్లలు ఎనిమిదో తరగతి దాటి కొనసాగుతున్నారు."],
+["s3",2,"M",0,"శ్రీలంక ఆయుర్దాయం భారత్ కంటే ఎన్ని సంవత్సరాలు ఎక్కువ?","75.5 − 68.8 = <b>6.7 సంవత్సరాలు</b>."],
+["s3",2,"M",1,"పట్టిక 4 ప్రకారం హిమాచల్‌లో ప్రతి 1,000 జననాల్లో ఏడాదిలోపు ఎంతమంది చనిపోతున్నారు?","25 మంది (హర్యానా 33, బీహార్ 38)."],
+["s3",4,"M",1,"హిమాచల్ ప్రదేశ్ తలసరి ఆదాయం ఎంత? ఎక్కువ ఆదాయం ఉంటే పిల్లలను బడికి పంపడం సులభమా? హిమాచల్‌లో ప్రభుత్వం పాఠశాలలు ఎందుకు నడపాల్సి వచ్చింది?","<b>తలసరి ఆదాయం:</b> ₹1,49,028 (పట్టిక 3).<br>1) ఎక్కువ ఆదాయం ఉంటే ప్రైవేటు బడికి ఫీజు కట్టడం సులభం.<br>2) కానీ దూర, కొండ గ్రామాల్లో బడులే లేకపోతే డబ్బు ఉన్నా ప్రయోజనం తక్కువ.<br><b>ప్రభుత్వం ఎందుకు?</b> ధనిక పిల్లలే కాక, అందరి పిల్లలూ చదవాలంటే ఉచిత/చవక ప్రభుత్వ పాఠశాలలే మార్గం; ఒకరి కోసం కాక అందరికీ సామూహికంగా అందించడం చౌక."],
+["s3",4,"M",1,"పట్టికలు 3, 4 ఆధారంగా: తలసరి ఆదాయంలో బీహార్ కంటే హర్యానా ముందున్నట్లే అక్షరాస్యతలోనూ ఉందా?","అవును. అక్షరాస్యత: హర్యానా 77%, బీహార్ 64%. IMR: హర్యానా 33, బీహార్ 38; NAR: 61 vs 43. అంటే బీహార్ అన్నింటిలో వెనుక. కానీ హిమాచల్ ఆదాయంలో హర్యానా కంటే వెనుకైనా విద్య, ఆరోగ్యంలో ముందుంది – కాబట్టి ఆదాయం ఒక్కటే చాలదు."],
+["s3",4,"M",1,"దేశ సగటు ఆదాయం పెరుగుతోందంటే సమాజంలోని అన్ని వర్గాల జీవితం మెరుగైందని చెప్పగలమా? ఉదాహరణ ఇవ్వండి.","చెప్పలేం. సగటు పెరిగినా పంపిణీ అసమానంగా ఉండవచ్చు.<br><b>ఉదాహరణ:</b> దేశం B లో ఒక్కరి ఆదాయం రూ.48,000 కు పెరిగితే సగటు పెరుగుతుంది, కానీ నలుగురు ఇంకా రూ.500 వద్దే ఉంటారు."],
+["s4",1,"M",0,"ఆనకట్టల వల్ల నిర్వాసితులయ్యేది ఎవరు?","గిరిజనులు, రైతులు."],
+["s4",1,"M",0,"అభివృద్ధి లక్ష్యాలు ఒకదానితో ఒకటి ఘర్షణ పడగలవా?","అవును. ఉదా: ఆనకట్ట – విద్యుత్ vs నిర్వాసితుల జీవితం."],
+["s4",2,"M",1,"అబిద్జాన్ సంఘటన నుండి మీరు నేర్చుకున్నదేమిటి?","లాభం కోసం ప్రజల ఆరోగ్యాన్ని, పర్యావరణాన్ని పణంగా పెట్టకూడదు; ప్రమాదకర వ్యర్థాలపై కఠిన నియంత్రణ అవసరం."],
+["s4",4,"M",1,"పర్యావరణ అంశాలను అభివృద్ధి ఆలోచనలో ఎందుకు చేర్చాలి?","1) వనరులను అతి వేగంగా వాడితే అవి అయిపోతాయి.<br>2) వ్యర్థాలు పరిమితి దాటితే పర్యావరణానికి దీర్ఘకాల నష్టం.<br>3) పెద్ద ప్రాజెక్టులు జీవవైవిధ్యాన్ని దెబ్బతీస్తాయి.<br>4) రసాయన ఎరువులు, పరిశ్రమల ఇంధనం వల్ల కాలుష్యం.<br>5) భూగర్భ జలాలు తగ్గడం, అడవుల నరికివేత.<br>6) భవిష్యత్ తరాల హక్కులనూ దృష్టిలో ఉంచుకోవాలి."],
+["s4",6,"M",1,"'ఎవరి అభివృద్ధి?' అనే ప్రశ్నను ఉదాహరణలతో వివరించండి.","<b>పరిచయం:</b> అభివృద్ధిపై అందరి అభిప్రాయాలు ఒకేలా ఉండవు; ఒకరికి లాభం, మరొకరికి నష్టం కావచ్చు.<br>1) <b>కుడంకుళం:</b> ప్రభుత్వానికి విద్యుత్ కోసం అభివృద్ధి; మత్స్యకారులకు భద్రత, జీవనోపాధికి ముప్పు.<br>2) <b>ఆనకట్టలు:</b> విద్యుత్ కోసం ఆనకట్ట; గిరిజనులు, రైతులకు భూమి మునిగిపోవడం.<br>3) <b>అబిద్జాన్:</b> కంపెనీకి లాభం; ప్రజలకు ప్రాణనష్టం.<br>4) <b>కుటుంబంలో:</b> అమ్మాయి సమాన స్వేచ్ఛ కోరితే సోదరుడికి నచ్చకపోవచ్చు.<br><b>పరిష్కారం:</b> ఇరువైపుల వాదనలు వినడం, పరిహారం, పునరావాసం, పారదర్శక నిర్ణయాలు.<br><b>ముగింపు:</b> అందరికీ న్యాయం చేసే అభివృద్ధే నిజమైనది."],
+["s6",1,"M",0,"విద్యాహక్కు చట్టం ప్రకారం ఉచిత విద్య ఏ వయసు పిల్లలకు?","6–14 సంవత్సరాలు."],
+["s6",1,"M",0,"ఆడపిల్లల చదువు విషయంలో తల్లిదండ్రుల వైఖరి ఎలా ఉండాలి?","అబ్బాయిలతో సమానంగా చదివించాలి."],
+["s6",2,"R",0,"ఆడపిల్లల చదువును ప్రోత్సహించడానికి రెండు నినాదాలు రాయండి.","1) ఆడపిల్లను చదివించండి – కుటుంబానికి వెలుగు నివ్వండి.<br>2) చదువుకున్న అమ్మాయి – దేశానికి బలం."],
+["s6",4,"R",1,"ఆడపిల్లల చదువును ప్రోత్సహించే ఒక కరపత్రం రాయండి.","<b>ఆడపిల్లను చదివించండి – భవిష్యత్తును వెలిగించండి</b><br>1) అబ్బాయిల్లాగే అమ్మాయిలకూ చదువు హక్కు.<br>2) చదువుకున్న అమ్మాయి తన కాళ్లపై నిలబడుతుంది.<br>3) ఆమె తన కుటుంబాన్ని, పిల్లల్ని మంచిగా చూసుకోగలదు.<br>4) 6–14 ఏళ్ల వరకు ఉచిత విద్య ఉంది – బడికి పంపండి.<br>5) ఇప్పుడు ఎన్నో రంగాల్లో మహిళలు కలెక్టర్లుగా, వైద్యులుగా రాణిస్తున్నారు.<br><i>విద్యాశాఖ / గ్రామ మహిళా మండలి</i>"]
+].forEach(function(r){Q(r[0],r[1],r[2],r[3],r[4],r[5])});
+[
+["దేశాలను వర్గీకరించడానికి ప్రపంచ బ్యాంకు ఉపయోగించే ప్రమాణం?","తలసరి ఆదాయం","ఆయుర్దాయం","జనాభా","విస్తీర్ణం","ప్రపంచ అభివృద్ధి నివేదికలో తలసరి ఆదాయమే ప్రమాణం."],
+["సగటు ఆదాయం యొక్క ప్రధాన పరిమితి?","అంతరాలను దాచిపెడుతుంది","లెక్కించలేం","చాలా ఖరీదు","దేశాలను పోల్చలేదు","ఆదాయ పంపిణీ ఎలా ఉందో తెలియదు."],
+["2018లో భారత్ ఆయుర్దాయం?","68.8 సం.","75.5 సం.","66.6 సం.","72.8 సం.","పట్టిక 5: శ్రీలంక 75.5; బంగ్లాదేశ్ 72.8."],
+["పట్టిక 5 లో ఆయుర్దాయం అత్యధికంగా ఉన్న దేశం?","శ్రీలంక","భారత్","నేపాల్","బంగ్లాదేశ్","శ్రీలంక 75.5 సంవత్సరాలు."],
+["పట్టిక 5 లో భారత తలసరి ఆదాయం?","$6,353","$11,326","$5,311","$2,471","శ్రీలంక $11,326; నేపాల్ $2,471."],
+["పట్టిక 5 లో మయన్మార్ HDI స్థానం?","147","149","138","148","పాకిస్తాన్ 149, నేపాల్ 148, బంగ్లాదేశ్ 138."],
+["పట్టిక 5 లో శ్రీలంక సగటు పాఠశాల విద్య?","11 సం.","6 సం.","5 సం.","8 సం.","భారత్ 6, నేపాల్ 5."],
+["మానవాభివృద్ధి సూచికలో ఎన్ని దేశాలకు ర్యాంకులు?","189","100","150","200","HDI ర్యాంకులు 189 దేశాల్లో."],
+["హిమాచల్ స్త్రీల అక్షరాస్యత 2001లో?","67%","76%","54%","85%","2011లో 76%."],
+["భారతదేశ పురుషుల అక్షరాస్యత 2011లో?","82%","75%","89%","65%","పట్టిక 6."],
+["భారతదేశ స్త్రీల అక్షరాస్యత 2011లో?","65%","54%","76%","82%","2001లో 54%."],
+["హర్యానా IMR?","33","25","38","42","హిమాచల్ 25, బీహార్ 38."],
+["బీహార్ IMR?","38","25","33","64","పట్టిక 4."],
+["హిమాచల్ NAR?","67","61","43","84","హర్యానా 61, బీహార్ 43."],
+["హర్యానా అక్షరాస్యత?","77%","84%","64%","61%","హిమాచల్ 84, బీహార్ 64."],
+["బీహార్ తలసరి ఆదాయం (పట్టిక 3)?","₹34,409","₹1,49,028","₹1,80,174","₹66,000","హిమాచల్ ₹1,49,028; హర్యానా ₹1,80,174."],
+["అబిద్జాన్‌లో డంప్ చేసిన వ్యర్థాల పరిమాణం?","500 టన్నులు","50 టన్నులు","5,000 టన్నులు","5 టన్నులు","తల తిప్పటం, దద్దుర్లు వంటి సమస్యలతో 26,000 మందికి చికిత్స."],
+["అబిద్జాన్ వ్యర్థాల వల్ల చికిత్స పొందినవారు?","26,000","2,600","260","7","ఏడుగురు చనిపోయారు, 20 మంది ఆసుపత్రిలో."],
+["'సగటు పాఠశాల విద్య సంవత్సరాలు' ఏ వయసు వారికి?","25 ఏళ్లు, ఆ పైబడినవారు","6 ఏళ్లు పైబడినవారు","15 ఏళ్లు పైబడినవారు","అందరికీ","25+ జనాభాలో పూర్తి చేసిన విద్యా సంవత్సరాల సగటు."],
+["తలసరి ఆదాయం ఎలా లెక్కిస్తారు?","దేశ ఆదాయం ÷ జనాభా","దేశ ఆదాయం × జనాభా","జనాభా ÷ ఆదాయం","ఆదాయం − ఖర్చు","దేశ మొత్తం ఆదాయం ను మొత్తం జనాభాతో భాగిస్తారు."],
+["అధిక ఆదాయ దేశాలను (పశ్చిమాసియా మినహా) ఏమంటారు?","అభివృద్ధి చెందిన దేశాలు","వెనుకబడిన దేశాలు","తక్కువ ఆదాయ దేశాలు","అభివృద్ధి చెందుతున్న దేశాలు","ధనిక దేశాలను సాధారణంగా అభివృద్ధి చెందిన దేశాలు అంటారు."],
+["ప్రజా సదుపాయానికి ఉదాహరణ?","ప్రభుత్వ పాఠశాల","ప్రైవేటు కారు","సొంత బోరుబావి","బ్రాండెడ్ దుస్తులు","విద్య, ఆరోగ్యం, రేషన్ సామూహిక సదుపాయాలు."],
+["సామూహిక సదుపాయాల ప్రయోజనం?","తక్కువ ఖర్చుతో అందరికీ","ఎక్కువ ఖర్చు","ధనికులకే","ఎవరికీ కాదు","ప్రతి ఇంటికీ వేరువేరుగా కంటే సామూహికంగా చౌక."],
+["హిమాచల్ పాఠశాల విద్యపై సర్వే ఎప్పుడు జరిగింది?","1996, 2006","1947","2020","1980","1996లో జరిపి 2006లో పునరావృతం చేశారు."],
+["కుడంకుళం నిరసనకారులు ఎవరు?","మత్స్యకారులు","పారిశ్రామికవేత్తలు","విద్యార్థులు","వ్యాపారులు","మత్స్యకారుల ఆవాస తీర ప్రాంతం."],
+["మానవ చరిత్రలో వేట–సేకరణ కాలం?","2,00,000 సం.","12,000 సం.","400 సం.","50 సం.","వ్యవసాయం 12,000, పరిశ్రమలు 400 సంవత్సరాల క్రితం."],
+["వ్యవసాయం ప్రారంభమై ఎన్ని సంవత్సరాలు?","12,000","2,00,000","400","4,000","చిత్రం 2.2 ప్రకారం."],
+["కొలవలేని కానీ ముఖ్యమైన విషయానికి ఉదాహరణ?","స్నేహం","కారు","ఇల్లు","జీతం","స్నేహం డబ్బుతో కొలవలేం కానీ జీవితానికి ముఖ్యం."],
+["పట్టిక 5 ప్రకారం HDI లో భారత్ శ్రీలంక కంటే?","వెనుక","ముందు","సమానం","చెప్పలేం","శ్రీలంక 76, భారత్ 129."],
+["హిమాచల్ లో ఏ సంఖ్య మగపిల్లల కంటే ఆడపిల్లల్లో తక్కువ?","శిశు మరణాలు","అక్షరాస్యత","పాఠశాలలు","ఉద్యోగాలు","హిమాచల్‌లో పుట్టిన కొన్ని నెలల్లో చనిపోయే ఆడపిల్లలు తక్కువ."],
+["'మానవ' అనే పదం HDR లో దేనిని సూచిస్తుంది?","ప్రజల ఆరోగ్యం, సంక్షేమం ముఖ్యమని","ఆదాయమే ముఖ్యమని","యంత్రాలు ముఖ్యమని","పన్నులు ముఖ్యమని","ప్రజల ఆరోగ్యం, శ్రేయస్సు అభివృద్ధికి ముఖ్యం."],
+["హర్యానా తలసరి ఆదాయం (పట్టిక 3)?","₹1,80,174","₹1,49,028","₹34,409","₹2,15,000","హిమాచల్ ₹1,49,028."],
+["హిమాచల్ ఏ విషయంలో హర్యానా కంటే ముందుంది?","అక్షరాస్యత, IMR","తలసరి ఆదాయం","జనాభా","పరిశ్రమలు","HP అక్షరాస్యత 84 (హర్యానా 77); IMR 25 (హర్యానా 33)."],
+["ఆదాయంతో పాటు ప్రజలు కోరే లక్ష్యం?","గౌరవం, స్వేచ్ఛ","లాటరీ","ఆయుధాలు","విదేశీ ప్రయాణం","సమానత్వం, భద్రత, గౌరవం, స్వేచ్ఛ."]
+].forEach(function(r,i){var k=MCQ.length,w=r.slice(2,5),pos=(k*3+1)%4;w.splice(pos,0,r[1]);MCQ.push({q:r[0],o:w,c:pos,e:r[5]})});
+Q("s3",2,"R",0,"పట్టిక 6 ఆధారంగా ఖాళీలు నింపండి: HP లో స్త్రీల అక్షరాస్యత 2001లో ___%, 2011లో ___%. భారత్‌లో పురుషుల అక్షరాస్యత 2011లో ___%.","<b>67%, 76%, 82%.</b><br><i>(గమనిక: పుస్తకంలోని ప్రశ్న 7 లో 1993, 2006 సంవత్సరాలున్నా, పట్టిక 6 లో 2001, 2011 ఉన్నాయి. పట్టికలోని సంఖ్యలనే వాడాలి.)</i>");
+[
+["ధనిక రైతుల ప్రధాన అభివృద్ధి ఆకాంక్ష?","అధిక మద్దతు ధర","ఎక్కువ పని దినాలు","సమాన వేతనం","ఉచిత విద్య","పంటలకు అధిక మద్దతు ధర, చౌక కూలీలు కోరుకుంటారు."],
+["భూమిలేని కార్మికుల ఆకాంక్ష?","ఎక్కువ పని దినాలు, మెరుగైన కూలి","అధిక మద్దతు ధర","ప్రైవేటు విద్య","కొత్త ఆనకట్ట","పని, కూలి, పిల్లలకు మంచి బడి, వివక్ష లేకపోవడం."],
+["సోదరుడితో సమాన స్వేచ్ఛ కోరే వర్గం?","ధనిక పట్టణ అమ్మాయి","వర్షాధార రైతు","గనుల ఆదివాసి","నిరుద్యోగ యువకుడు","ఆమె తన జీవిత నిర్ణయాలు తానే తీసుకోవాలనుకుంటుంది."],
+["కొత్త ఆనకట్టల వల్ల ఎక్కువ నష్టపోయేది?","గిరిజనులు, రైతులు","ధనిక కంపెనీలు","పట్టణ యువత","విద్యార్థులు","భూములు మునిగి నిర్వాసితులవుతారు."],
+["ఆదాయం కాకుండా ముఖ్యమైన మరో లక్ష్యం?","సమానత్వం","ఎక్కువ వస్తువులు","పన్నులు","ఎగుమతులు","సమానత్వం, స్వేచ్ఛ, భద్రత, గౌరవం."],
+["ఉద్యోగం ఎంచుకునేటప్పుడు జీతంతో పాటు చూసేది?","ఉద్యోగ భద్రత","రంగు","దూరం మాత్రమే","వయసు","కుటుంబ సదుపాయాలు, పని వాతావరణం కూడా."],
+["మహిళలు వేతన పని చేస్తే?","కుటుంబ ఆదాయం, గౌరవం పెరుగుతాయి","ఇంటి పని పెరుగుతుంది","ఆదాయం తగ్గుతుంది","చదువు తగ్గుతుంది","ఆర్థిక స్వాతంత్ర్యం గౌరవాన్ని పెంచుతుంది."],
+["దేశాల ఆదాయాలను పోల్చడానికి ఉపయోగపడేది?","తలసరి ఆదాయం","మొత్తం ఆదాయం","ఎగుమతులు","పన్నులు","జనాభా వేరు కాబట్టి సగటు ఆదాయం ఉపయోగిస్తారు."],
+["ఒక దశాబ్దం క్రితం భారత్ ఏ వర్గంలో ఉండేది?","తక్కువ ఆదాయ దేశం","అధిక ఆదాయ దేశం","ధనిక దేశం","మధ్య ఆదాయ దేశం","తలసరి ఆదాయం వేగంగా పెరగడంతో వర్గం మారింది."],
+["దేశం A, దేశం B కంటే ఎందుకు మెరుగైనది?","ఆదాయ పంపిణీ సమానంగా ఉంది","సగటు ఎక్కువ","జనాభా ఎక్కువ","విస్తీర్ణం ఎక్కువ","రెండింటి సగటు సమానం; A లో అంతరాలు లేవు."],
+["హిమాచల్ పిల్లలు బడికి ఎలా వస్తారు?","ఉత్సాహంగా","విసుగుతో","తక్కువ","ఎప్పుడూ రారు","సర్వేలో హాజరు శాతం ఎక్కువగా ఉంది."],
+["హిమాచల్ తల్లిదండ్రులు ఆడపిల్లల చదువుకు?","ఉన్నత లక్ష్యాలు పెట్టుకుంటారు","ప్రాధాన్యత ఇవ్వరు","చదువు ఆపేస్తారు","పెళ్లి చేస్తారు","కొడుకుల్లాగే కూతుళ్లకూ ఉన్నత విద్య లక్ష్యం."],
+["చంబా గ్రామంలో నేహా ఏ తరగతి?","4వ తరగతి","8వ తరగతి","10వ తరగతి","2వ తరగతి","'టీచరు మమ్మల్ని ప్రేమతో చూస్తారు' అని చెప్పింది."],
+["విద్యపై ఎక్కువ బడ్జెట్ ఖర్చు పెట్టే రాష్ట్రాల్లో ఒకటి?","హిమాచల్ ప్రదేశ్","బీహార్","హర్యానా","అసోం","2005లో ప్రతి విద్యార్థిపై ₹2,005."],
+["PDS బాగా పనిచేసే రాష్ట్రాల్లో ఏది మెరుగ్గా ఉంటుంది?","ప్రజల ఆరోగ్యం, పోషణ","పన్నులు","జనాభా","పరిశ్రమలు","ప్రజలు రేషన్ ద్వారా సరసమైన ధరలకు ఆహారం పొందుతారు."],
+["ఆరోగ్యం, విద్య సదుపాయాలు ప్రధానంగా అందించగలిగేది?","ప్రభుత్వం","వ్యక్తులు","కంపెనీలు","ఎవరూ కాదు","ప్రభుత్వ కృషితోనే అందరికీ సాధ్యం."],
+["డబ్బుతో సులభంగా కొనలేనిది?","కాలుష్యం లేని వాతావరణం","కారు","టీవీ","దుస్తులు","కల్తీలేని మందులు, శుభ్రమైన పరిసరాలు కూడా."],
+["పట్టిక 5 లో ఏ HDI ర్యాంక్ పాకిస్తాన్‌ది?","149","147","138","129","పాకిస్తాన్ 149."],
+["పట్టిక 5 లో బంగ్లాదేశ్ HDI ర్యాంక్?","138","129","76","148","బంగ్లాదేశ్ 138; ఆయుర్దాయం 72.8."],
+["నేపాల్ తలసరి ఆదాయం (పట్టిక 5)?","$2,471","$3,677","$5,311","$6,353","తక్కువ ఆదాయమైనా ఆయుర్దాయంలో భారత్ కంటే ముందు."],
+["బంగ్లాదేశ్ సగటు పాఠశాల విద్య?","6 సం.","5 సం.","11 సం.","8 సం.","భారత్ కూడా 6 సంవత్సరాలే."],
+["భారత పొరుగు దేశాల్లో తలసరి ఆదాయం అత్యధికం?","శ్రీలంక","పాకిస్తాన్","నేపాల్","బంగ్లాదేశ్","శ్రీలంక $11,326."],
+["మయన్మార్ ఆయుర్దాయం?","66.7 సం.","75.5 సం.","70.6 సం.","72.8 సం.","పాకిస్తాన్ 66.6."],
+["పాకిస్తాన్ తలసరి ఆదాయం (పట్టిక 5)?","$5,311","$5,567","$3,677","$6,353","మయన్మార్ $5,567."],
+["IMR హిమాచల్, హర్యానాల్లో ఏది తక్కువ?","హిమాచల్","హర్యానా","రెండూ సమానం","చెప్పలేం","HP 25, హర్యానా 33."],
+["హర్యానా NAR?","61","67","43","77","హిమాచల్ 67, బీహార్ 43."],
+["బీహార్ అక్షరాస్యత?","64%","77%","84%","43%","బీహార్ అన్నింటిలో వెనుకబడి ఉంది."],
+["హిమాచల్ పురుషుల అక్షరాస్యత 2011?","89%","85%","76%","82%","2001లో 85%."],
+["భారత స్త్రీల అక్షరాస్యత 2001?","54%","65%","67%","75%","2011లో 65%."],
+["హిమాచల్ పురుషుల అక్షరాస్యత 2001?","85%","89%","75%","67%","2011లో 89%."],
+["భారత పురుషుల అక్షరాస్యత 2001?","75%","82%","85%","54%","2011లో 82%."],
+["UNDP పూర్తి రూపం?","ఐక్యరాజ్యసమితి అభివృద్ధి కార్యక్రమం","ప్రపంచ బ్యాంకు","ప్రపంచ వాణిజ్య సంస్థ","అంతర్జాతీయ ద్రవ్య నిధి","UNDP మానవాభివృద్ధి నివేదిక ప్రచురిస్తుంది."],
+["ప్రపంచ అభివృద్ధి నివేదికను ప్రచురించేది?","ప్రపంచ బ్యాంకు","UNDP","WHO","UNESCO","దేశాలను ఆదాయం ఆధారంగా వర్గీకరిస్తుంది."],
+["హిమాచల్‌లో 13–18 ఏళ్ల ఆడపిల్లల్లో ఎక్కువమంది?","ఎనిమిదో తరగతి దాటి కొనసాగుతున్నారు","చదువు ఆపేశారు","పనికి వెళ్తున్నారు","పెళ్లి చేసుకుంటున్నారు","ఆడపిల్లల చదువు పట్ల వివక్ష తక్కువ."],
+["చదువు పట్ల హిమాచల్‌లో సామాజిక నియమం?","కనీసం పదేళ్ల పాఠశాల విద్య","ఐదేళ్ల విద్య","విద్య అవసరం లేదు","ఇంటి దగ్గర చదువు","పదేళ్ల పాఠశాల విద్య నియమంగా మారింది."],
+["మానవ అభివృద్ధికి కొలమానం కాదు?","కేవలం ఆదాయం మాత్రమే","విద్య","ఆరోగ్యం","తలసరి ఆదాయం","UNDP విద్య, ఆరోగ్యం, ఆదాయం మూడూ చూస్తుంది."],
+["వార్తలో అబిద్జాన్ సమస్యకు కారణం?","విష వ్యర్థాల డంపింగ్","భూకంపం","వరద","కరువు","500 టన్నుల విష వ్యర్థాలు పారబోశారు."],
+["ఆదాయం పెరిగినా సమస్య ఏమిటి?","పంపిణీలో అసమానతలు ఉండవచ్చు","ఎవరికీ లాభం లేదు","ధరలు తగ్గుతాయి","జనాభా తగ్గుతుంది","సగటు పెరిగినా అందరికీ చేరకపోవచ్చు."],
+["అభివృద్ధి లక్ష్యాల గురించి సరైనది?","ఒకరికి లాభం మరొకరికి నష్టం కావచ్చు","అందరికీ ఒకటే","ధనికులకే ముఖ్యం","పేదలకే ముఖ్యం","ఉదా: ఆనకట్ట, అణు విద్యుత్ కేంద్రం."]
+].forEach(function(r){var k=MCQ.length,w=r.slice(2,5),pos=(k*3+1)%4;w.splice(pos,0,r[1]);MCQ.push({q:r[0],o:w,c:pos,e:r[5]})});
+var AC=null;function beep(f,d,t,v){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type=t||"sine";o.frequency.value=f;g.gain.value=v||.08;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+function snd(k){if(k==="ok"){beep(660,.15);setTimeout(function(){beep(880,.25)},120)}else if(k==="no")beep(180,.3,"sawtooth",.06);else beep(k==="tock"?520:760,.06,"square",.04)}
+var tk=0;document.addEventListener("click",function(e){if(e.target.closest("summary,.tabs button,nav button,.chip,.z,.btn,.opt"))snd((tk++%2)?"tock":"tick")},true);
+var mt=null,ni=0,NT=[523,587,659,784,880,784,659,587];
+document.getElementById("mu").onclick=function(){if(mt){clearInterval(mt);mt=null;this.textContent="🎵 సంగీతం: ఆఫ్"}else{mt=setInterval(function(){beep(NT[ni++%8],.5,"triangle",.03)},450);this.textContent="🎵 సంగీతం: ఆన్"}};
+/* ===== నిర్మాణం ===== */
+var nav = document.getElementById("nav"), main = document.getElementById("main");
+var names = SEC.map(function(s){return s.t});
+names.push("7. MCQs","8. మ్యాప్ లైబ్రరీ");
+var panes = [];
+function pane(i){var p=document.createElement("section");p.className="pane";main.appendChild(p);panes[i]=p;
+  var b=document.createElement("button");b.textContent=names[i];b.onclick=function(){show(i)};nav.appendChild(b);return p}
+function show(i){panes.forEach(function(p,k){p.classList.toggle("on",k===i)});document.querySelector("nav").style.display="none";document.getElementById("back").style.display="block";window.scrollTo(0,0)}
+function home(){panes.forEach(function(p){p.classList.remove("on")});document.querySelector("nav").style.display="";document.getElementById("back").style.display="none";window.scrollTo(0,0)}
+
+SEC.forEach(function(s){
+  var idx=s.id==="s6"?5:parseInt(s.id.slice(1))-1,p=pane(idx),cur=2,f="అన్నీ";
+  p.innerHTML="<h2>"+s.t.replace(/^\d+\.\s*/,"")+"</h2><div class='sub'>"+s.en+"</div><div class='tabs'></div><div class='tabs flt'></div><div class='sub'>⭐ = పరీక్షలో వచ్చే అవకాశం ఎక్కువ (పాఠ్యపుస్తక అభ్యాస ప్రశ్నలు, ఎక్కువగా అడిగే ప్రశ్నలు). ముందు ఇవి చదవండి.</div><div class='list'></div>";
+  var tabs=p.querySelectorAll(".tabs")[0],fl=p.querySelector(".flt"),list=p.querySelector(".list");
+  function draw(){var a=(s.d[cur]||[]).filter(function(x){return f==="అన్నీ"||(f==="⭐ ముఖ్యమైనవి"?x.imp:x.tag===f)}).sort(function(u,v){return (v.imp?1:0)-(u.imp?1:0)});
+    list.innerHTML=a.map(function(x){return "<details><summary>"+(x.imp?"⭐ ":"")+"<span class='tag'>("+x.tag+")</span>"+x.q+"</summary><div class='ans'>"+x.a+"</div></details>"}).join("")||"<p>ఈ విభాగంలో ఇంకా ప్రశ్నలు చేర్చలేదు.</p>"}
+  function mk(box,arr,lab,on,fn){arr.forEach(function(v){var b=document.createElement("button");b.textContent=lab(v);if(on(v))b.className="on";
+    b.onclick=function(){Array.prototype.forEach.call(box.children,function(x){x.classList.remove("on")});b.classList.add("on");fn(v);draw()};box.appendChild(b)})}
+  mk(tabs,[1,2,4,6],function(m){return m+(m===1?" మార్కు":" మార్కులు")},function(m){return m===2},function(m){cur=m});
+  mk(fl,["అన్నీ","⭐ ముఖ్యమైనవి","PREVIOUS","MODEL","REVISED"],function(t){return t},function(t){return t==="అన్నీ"},function(t){f=t});
+  draw();
+});
+/* పనులు ఒకే క్రమంలో ఉండేలా panes ని ఇండెక్స్ ప్రకారం నావ్‌లో మళ్లీ క్రమబద్ధీకరణ అవసరం లేదు: క్రింద 5,7,8 ని చేర్చి నావ్ క్రమం సరిచేస్తాం */
+function build5(){var p=document.createElement("div");panes[4].appendChild(p);p.innerHTML="<div class='note'>ఈ అధ్యాయంలో భారతదేశ పట సాధన లేదు. పటం 1 (ప్రపంచ మానవాభివృద్ధి పటం) ఆధారంగా పై ప్రశ్నలను సాధన చేయండి.</div>"}
+
+function build7(){var p=pane(6),SET=10,pos=0,score=0,wrong=[];
+  function render(){var q=MCQ[pos];
+    if(!q){p.innerHTML="<h2>ఫలితం</h2><p style='font-size:1.2rem'>స్కోర్: <b>"+score+" / "+MCQ.length+"</b></p>"+
+      (wrong.length?"<h3 style='margin:12px 0 6px'>తిరిగి చదవాల్సినవి</h3>"+wrong.map(function(w){return "<details><summary>"+w.q+"</summary><div class='ans'>"+w.o[w.c]+" – "+w.e+"</div></details>"}).join(""):"")+
+      "<p style='margin-top:12px'><button class='btn' id='again'>మళ్లీ మొదలుపెట్టు</button></p>";
+      p.querySelector("#again").onclick=function(){pos=score=0;wrong=[];render()};return}
+    p.innerHTML="<h2>బహుళైచ్ఛిక ప్రశ్నలు</h2><div class='sub'>ప్రశ్న "+(pos+1)+" / "+MCQ.length+" • సెట్ "+(Math.floor(pos/SET)+1)+"</div>"+
+      
+      "<p style='font-weight:600'>"+q.q+"</p><div id='os'></div><div class='exp' id='ex'></div><p style='margin-top:10px'><button class='btn' id='nx' hidden>తర్వాతి ప్రశ్న</button></p>";
+    var os=p.querySelector("#os");
+    q.o.forEach(function(t,i){var b=document.createElement("button");b.className="opt";b.textContent=t;
+      b.onclick=function(){Array.prototype.forEach.call(os.children,function(x,k){x.disabled=true;if(k===q.c)x.classList.add("ok")});
+        if(i===q.c){score++;snd("ok")}else{b.classList.add("no");wrong.push(q);snd("no")}
+        p.querySelector("#ex").textContent=q.e;var n=p.querySelector("#nx");n.hidden=false;n.onclick=function(){pos++;render()}};os.appendChild(b)})}
+  render()}
+
+function build8(){var p=pane(7);
+  p.innerHTML="<h2>పూర్తి మ్యాప్ లైబ్రరీ</h2><div class='sub'>India • World • Telangana – Touch &amp; Drag, Auto Play, Exam Test</div><div class='note'>మ్యాప్ లైబ్రరీ త్వరలో అందుబాటులోకి వస్తుంది.</div>"}
+
+/* నావ్ క్రమం: 1,2,3,4,5,6,7,8 కావాలి. SEC లో s6 ముందే పేన్ 5 గా చేరింది, కాబట్టి 5వ పేన్ (పట నైపుణ్యాలు) ఇండెక్స్ 4 లో చేరుస్తాం */
+build5();build7();build8();
+/* నావ్ బటన్లను ఇండెక్స్ ప్రకారం సరిచేయడం */
+(function(){var arr=Array.prototype.slice.call(nav.children);
+  arr.forEach(function(b,i){b.textContent=names[i];b.onclick=function(){show(i)}});home()})();
+
+document.getElementById("bk").onclick=home;
+(function(){var m=location.pathname.match(/chapter-(\d+)/),n=m?parseInt(m[1],10):1,pd=function(k){return (k<10?"0":"")+k};
+var pn="<div class='pn'>"+(n>1?"<a href='chapter-"+pd(n-1)+".html'>← అధ్యాయం "+(n-1)+"</a>":"<span></span>")+"<a href='../index.html'>ప్రధాన పేజీ</a>"+(n<21?"<a href='chapter-"+pd(n+1)+".html'>అధ్యాయం "+(n+1)+" →</a>":"<span></span>")+"</div>";
+var prj="<details><summary>📝 ప్రాజెక్టు: అభివృద్ధిపై సమాచార సేకరణ</summary><div class='ans'><ul><li>జీవనోపాధికి సంబంధించిన వివిధ వనరులను చూపే ఒక చిత్రం గీసి, అభివృద్ధి పట్ల వారి భావనను తెలిపే వ్యాఖ్య రాయండి.</li><li>మీ ప్రాంతంలోని బాలబాలికలు ఏ పాఠశాలల్లో (ప్రభుత్వ/ప్రైవేటు) చదువుతున్నారో తల్లిదండ్రుల నుండి సమాచారం సేకరించండి.</li><li>పట్టిక: క్రమ సంఖ్య, కుటుంబ యజమాని పేరు, బాలుడు/బాలిక, పాఠశాల, పట్టణం/గ్రామీణ, ఆ పాఠశాలలో చదివించడానికి కారణం (తల్లిదండ్రుల, పిల్లల అభిప్రాయం).</li><li>తరగతి గదిలో ఈ సమాచారాన్ని విశ్లేషించండి.</li></ul></div></details>";
+document.getElementById("extra").innerHTML=prj+pn})();
+</script>
+</body>
+</html>
